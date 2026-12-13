@@ -2,10 +2,18 @@
 Reference Material (From Seniors - just for format)/
 Initial Screening PPT/
 ProjectWork-2627.docx
-Review_1/FYP_B28_Review1_Report.zip
-Review_1/FirstReviewLaTeX.zip
-Review_2/SecondReviewLaTeX.zip
-Phase_1/UCS2717-ProjectReport-LaTeX.zip
+Sem_7/Review_1/FYP_B28_Review1_Report.zip
+Sem_7/Review_1/FirstReviewLaTeX.zip
+Sem_7/Review_2/SecondReviewLaTeX.zip
+Sem_7/Phase_1/UCS2717-ProjectReport-LaTeX.zip
+
+# Sem_8 LaTeX build junk
+Sem_8/**/*.aux
+Sem_8/**/*.fdb_latexmk
+Sem_8/**/*.fls
+Sem_8/**/*.log
+Sem_8/**/*.out
+Sem_8/**/*.toc
 
 # OS junk
 .DS_Store
