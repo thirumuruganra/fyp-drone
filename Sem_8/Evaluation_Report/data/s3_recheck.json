@@ -1,0 +1,66 @@
+{
+ "rows": [
+  {
+   "run": "NAMOA* (exact)",
+   "budget": "exhaustive",
+   "routes": 115,
+   "pareto_optimal": 115,
+   "namoa_beaten": 0,
+   "seconds": 47.4
+  },
+  {
+   "run": "MOPSO 24x30, 2 runs, archive 60",
+   "budget": "1440 particle moves",
+   "routes": 38,
+   "pareto_optimal": 32,
+   "namoa_beaten": 0,
+   "seconds": 12.0
+  },
+  {
+   "run": "MOPSO 24x30, 2 runs, archive 500",
+   "budget": "1440 particle moves",
+   "routes": 38,
+   "pareto_optimal": 32,
+   "namoa_beaten": 0,
+   "seconds": 11.0
+  },
+  {
+   "run": "MOPSO 100x200, 1 run, archive 500",
+   "budget": "20000 particle moves",
+   "routes": 75,
+   "pareto_optimal": 73,
+   "namoa_beaten": 0,
+   "seconds": 163.0
+  },
+  {
+   "run": "MOPSO 100x200, 5 runs, archive 500",
+   "budget": "100000 particle moves",
+   "routes": 84,
+   "pareto_optimal": 82,
+   "namoa_beaten": 0,
+   "seconds": 651.0
+  }
+ ],
+ "meta": [
+  {
+   "label": "make_s3_json.py",
+   "value": "\"\"\"Turn check_s3.log (first-pass S3 recheck) into dashboard rows.\"\"\"\nimport json, re, sys\nfrom pathlib import Path\n\nhere = Path(__file__).parent\nlog = (here / \"check_s3.log\").read_text()\nnamoa = int(re.search(r\"NAMOA\\* routes (\\d+)\", log).group(1))\nrows = [{\"run\": \"NAMOA* (exact)\", \"budget\": \"exhaustive\", \"routes\": namoa, \"pareto_optimal\": namoa,\n         \"namoa_beaten\": 0, \"seconds\": float(re.search(r\"routes \\d+ in ([\\d.]+)s\", log).group(1))}]\nfor m in re.finditer(r\"MOPSO (\\d+)x(\\d+)x(\\d+) arch (\\d+): .*?pooled ND (\\d+), on NAMOA\\* front (\\d+), \"\n                     r\"NAMOA\\* pts beaten (\\d+), (\\d+)s\", log):\n    sw, it, reps, arch, nd, on, beat, sec = m.groups()\n    rows.append({\"run\": f\"MOPSO {sw}x{it}, {reps} run{'s' if reps != '1' else ''}, archive {arch}\",\n                 \"budget\": f\"{int(sw) * int(it) * int(reps)} particle moves\", \"routes\": int(nd),\n                 \"pareto_optimal\": int(on), \"namoa_beaten\": int(beat), \"seconds\": float(sec)})\nassert len(rows) == 5, rows\nchecks = {k: re.search(p, log).group(1) for k, p in {\n    \"cost_mismatch\": r\"cost mismatch (\\d+)\", \"simple\": r\"simple paths (\\d+)/\", \"dominated_pairs\": r\"dominated pairs (\\d+)\",\n    \"distinct_2dp\": r\"@ 2 dp: (\\d+)\", \"ws_supported\": r\"weighted-sum optima: (\\d+)\"}.items()}\nmeta = [{\"label\": \"make_s3_json.py\", \"value\": Path(__file__).read_text(), \"type\": \"code\", \"lang\": \"python\"},\n        {\"label\": \"check_s3.py\", \"value\": (here / \"check_s3.py\").read_text(), \"type\": \"code\", \"lang\": \"python\"},\n        {\"label\": \"Input\", \"value\": \"check_s3.log; graph S3_500_dense seed 303, code at commit e0c3f28\"},\n        {\"label\": \"NAMOA* route checks\", \"value\": f\"cost mismatches {checks['cost_mismatch']}, simple paths {checks['simple']}/{namoa}, \"\n                  f\"dominated pairs {checks['dominated_pairs']}, distinct cost vectors at 2 dp {checks['distinct_2dp']}, \"\n                  f\"weighted-sum optima found {checks['ws_supported']}, all on the NAMOA* front\"}]\nPath(sys.argv[1]).write_text(json.dumps({\"rows\": rows, \"meta\": meta}, indent=1))\nprint(json.dumps(rows, indent=1))\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "check_s3.py",
+   "value": "\"\"\"Panel check: first-pass S3 (500 nodes, seed 303). NAMOA* 115 vs MOPSO 38.\"\"\"\nimport sys, time, json, random, itertools\nsys.path.insert(0, sys.argv[1])  # first-pass Implementation snapshot\nimport numpy as np, networkx as nx\nfrom run_benchmarks import build_scenario\nfrom module2_tier1_moastar import TierOneEngine, pareto_dominates\nfrom module3_baselines import mopso_baseline, route_cost\n\nG, s, t = build_scenario(500, 303)\nprint(\"graph\", G.number_of_nodes(), G.number_of_edges(), \"s,t\", s, t)\n\nt0 = time.perf_counter()\neng = TierOneEngine(G, s, t, max_explored=260_000)\nfront = eng.run()\nprint(f\"NAMOA* routes {len(front)} in {time.perf_counter()-t0:.1f}s\")\n\n# 1. validity: recomputed cost, simple path, mutual non-dominance\ncosts = [route_cost(G, p) for _, p in front]\nbad = sum(not np.allclose(c, g, atol=1e-6) for c, (g, _) in zip(costs, front))\nsimple = sum(len(set(p)) == len(p) for _, p in front)\ndom = sum(pareto_dominates(a, b) for a, b in itertools.permutations(costs, 2))\nprint(f\"cost mismatch {bad}, simple paths {simple}/{len(front)}, dominated pairs {dom}\")\n\n# 2. duplicates: identical cost vectors / near-identical\nfor dec in (6, 4, 3, 2):\n    print(f\"distinct cost vectors @ {dec} dp: {len({tuple(np.round(c, dec)) for c in costs})}\")\nuniq_paths = len({tuple(p) for _, p in front})\nprint(\"distinct paths\", uniq_paths)\n\n# 3. independent check: weighted-sum Dijkstra optima must sit on NAMOA* front\nrng = np.random.default_rng(0)\ncset = np.array(costs)\nspan = np.maximum(cset.max(0) - cset.min(0), 1e-9)\nmissed, found = 0, set()\nfor _ in range(400):\n    w = rng.dirichlet([1, 1, 1]) / span\n    p = nx.dijkstra_path(G, s, t, weight=lambda u, v, a: w[0]*a[\"distance\"] + w[1]*a[\"energy\"] + w[2]*a[\"risk\"])\n    c = np.array(route_cost(G, p))\n    hit = np.where(np.all(np.abs(cset - c) < 1e-6, axis=1))[0]\n    if len(hit): found.add(int(hit[0]))\n    else: missed += 1\nprint(f\"weighted-sum optima: {len(found)} distinct supported points, all on NAMOA* front: {missed == 0}\")\n\n# 4. MOPSO at first-pass budget (24 swarm, 30 iters, 2 reps, archive 60) and bigger budgets\ndef pooled(runs):\n    pts = [r for run in runs for r in run]\n    nd = [c for c, _ in pts if not any(pareto_dominates(o, c) for o, _ in pts)]\n    return {tuple(np.round(c, 6)) for c in nd}\n\nnamoa_set = {tuple(np.round(c, 6)) for c in costs}\nfor sw, it, reps, arch in [(24, 30, 2, 60), (24, 30, 2, 500), (100, 200, 1, 500), (100, 200, 5, 500)]:\n    t0 = time.perf_counter()\n    runs = [mopso_baseline(G, s, t, seed=303 + r, swarm_size=sw, iterations=it, archive_size=arch).routes for r in range(reps)]\n    P = pooled(runs)\n    beats = sum(any(pareto_dominates(m, n) for m in P) for n in namoa_set)\n    print(f\"MOPSO {sw}x{it}x{reps} arch {arch}: per-run {[len(r) for r in runs]}, pooled ND {len(P)}, \"\n          f\"on NAMOA* front {len(P & namoa_set)}, NAMOA* pts beaten {beats}, {time.perf_counter()-t0:.0f}s\", flush=True)\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Input",
+   "value": "check_s3.log; graph S3_500_dense seed 303, code at commit e0c3f28"
+  },
+  {
+   "label": "NAMOA* route checks",
+   "value": "cost mismatches 0, simple paths 115/115, dominated pairs 0, distinct cost vectors at 2 dp 115, weighted-sum optima found 14, all on the NAMOA* front"
+  }
+ ]
+}

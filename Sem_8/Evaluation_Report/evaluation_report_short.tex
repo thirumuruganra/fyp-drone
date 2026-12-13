@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\input{tables/numbers.tex}
+\makeatletter\newcommand{\tabrows}[1]{\@@input #1 }\makeatother
+
+\definecolor{plainbg}{HTML}{EEF4FB}
+\definecolor{plainframe}{HTML}{1F5FA8}
+\definecolor{warnbg}{HTML}{FFF4E5}
+\definecolor{warnframe}{HTML}{C8741A}
+\newtcolorbox{plain}[1][In plain words]{colback=plainbg,colframe=plainframe,
+  fonttitle=\bfseries\small,title=#1,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+\newtcolorbox{caveat}[1][Be careful here]{colback=warnbg,colframe=warnframe,
+  fonttitle=\bfseries\small,title=#1,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt}
+
+\setlist{itemsep=1pt,topsep=2pt}
+\captionsetup{font=small,labelfont=bf}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\newcommand{\NAMOA}{NAMOA*}
+
+\title{\textbf{Evaluation and Benchmarking Report (Short Version)}\\[4pt]
+\large Two-Tier Multi-Objective Route Planning for Delivery Drones}
+\author{Final Year Project}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+%=====================================================================
+\section{Summary}
+%=====================================================================
+
+\begin{plain}[The one-paragraph version]
+A delivery drone can fly many routes between two points. Some are short, some save battery, some stay
+away from people and tall buildings. No route wins on all three. Our planner first finds \emph{all} the
+routes that are not beaten on every count (Tier~1, using \NAMOA{}). Then, for each parcel, it picks the
+route that suits that parcel best (Tier~2).
+\end{plain}
+
+\noindent Tested on 9 synthetic graphs and \NumCases{} cases over six real-region lattices:
+\begin{enumerate}
+  \item \textbf{Complete.} No baseline route ever beat a \NAMOA{} route, and \NAMOA{} hit its search limit
+        in \NumTruncated{} cases, so every front it returned is complete.
+  \item \textbf{Fast.} Tier~1 took a median of \TOneMedian{}~s per real case (at most \TOneMax{}~s).
+        One MOPSO run took a median of \MopsoRunMedian{}~s.
+  \item \textbf{The swarm misses routes.} Ten pooled MOPSO runs found \PooledSharePct\% of the best routes on
+        average, but only \BandDShare\% when more than 100 exist.
+  \item \textbf{Tier~2 is nearly free:} \TTwoMedianMs{}~ms per pick; \NonExtremePct\% of picks were compromise routes.
+  \item \textbf{Cost over 100 parcels:} \AmHundred{}~s for the two-tier planner (Tier~1 once plus Tier~2 per parcel),
+        \AmWsHundred{}~s for weighted-sum A*, \AmMoHundred{}~s for MOPSO.
+  \item \textbf{Panel's S3 question} (\SThreeNamoa{} against \SThreeFirst{} routes): MOPSO's budget was too
+        small; the evaluation was correct (Section~\ref{sec:s3}).
+\end{enumerate}
+
+%=====================================================================
+\section{The problem}
+%=====================================================================
+Every route has three costs, all lower-is-better: \textbf{distance} (km), \textbf{energy} (battery, higher
+when climbing or flying into wind) and \textbf{risk} (closeness to buildings, ground, crowds, restricted
+zones, water, crosswind, gusts, signal loss).
+
+Route $a$ \emph{dominates} route $b$ if $a$ is no worse on all three costs and better on at least one.
+The routes nobody dominates form the \textbf{Pareto front} (Figure~\ref{fig:pareto}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.55\linewidth]{fig_concept_pareto.png}
+  \caption{The Pareto front with two costs. Filled dots are unbeaten routes; hollow dots are beaten.}
+  \label{fig:pareto}
+\end{figure}
+
+\begin{plain}
+The front is a menu. Which item to pick depends on the parcel: a vaccine wants a fast route, glassware a
+safe one, a heavy load a frugal one. Tier~1 builds the menu once per start, goal and weather; Tier~2 picks
+from it for every parcel.
+\end{plain}
+
+%=====================================================================
+\section{Test airspace}
+%=====================================================================
+The planner sees the sky as a \textbf{graph}: points in the air (nodes) joined by straight flight legs
+(edges), each leg priced with its three costs.
+
+\textbf{Synthetic graphs.} Jittered grids about 1.3~km across with random hills and obstacles: 3 sizes
+(S1/S2/S3 = 50/200/500 nodes) $\times$ 3 obstacle densities (0.05/0.20/0.40) = 9 scenarios.
+
+\textbf{Real-region lattices.} Six 6~km $\times$ 6~km areas (A to F), nodes every 200~m, built from public
+terrain, building, restricted-zone and water data. Nodes fly at ground + max(60~m, building + 15~m); nodes above
+120~m AGL and inside restricted zones are removed. Each area is tested in 3 winds (calm, SW and NE monsoon at
+25~km/h) $\times$ 3 trip lengths (1.5--2.5~km, 3--4~km, $\geq$5~km) = \NumCases{} cases.
+
+\begin{table}[H]
+  \centering\small
+  \caption{The six real-region lattices.}
+  \label{tab:areas}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{l l r r r r r r l}
+    \toprule
+    Area & Character & Nodes & Edges & Buildings & \makecell{Restr.\\zones} & \makecell{Water\\zones} & \makecell{Tallest\\bldg (m)} & \makecell[l]{Ground\\height (m)}\\
+    \midrule
+    \tabrows{tables/tab_areas.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig_real_areas_map.png}
+  \caption{Terrain, buildings and restricted zones of the six real areas.}
+  \label{fig:maps}
+\end{figure}
+
+%=====================================================================
+\section{Algorithms}
+%=====================================================================
+
+\textbf{Baselines.} \emph{Single-objective A*} finds the single best route for one cost; run three times it
+gives the shortest, most frugal and safest routes (the corners of the front). \emph{Weighted-sum A*} folds the
+three costs into one number. \emph{MOPSO} is a particle swarm heuristic. Our planner is \NAMOA{} + Tier~2.
+
+\begin{algorithm}[H]
+\caption{\NAMOA{} (Tier 1): exact search for the whole front}
+\label{alg:namoa}
+\begin{algorithmic}[1]
+\Require graph $G$, start $s$, goal $t$, lower bound $h(n) = (\text{straight-line}(n,t),\ \text{straight-line}(n,t),\ 0)$
+\Ensure every unbeaten route from $s$ to $t$
+\State $\textsc{Open} \gets \{(s, \mathbf{0})\}$;\ \ $\textsc{Front} \gets \emptyset$
+\While{$\textsc{Open}$ is not empty \textbf{and} under the limit of \MaxExplored{} labels}
+  \State take the label $(n, \mathbf{g})$ with the smallest normalised $\mathbf{g} + h(n)$
+  \If{it is dead, \textbf{or} a route in $\textsc{Front}$ dominates $\mathbf{g} + h(n)$} \textbf{continue} \EndIf
+  \If{$n = t$} add $\mathbf{g}$ and its route to $\textsc{Front}$; \textbf{continue} \EndIf
+  \For{each neighbour $m$ of $n$ not already on this route}
+    \State $\mathbf{g}' \gets \mathbf{g} + \text{cost}(n,m)$
+    \If{a live label at $m$ dominates or equals $\mathbf{g}'$, \textbf{or} $\textsc{Front}$ dominates $\mathbf{g}' + h(m)$} \textbf{continue} \EndIf
+    \State mark dead the labels at $m$ that $\mathbf{g}'$ dominates; add $(m, \mathbf{g}')$ to $\textsc{Open}$
+  \EndFor
+\EndWhile
+\State \Return $\textsc{Front}$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{plain}
+Ordinary A* keeps one cheapest way to reach each junction. \NAMOA{} keeps every way that is not beaten on all
+three costs, and drops a way only when it can no longer end up on the front.
+\end{plain}
+
+\begin{algorithm}[H]
+\caption{Tier 2: pick a route for one parcel}
+\label{alg:tier2}
+\begin{algorithmic}[1]
+\Require front from Tier~1; parcel tags fragility $F$, weight $W$, urgency $U$, priority $P$ (1 to 5)
+\State $w_{\text{risk}}, w_{\text{dist}}, w_{\text{energy}} \gets 2F,\ 3U,\ 2W$, scaled to sum to 1
+\If{$P \geq 4$} $w_k \gets w_k^{1.07} / \sum_j w_j^{1.07}$ \Comment{sharpen the main concern} \EndIf
+\State scale each cost to $[0,1]$ over the front: $\tilde c_{ik}$
+\State \Return route $i$ with the highest $\sum_k w_k (1 - \tilde c_{ik})$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{Weighted-sum A* (baseline)}
+\begin{algorithmic}[1]
+\Require weights $(w_d, w_e, w_r)$
+\State run single-objective A* for each cost; $\text{span}_k \gets$ range of cost $k$ over those 3 routes
+\State \Return A* with edge cost $\sum_k w_k\, c_k(u,v) / \text{span}_k$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[H]
+\caption{MOPSO (baseline)}
+\begin{algorithmic}[1]
+\Require swarm size $N$, rounds $T$, archive size $A$
+\State seed 4 particles with weighted shortest routes, the rest with biased random walks
+\For{$T$ rounds, for each particle $j$}
+  \State pick a leader from the archive and random weights $\mathbf{w}$
+  \State with prob.\ 0.7: keep the start of $\text{pbest}_j$ or the leader, finish with the $\mathbf{w}$-shortest route;
+         otherwise: new random walk
+  \State update $\text{pbest}_j$ (if dominated, or with prob.\ 0.35 if tied); add to archive if unbeaten
+  \State if archive exceeds $A$, keep the $A$ routes farthest from its centre
+\EndFor
+\State \Return the archive
+\end{algorithmic}
+\end{algorithm}
+
+\noindent MOPSO budgets: synthetic \SynReps{} runs $\times$ \SynSwarm{} particles $\times$ \SynIters{} rounds;
+real \RealReps{} runs $\times$ \RealSwarm{} $\times$ \RealIters.
+
+\textbf{How results are measured.} All methods' routes are pooled and the unbeaten ones form the
+\emph{reference front}. Because \NAMOA{} is exact, the reference front always equalled the \NAMOA{} front.
+The main measure is the \textbf{share}: the fraction of reference routes a method found. Hypervolume (the
+area a front covers) is also reported, but it can stay near 100\% while many close-together routes are missing.
+
+%=====================================================================
+\section{Results}
+%=====================================================================
+
+\subsection{Synthetic graphs}
+\begin{table}[H]
+  \centering\small
+  \caption{Synthetic results. ``Pooled found'': \NAMOA{} routes found by any of the \SynReps{} MOPSO runs.}
+  \label{tab:syn}
+  \begin{tabular}{l r r r r r r r r}
+    \toprule
+    Size & Nodes & Density & \makecell{\NAMOA{}\\front} & \makecell{\NAMOA{}\\time (s)} & \makecell{Pooled\\found} & \makecell{Found\\per run} & \makecell{MOPSO run\\time (s)} & \makecell{HV ratio\\per run}\\
+    \midrule
+    \tabrows{tables/tab_syn.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+\noindent Fronts are small (1 to 28 routes), so MOPSO found them in \SynMatched{} of \SynScenarios{} scenarios.
+The difference is time: \NAMOA{} at most \SynNamoaMax{}~s, one MOPSO run \SynRunMin{} to \SynRunMax{}~s.
+
+\subsection{Real-region lattices}
+\NAMOA{} returned \NamoaRoutes{} best routes in total (median front \FrontMedian, largest \FrontMax);
+ten pooled MOPSO runs found \PooledFound{} of them.
+
+\begin{table}[H]
+  \centering\small
+  \caption{Real cases grouped by how many best routes exist.}
+  \label{tab:bands}
+  \begin{tabular}{l r r r}
+    \toprule
+    Front size & Cases & MOPSO pooled share (\%) & Median \NAMOA{} time (s)\\
+    \midrule
+    1 to 10    & \BandAN & \BandAShare & \BandATOne\\
+    11 to 30   & \BandBN & \BandBShare & \BandBTOne\\
+    31 to 100  & \BandCN & \BandCShare & \BandCTOne\\
+    over 100   & \BandDN & \BandDShare & \BandDTOne\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{fig_real_share_time.png}
+  \caption{Left: share of best routes found by pooled MOPSO against front size. Right: \NAMOA{} time
+  against front size, with one-run MOPSO times (log scale).}
+  \label{fig:share}
+\end{figure}
+
+\begin{plain}
+Long trips have many more best routes (about 100 instead of 5 to 25). That is where MOPSO struggles, finding
+about half of them. \NAMOA{} time grows with front size, but its median stays under a second.
+\end{plain}
+
+\subsection{Tier 2}
+\begin{table}[H]
+  \centering\small
+  \caption{Parcel presets, derived weights, and pick outcomes over \NumCases{} real cases.}
+  \label{tab:presets}
+  \begin{tabular}{l c c c c c c c r r}
+    \toprule
+    Preset & F & W & U & P & $w_{\text{dist}}$ & $w_{\text{energy}}$ & $w_{\text{risk}}$ & \makecell{Compromise\\(\%)} & \makecell{Same as\\wtd A* (\%)}\\
+    \midrule
+    \tabrows{tables/tab_tier2.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Cost over many parcels}
+Tier~1 runs once (\AmTOne~s); Tier~2 runs per parcel (\AmTTwoMs~ms). Weighted-sum A* reruns per parcel
+(\AmWsOneMs~ms each), MOPSO too (\MopsoRunMedian~s each).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{fig_amortization.png}
+  \caption{Total planning time against number of parcels (missions). The two-tier line includes Tier~1 and every Tier~2 pick.}
+  \label{fig:amort}
+\end{figure}
+
+\begin{caveat}
+Below \AmBreakeven{} parcels, weighted-sum A* is cheaper in total, and it flies the same route as Tier~2 in
+\SameAsWeightedPct\% of picks. The two-tier design pays off on busy routes.
+\end{caveat}
+
+%=====================================================================
+\section{The panel's question: \SThreeNamoa{} routes against \SThreeFirst}
+\label{sec:s3}
+%=====================================================================
+We rebuilt the Phase~1 S3 graph (500 nodes, dense) and checked the \SThreeNamoa{} \NAMOA{} routes: every cost
+recomputed correctly, every route is loop-free, none dominates another, and 400 independent weighted-sum
+searches found nothing outside the \NAMOA{} front. We then reran MOPSO at bigger budgets.
+
+\begin{table}[H]
+  \centering\small
+  \caption{S3 recheck. ``Optimal'': MOPSO routes on the \NAMOA{} front. ``Beaten'': \NAMOA{} routes dominated by MOPSO.}
+  \label{tab:s3}
+  \begin{tabular}{l l r r r r}
+    \toprule
+    Run & Budget & Routes & Optimal & Beaten & Time (s)\\
+    \midrule
+    \tabrows{tables/tab_s3.tex}
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{plain}[Answer to the panel]
+The evaluation was correct. \NAMOA{} is exact, so it finds every best route; MOPSO had only 24 particles for
+30 rounds and ran out of budget. A bigger archive changed nothing. With 70 times the budget MOPSO reached
+\SThreeFive{} routes in \SThreeFiveSec~s, still fewer than \NAMOA{}'s \SThreeNamoa{} in \SThreeNamoaSec~s, and it
+never beat a \NAMOA{} route.
+\end{plain}
+
+%=====================================================================
+\section{Limitations}
+%=====================================================================
+\begin{itemize}
+  \item Real-lattice MOPSO budget is smaller than the synthetic one. Risk weights are not calibrated on accident data.
+  \item Timings are from one laptop; compare ratios, not seconds. \NAMOA{} time grows with front size.
+  \item Each front is for one wind; about half of calm-air routes lose their place in monsoon wind, so Tier~1 reruns when weather changes.
+\end{itemize}
+\noindent Details (cost formulas, risk components, per-area tables, reproduction) are in the full report.
+
+\end{document}
