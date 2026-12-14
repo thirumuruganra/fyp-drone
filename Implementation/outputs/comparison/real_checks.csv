@@ -1,0 +1,4 @@
+run,cases,namoa_truncated,mopso_run_rows,namoa_min_hv_ratio,namoa_max_igd,namoa_max_igd_plus,namoa_max_epsilon_add,namoa_cases_not_ideal,not_ideal_cases
+benchmarks_real,72,0,720,1.0,0.0,0.0,0.0,0,
+benchmarks_real_medium_dec,72,0,720,1.0,0.0,0.0,0.0,0,
+benchmarks_real_full,72,0,2160,1.0,0.0,0.0,0.0,0,

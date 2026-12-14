@@ -92,8 +92,38 @@ class HelperTests(unittest.TestCase):
         self.assertGreater(mean_obstacle(dense), mean_obstacle(sparse))
 
 
+class CachedLayerCountTests(unittest.TestCase):
+    """--prepare records per-layer counts; the cached GeoPackages must still match them."""
+
+    # manifest -> cache dir it describes (cache/osm_2026-10 = Oct 2026 layers, run before Dec)
+    MANIFESTS = (("benchmarks_real", "osm_2026-10"), ("benchmarks_real_full", ""))
+
+    def test_cached_geopackage_counts_match_manifest(self):
+        import pyogrio
+        import config as cfg
+        checked = 0
+        for run, cache in self.MANIFESTS:
+            manifest = IMPLEMENTATION_DIR / "outputs" / run / "areas_manifest.json"
+            if not manifest.exists():
+                continue
+            for area_id, entry in json.loads(manifest.read_text(encoding="utf-8"))["areas"].items():
+                lat, lon = entry["center"]
+                gpkg = (IMPLEMENTATION_DIR / cfg.CACHE_DIR / cache
+                        / f"osm_{lat:.4f}_{lon:.4f}_{int(cfg.OSM_FETCH_RADIUS_M)}.gpkg")
+                if "layer_counts" not in entry or not gpkg.exists():
+                    continue
+                have = {str(n) for n in pyogrio.list_layers(gpkg)[:, 0]}
+                for layer, count in entry["layer_counts"].items():
+                    with self.subTest(run=run, area=area_id, layer=layer):  # empty layers are never written
+                        got = pyogrio.read_info(gpkg, layer=layer)["features"] if layer in have else 0
+                        self.assertEqual(got, count)
+                checked += 1
+        if not checked:
+            self.skipTest("no areas_manifest.json with a cached OSM GeoPackage (run_real_benchmarks.py --prepare)")
+
+
 class SmokeRunTests(unittest.TestCase):
-    """Fixture lattice (hand-made layers, NOT real data) through the whole runner."""
+    """Fixture lattice (2 km real OSM clip + hand-made DEM) through the whole runner."""
 
     def test_smoke_run_resume_and_plots_only(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -6,8 +6,12 @@ Reads the frozen benchmark outputs (Implementation/outputs/benchmarks*,
 figures/*.png, tables/*.tex and tables/numbers.tex, so every number in the
 report comes straight from the data.
 
-    python Evaluation_Report/scripts/make_figures.py
+    python Sem_8/Evaluation_Report/scripts/make_figures.py
+    python Sem_8/Evaluation_Report/scripts/make_figures.py --syn Implementation/outputs/benchmarks_full --real Implementation/outputs/benchmarks_real_full --out Sem_8/Evaluation_Report/full_budget
+
+Defaults regenerate the report set (benchmarks, benchmarks_real -> figures/, tables/).
 """
+import argparse
 import csv
 import json
 import shutil
@@ -21,13 +25,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[3]
 REPORT = Path(__file__).resolve().parents[1]
-SYN = REPO / "Implementation/outputs/benchmarks"
-REAL = REPO / "Implementation/outputs/benchmarks_real"
-FIG, TAB = REPORT / "figures", REPORT / "tables"
-FIG.mkdir(exist_ok=True)
-TAB.mkdir(exist_ok=True)
+_ap = argparse.ArgumentParser(description="Evaluation report figures, tables, number macros")
+_ap.add_argument("--syn", type=Path, default=REPO / "Implementation/outputs/benchmarks")
+_ap.add_argument("--real", type=Path, default=REPO / "Implementation/outputs/benchmarks_real")
+_ap.add_argument("--out", type=Path, default=REPORT, help="writes <out>/figures and <out>/tables")
+_args = _ap.parse_args()
+SYN, REAL = _args.syn, _args.real
+FIG, TAB = _args.out / "figures", _args.out / "tables"
+FIG.mkdir(parents=True, exist_ok=True)
+TAB.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(REPO / "Implementation"))
 from module4_tier2_payload import PAYLOAD_PRESETS, TierTwoSelector  # noqa: E402
 
