@@ -55,7 +55,7 @@ how heavy, how urgent, how important) and picks one route from that list in well
 We compare the planner with three kinds of baseline on 9 synthetic airspace graphs and on \NumCases{} cases over six
 real-region lattices built from terrain, building and restricted-zone data. On the real lattices
 \NAMOA{} finished every case without hitting its search limit, took a median of \TOneMedian{}~s,
-and was about \Speedup{} times faster than one run of the swarm baseline (MOPSO). Ten MOPSO runs
+and was about \Speedup{} times faster than one run of the swarm baseline (MOPSO). \RealReps{} MOPSO runs
 together found \PooledSharePct\% of the best routes on average; a single run found \RunSharePct\%.
 The report also answers the review panel's question about the 500-node synthetic case, where
 \NAMOA{} returned \SThreeNamoa{} routes and MOPSO only \SThreeFirst.
@@ -85,7 +85,7 @@ routes quickly?
   \item \textbf{Fast enough.} Tier~1 took a median of \TOneMedian{}~s per real case
         (from \TOneMin{}~s up to \TOneMax{}~s). One MOPSO run took a median of \MopsoRunMedian{}~s.
   \item \textbf{The swarm misses routes, more so on harder cases.} When there are at most 10 best routes,
-        ten pooled MOPSO runs found \BandAShare\% of them. When there are more than 100, they found
+        \RealReps{} pooled MOPSO runs found \BandAShare\% of them. When there are more than 100, they found
         only \BandDShare\%.
   \item \textbf{Tier~2 is nearly free.} Picking a route from the list took a median of \TTwoMedianMs{}~ms.
         In \NonExtremePct\% of the \NumPicks{} picks the chosen route was a compromise route,
@@ -186,7 +186,7 @@ They are named A to F in this report.
   \item A node that would need more than 120~m above ground is removed, because that is the legal height limit.
   \item Nodes and edges inside restricted zones are removed.
   \item Terrain heights, building footprints and heights, restricted zones and water come from public map
-        and elevation data.
+        and elevation data (map data as of December 2026).
 \end{itemize}
 
 \begin{table}[H]
@@ -515,7 +515,7 @@ add little area. That is why this report leads with the reference share, which c
 \end{caveat}
 
 \paragraph{Fairness of the MOPSO comparison.} MOPSO is random, so one run may be unlucky. We report both the
-average single run and all runs pooled. Pooling ten runs is generous to MOPSO: it gets ten times the time of
+average single run and all runs pooled. Pooling \RealReps{} runs is generous to MOPSO: it gets \RealReps{} times the time of
 one run. Timings are wall-clock on one laptop.
 
 %=====================================================================
@@ -558,7 +558,7 @@ kept is slightly worse on at least one cost. The HV ratio of 0.98 shows how clos
 
 \subsection{Overall}
 Over \NumCases{} cases \NAMOA{} returned \NamoaRoutes{} best routes (median front \FrontMedian, smallest
-\FrontMin, largest \FrontMax). Ten pooled MOPSO runs found \PooledFound{} of them. MOPSO found the whole front
+\FrontMin, largest \FrontMax). \RealReps{} pooled MOPSO runs found \PooledFound{} of them. MOPSO found the whole front
 in \FullFrontCases{} cases, and the largest front it found completely had only \FullFrontMaxSize{} routes.
 
 \begin{table}[H]
@@ -588,9 +588,9 @@ in \FullFrontCases{} cases, and the largest front it found completely had only \
 \end{table}
 
 \begin{plain}
-Longer trips have many more best routes (around 100 instead of 5 to 25), because there are more ways to trade
-distance for safety along the way. That is where MOPSO struggles: on long trips it finds only about half of
-the best routes, even with ten runs. \NAMOA{} still finishes in under a second on median.
+Longer trips have many more best routes (around 110 instead of 5 to 25), because there are more ways to trade
+distance for safety along the way. That is where MOPSO struggles: on long trips it finds only about two thirds
+of the best routes, even with \RealReps{} runs. \NAMOA{} still finishes in under a second on median.
 \end{plain}
 
 \subsection{Harder cases: bigger fronts}
@@ -637,7 +637,7 @@ front, not with the size of the map: every area has between 780 and 900 nodes.
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{fig_real_example_front.png}
-  \caption{One long trip in Area~A under SW wind. \NAMOA{} found \ExNamoa{} best routes; ten MOPSO runs together
+  \caption{One long trip in Area~A under SW wind. \NAMOA{} found \ExNamoa{} best routes; \RealReps{} MOPSO runs together
   found \ExMopso{} distinct unbeaten routes, which covered \ExShare\% of the reference front.}
   \label{fig:example-front}
 \end{figure}
@@ -689,7 +689,7 @@ built for that wind.
 
 \begin{plain}
 Only about half of the calm-air routes stay unbeaten once the wind blows, although together they still cover
-99\% of the hypervolume. In words: old routes are still decent, but about half are no longer the best.
+98.5\% of the hypervolume. In words: old routes are still decent, but about half are no longer the best.
 Tier~1 should be rerun when the weather changes.
 \end{plain}
 
@@ -780,15 +780,13 @@ than \NAMOA{} found in \SThreeNamoaSec~s. No MOPSO route ever beat a \NAMOA{} ro
 \end{plain}
 
 \noindent What we changed after the review: MOPSO now gets a much larger budget (\SynReps{} runs of
-\SynSwarm{}$\times$\SynIters{} on synthetic graphs), results report both one run and all runs pooled, and the
+\SynSwarm{}$\times$\SynIters{} on synthetic graphs and real lattices), results report both one run and all runs pooled, and the
 reference share is reported next to HV so missing routes cannot hide.
 
 %=====================================================================
 \section{Limitations}
 %=====================================================================
 \begin{itemize}
-  \item \textbf{MOPSO budget on real lattices} is smaller (\RealReps{} runs of \RealSwarm$\times$\RealIters) than on
-        synthetic graphs. A bigger budget would find more routes, at a higher time cost.
   \item \textbf{Risk weights} are engineering choices, not calibrated against accident data. Some hazard layers
         (weather, communication loss) use simple placeholders.
   \item \textbf{Timings} come from one laptop running Python. Ratios between methods matter more than
@@ -850,14 +848,17 @@ reference share is reported next to HV so missing routes cannot hide.
 %=====================================================================
 From the project root:
 \begin{verbatim}
-python Implementation/run_benchmarks.py          # synthetic graphs
-python Implementation/run_real_benchmarks.py     # real lattices
-python Evaluation_Report/scripts/make_figures.py # figures, tables, numbers
-cd Evaluation_Report && latexmk -pdf evaluation_report.tex
+cd Implementation
+python run_benchmarks.py --output-dir outputs/benchmarks_full
+python run_real_benchmarks.py --report-scale \
+    --output-dir outputs/benchmarks_real_full
+cd ..
+python Sem_8/Evaluation_Report/scripts/make_figures.py
+cd Sem_8/Evaluation_Report && latexmk -pdf evaluation_report.tex
 \end{verbatim}
 The S3 recheck uses the Phase~1 code: export it with
 \verb|git archive e0c3f28 Implementation| into a folder, then run
-\verb|python Evaluation_Report/scripts/check_s3.py <folder>|.
+\verb|python Sem_8/Evaluation_Report/scripts/check_s3.py <folder>|.
 Every number in this report is read from the benchmark outputs by \verb|make_figures.py|; none is typed by hand.
 
 \end{document}

@@ -1,15 +1,13 @@
 """
 Figures, tables and number macros for the Evaluation & Benchmarking Report.
 
-Reads the frozen benchmark outputs (Implementation/outputs/benchmarks*,
-29 Oct 2026) and the S3 recheck (Evaluation_Report/data). Writes
-figures/*.png, tables/*.tex and tables/numbers.tex, so every number in the
-report comes straight from the data.
+Reads the full-budget benchmark outputs (Implementation/outputs/benchmarks_full,
+benchmarks_real_full: MOPSO 30 x 100 x 200, OSM Dec 2026) and the S3 recheck
+(Evaluation_Report/data). Writes figures/*.png, tables/*.tex and
+tables/numbers.tex, so every number in the report comes straight from the data.
 
     python Sem_8/Evaluation_Report/scripts/make_figures.py
-    python Sem_8/Evaluation_Report/scripts/make_figures.py --syn Implementation/outputs/benchmarks_full --real Implementation/outputs/benchmarks_real_full --out Sem_8/Evaluation_Report/full_budget
-
-Defaults regenerate the report set (benchmarks, benchmarks_real -> figures/, tables/).
+    python Sem_8/Evaluation_Report/scripts/make_figures.py --syn <dir> --real <dir> --out <dir>   # other run
 """
 import argparse
 import csv
@@ -28,8 +26,8 @@ from PIL import Image, ImageDraw, ImageFont
 REPO = Path(__file__).resolve().parents[3]
 REPORT = Path(__file__).resolve().parents[1]
 _ap = argparse.ArgumentParser(description="Evaluation report figures, tables, number macros")
-_ap.add_argument("--syn", type=Path, default=REPO / "Implementation/outputs/benchmarks")
-_ap.add_argument("--real", type=Path, default=REPO / "Implementation/outputs/benchmarks_real")
+_ap.add_argument("--syn", type=Path, default=REPO / "Implementation/outputs/benchmarks_full")
+_ap.add_argument("--real", type=Path, default=REPO / "Implementation/outputs/benchmarks_real_full")
 _ap.add_argument("--out", type=Path, default=REPORT, help="writes <out>/figures and <out>/tables")
 _args = _ap.parse_args()
 SYN, REAL = _args.syn, _args.real

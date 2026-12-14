@@ -61,7 +61,7 @@ route that suits that parcel best (Tier~2).
         in \NumTruncated{} cases, so every front it returned is complete.
   \item \textbf{Fast.} Tier~1 took a median of \TOneMedian{}~s per real case (at most \TOneMax{}~s).
         One MOPSO run took a median of \MopsoRunMedian{}~s.
-  \item \textbf{The swarm misses routes.} Ten pooled MOPSO runs found \PooledSharePct\% of the best routes on
+  \item \textbf{The swarm misses routes.} \RealReps{} pooled MOPSO runs found \PooledSharePct\% of the best routes on
         average, but only \BandDShare\% when more than 100 exist.
   \item \textbf{Tier~2 is nearly free:} \TTwoMedianMs{}~ms per pick; \NonExtremePct\% of picks were compromise routes.
   \item \textbf{Cost over 100 parcels:} \AmHundred{}~s for the two-tier planner (Tier~1 once plus Tier~2 per parcel),
@@ -103,7 +103,7 @@ The planner sees the sky as a \textbf{graph}: points in the air (nodes) joined b
 (S1/S2/S3 = 50/200/500 nodes) $\times$ 3 obstacle densities (0.05/0.20/0.40) = 9 scenarios.
 
 \textbf{Real-region lattices.} Six 6~km $\times$ 6~km areas (A to F), nodes every 200~m, built from public
-terrain, building, restricted-zone and water data. Nodes fly at ground + max(60~m, building + 15~m); nodes above
+terrain, building, restricted-zone and water data (map data as of December 2026). Nodes fly at ground + max(60~m, building + 15~m); nodes above
 120~m AGL and inside restricted zones are removed. Each area is tested in 3 winds (calm, SW and NE monsoon at
 25~km/h) $\times$ 3 trip lengths (1.5--2.5~km, 3--4~km, $\geq$5~km) = \NumCases{} cases.
 
@@ -229,7 +229,7 @@ The difference is time: \NAMOA{} at most \SynNamoaMax{}~s, one MOPSO run \SynRun
 
 \subsection{Real-region lattices}
 \NAMOA{} returned \NamoaRoutes{} best routes in total (median front \FrontMedian, largest \FrontMax);
-ten pooled MOPSO runs found \PooledFound{} of them.
+\RealReps{} pooled MOPSO runs found \PooledFound{} of them.
 
 \begin{table}[H]
   \centering\small
@@ -256,8 +256,8 @@ ten pooled MOPSO runs found \PooledFound{} of them.
 \end{figure}
 
 \begin{plain}
-Long trips have many more best routes (about 100 instead of 5 to 25). That is where MOPSO struggles, finding
-about half of them. \NAMOA{} time grows with front size, but its median stays under a second.
+Long trips have many more best routes (about 110 instead of 5 to 25). That is where MOPSO struggles, finding
+only about two thirds of them. \NAMOA{} time grows with front size, but its median stays under a second.
 \end{plain}
 
 \subsection{Tier 2}
@@ -322,7 +322,7 @@ never beat a \NAMOA{} route.
 \section{Limitations}
 %=====================================================================
 \begin{itemize}
-  \item Real-lattice MOPSO budget is smaller than the synthetic one. Risk weights are not calibrated on accident data.
+  \item Risk weights are not calibrated on accident data.
   \item Timings are from one laptop; compare ratios, not seconds. \NAMOA{} time grows with front size.
   \item Each front is for one wind; about half of calm-air routes lose their place in monsoon wind, so Tier~1 reruns when weather changes.
 \end{itemize}
