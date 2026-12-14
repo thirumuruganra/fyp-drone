@@ -31,7 +31,8 @@ import config as cfg
 import sim_config as scfg
 from env_data import (ElevationGrid, LocalFrame, LocalRasterProvider, _first_number,
                       building_height_m, default_elevation_providers, fetch_elevations,
-                      fetch_osm_layers, fetch_osm_roads, load_dotenv, FIXTURE_DEM)
+                      fetch_osm_layers, fetch_osm_roads, load_dotenv, require_osm_data, FIXTURE_DEM,
+                      OSMDataError)
 from sim_region import BundleError, region_dir, sample_grid
 
 BUNDLE_VERSION = 1
@@ -175,7 +176,7 @@ def build_bundle(region_id: str, center: Sequence[float], box_m: float, depot: S
                  margin_m: float = scfg.SIM_MARGIN_M,
                  dem_step_m: float = scfg.SIM_DEM_FETCH_M,
                  dsm_filter_mode: str = scfg.SIM_DSM_FILTER,
-                 offline: bool = False, strict: bool = False,
+                 offline: bool = False, strict: bool = False, allow_empty: bool = False,
                  dem_path: Optional[str] = None,
                  osm_radius_m: float = cfg.OSM_FETCH_RADIUS_M,
                  cache_dir: Optional[str] = None,
@@ -226,6 +227,8 @@ def build_bundle(region_id: str, center: Sequence[float], box_m: float, depot: S
                                   offline=offline,
                                   fixture_dir=str(_paths.FIXTURE_DIR) if offline else None)
         fixture = fixture or (offline and len(layers.get("buildings", [])) > 0)
+        if not offline:
+            require_osm_data(layers, allow_empty)
     if roads is None:
         roads = fetch_osm_roads(center[0], center[1], dist_m=osm_radius_m, cache_dir=cache_dir,
                                 offline=offline)
@@ -331,6 +334,8 @@ def main(argv=None):
     p.add_argument("--dem-step-m", type=float, default=scfg.SIM_DEM_FETCH_M)
     p.add_argument("--dsm-filter", choices=["p10", "none"], default=scfg.SIM_DSM_FILTER)
     p.add_argument("--offline", action="store_true", help="hand-made fixtures (smoke tests only)")
+    p.add_argument("--allow-empty", action="store_true",
+                   help="continue when the online OSM fetch returns no features at all (default: error)")
     p.add_argument("--strict", action="store_true",
                    help="refuse fixtures, flat-ground fallback and empty building layers")
     args = p.parse_args(argv)
@@ -338,8 +343,9 @@ def main(argv=None):
         build_bundle(args.region_id, args.center, args.box_m, args.depot,
                      args.dest or scfg.SIM_DESTINATIONS, margin_m=args.margin_m,
                      dem_step_m=args.dem_step_m, dsm_filter_mode=args.dsm_filter,
-                     offline=args.offline, strict=args.strict, dem_path=args.dem)
-    except BundleError as exc:
+                     offline=args.offline, strict=args.strict, allow_empty=args.allow_empty,
+                     dem_path=args.dem)
+    except (BundleError, OSMDataError) as exc:
         raise SystemExit(f"[Region] ERROR: {exc}")
 
 

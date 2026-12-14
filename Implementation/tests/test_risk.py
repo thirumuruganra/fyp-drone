@@ -12,7 +12,7 @@ import numpy as np
 import networkx as nx
 
 import config as cfg
-from env_data import (BuildingIndex, ClassIndex, LocalFrame, WeatherSnapshot, ZoneIndex,
+from env_data import (BuildingIndex, ClassIndex, LocalFrame, LocalRasterProvider, WeatherSnapshot, ZoneIndex,
                       build_layer_indexes, fetch_osm_layers, population_class, sea_polygons)
 from module1_graph_builder import (AirspaceGraphBuilder, EdgeFeatures, LatticeAirspaceBuilder,
                                    apply_weather, risk_components)
@@ -334,6 +334,9 @@ class FixtureLatticeTests(unittest.TestCase):
         cls.G = LatticeAirspaceBuilder(weather=WeatherSnapshot(wind_speed_kmh=25, wind_dir_from_deg=225,
                                                                gust_kmh=30, precipitation_mm=2.0,
                                                                visibility_m=8000),
+                                       # DEM fixture: real roofs here stay below the 45 m lift, so only
+                                       # ground slope can make the terrain term non-zero
+                                       elevation_providers=[LocalRasterProvider(str(FIXTURES / "dem_thiruvanmiyur.json"))],
                                        **build_layer_indexes(layers, FRAME)).fetch_graph()
 
     def test_all_four_fixture_layers_load(self):

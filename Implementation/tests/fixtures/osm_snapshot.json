@@ -1,0 +1,16 @@
+{
+ "source": "OpenStreetMap contributors (ODbL), fetched via Overpass/OSMnx by env_data.fetch_osm_layers",
+ "cache_file": "osm_12.9830_80.2594_4500.gpkg",
+ "snapshot_date": "2026-10-18",
+ "centre": [
+  12.983,
+  80.2594
+ ],
+ "box_m": 2000.0,
+ "layer_counts": {
+  "buildings": 3176,
+  "restricted": 4,
+  "water": 7,
+  "landuse": 189
+ }
+}

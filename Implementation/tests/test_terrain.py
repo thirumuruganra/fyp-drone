@@ -343,12 +343,17 @@ def _fixture_index():
 class OsmLayerTests(unittest.TestCase):
     def test_fixture_buildings_become_a_height_index(self):
         idx = _fixture_index()
-        self.assertGreater(len(idx), 100)
-        self.assertEqual(idx.heights.max(), 118.0)
+        self.assertGreater(len(idx), 1000)                            # real OSM clip, not hand-drawn
+        self.assertEqual(idx.heights.max(), 42.0)
         self.assertTrue(set(np.round(idx.heights)) & {9.0, 10.0, 15.0})   # type defaults present
 
-    def test_fixture_lattice_blocks_exactly_the_tall_tower_node(self):
-        G = LatticeAirspaceBuilder(weather=CALM, building_index=_fixture_index()).fetch_graph()
+    def test_fixture_lattice_blocks_exactly_the_injected_tall_tower_node(self):
+        real = _fixture_index()                       # real OSM has no roof above 105 m here
+        self.assertEqual(LatticeAirspaceBuilder(weather=CALM, building_index=real).fetch_graph()
+                         .graph["blocked_nodes"], 0)
+        tower = BuildingIndex(real.geoms + [box(887.5, -1312.5, 912.5, -1287.5)],
+                              list(real.heights) + [118.0])  # 118 + 15 > 120 m
+        G = LatticeAirspaceBuilder(weather=CALM, building_index=tower).fetch_graph()
         self.assertEqual(G.graph["blocked_nodes"], 1)
         self.assertEqual(G.number_of_nodes(), 899)
         self.assertTrue(any(d["building"] > 0 for *_, d in G.edges(data=True)))
@@ -381,7 +386,62 @@ class OsmLayerTests(unittest.TestCase):
             none = fetch_osm_layers(cache_dir=tmp, offline=True)
             self.assertEqual(len(none["buildings"]), 0)
             fixture = fetch_osm_layers(cache_dir=tmp, offline=True, fixture_dir=str(FIXTURES))
-            self.assertGreater(len(fixture["buildings"]), 100)
+            self.assertGreater(len(fixture["buildings"]), 1000)
+
+    def test_all_empty_online_layers_raise_unless_allowed(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        import run_demo_osm
+        from env_data import OSMDataError, _empty_layer, OSM_LAYER_TAGS, require_osm_data
+        empty = {n: _empty_layer() for n in OSM_LAYER_TAGS}
+        with self.assertRaises(OSMDataError):
+            require_osm_data(empty)
+        require_osm_data(empty, allow_empty=True)
+        require_osm_data({**empty, "buildings": gpd.read_file(FIXTURES / "osm_buildings_thiruvanmiyur.geojson")})
+        args = SimpleNamespace(offline=False, no_terrain=True, no_buildings=False, no_risk_layers=False,
+                               manual_nfz=False, allow_empty=False)
+        with mock.patch.object(run_demo_osm, "fetch_osm_layers", return_value=empty):
+            with self.assertRaises(OSMDataError):
+                run_demo_osm.load_environment(args)
+            args.allow_empty = True
+            run_demo_osm.load_environment(args)
+            args.allow_empty, args.offline = False, True       # offline never raises
+            run_demo_osm.load_environment(args)
+
+    def test_local_osm_extract_is_filtered_clipped_and_cached(self):
+        from env_data import fetch_osm_layers
+        osm = ("<?xml version='1.0'?><osm version='0.6'>"
+               "<node id='1' lat='12.9830' lon='80.2594'/><node id='2' lat='12.9830' lon='80.2600'/>"
+               "<node id='3' lat='12.9835' lon='80.2600'/><node id='4' lat='12.9835' lon='80.2594'/>"
+               "<node id='5' lat='12.9900' lon='80.2700'/><node id='6' lat='12.9910' lon='80.2700'/>"
+               "<node id='7' lat='14.0' lon='81.0'/><node id='8' lat='14.0' lon='81.001'/>"
+               "<node id='9' lat='14.001' lon='81.001'/>"
+               "<way id='10'><nd ref='1'/><nd ref='2'/><nd ref='3'/><nd ref='4'/><nd ref='1'/>"
+               "<tag k='building' v='yes'/><tag k='height' v='25'/><tag k='building:levels' v='7'/></way>"
+               "<way id='11'><nd ref='5'/><nd ref='6'/><tag k='waterway' v='canal'/></way>"
+               "<way id='12'><nd ref='5'/><nd ref='2'/><tag k='highway' v='primary'/></way>"
+               "<way id='13'><nd ref='5'/><nd ref='6'/><tag k='highway' v='footway'/></way>"
+               "<way id='14'><nd ref='7'/><nd ref='8'/><nd ref='9'/><nd ref='7'/><tag k='building' v='yes'/></way>"
+               "</osm>")                                      # way 14 lies ~150 km away: outside the radius
+        with tempfile.TemporaryDirectory() as tmp:
+            pbf = Path(tmp) / "t.osm"
+            pbf.write_text(osm, encoding="utf-8")
+            cache = Path(tmp) / "cache"
+            layers = fetch_osm_layers(cache_dir=str(cache), offline=True, pbf_path=str(pbf))
+            self.assertEqual(len(layers["buildings"]), 1)           # far building clipped away
+            self.assertEqual(layers["buildings"].iloc[0]["height"], "25")
+            self.assertEqual(layers["buildings"].iloc[0]["building:levels"], "7")
+            self.assertEqual(len(layers["water"]), 1)               # waterway tag from other_tags/columns
+            self.assertEqual(layers["water"].iloc[0]["waterway"], "canal")
+            self.assertEqual(len(layers["landuse"]), 1)             # primary road kept, footway dropped
+            self.assertEqual(layers["landuse"].iloc[0]["highway"], "primary")
+            self.assertEqual(len(layers["restricted"]), 0)
+            self.assertTrue(list(cache.glob("osm_*.gpkg")))
+            pbf.unlink()                                            # second call: GeoPackage cache wins
+            again = fetch_osm_layers(cache_dir=str(cache), offline=True, pbf_path=str(pbf))
+            self.assertEqual(len(again["buildings"]), 1)
+            with self.assertRaises(FileNotFoundError):
+                fetch_osm_layers(cache_dir=tmp, offline=True, pbf_path=str(pbf))
 
     def test_failed_live_fetch_falls_back_cleanly(self):
         from env_data import fetch_osm_layers

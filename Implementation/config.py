@@ -42,6 +42,9 @@ EDGE_SAMPLE_STEP_M = 25.0        # along-edge sampling step for clearance / foot
 BUILDING_NEAR_M = 30.0           # "near a footprint" distance
 BUILDING_MARGIN_REF_M = 60.0     # vertical margin above a nearby roof at which risk is 0
 OSM_FETCH_RADIUS_M = 4500.0      # features_from_point radius (covers the 6 km box corners)
+# Optional local .osm.pbf / .osm extract, read before Overpass (empty = skipped); env var wins.
+OSM_PBF_PATH = ""
+OSM_PBF_ENV = "OSM_PBF_PATH"
 # Global-data public instances; Private.coffee formerly used the Kumi hostname.
 # Base URLs, without /interpreter. Override here for a self-hosted deployment.
 OVERPASS_ENDPOINTS = (

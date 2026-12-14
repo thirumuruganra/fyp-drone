@@ -905,18 +905,64 @@ def _clean_layer(gdf):
     return gdf[cols + ["geometry"]]
 
 
+class OSMDataError(RuntimeError):
+    """Every OSM layer came back empty on an online run."""
+
+
+def require_osm_data(layers: dict, allow_empty: bool = False) -> None:
+    """Fail loudly when a fetch silently left every layer empty (scripts used to exit 0)."""
+    if not allow_empty and not any(len(g) for g in layers.values()):
+        raise OSMDataError("every OSM layer is empty (fetch failed, nothing cached); retry, "
+                           "set OSM_PBF_PATH, use --offline, or pass --allow-empty to continue without OSM data")
+
+
+_HSTORE = re.compile(r'"((?:[^"\\]|\\.)*)"=>"((?:[^"\\]|\\.)*)"')   # GDAL other_tags (hstore)
+
+
+def _layers_from_osm_file(path: str, lat: float, lon: float, dist_m: float) -> dict:
+    """Layers from a local .osm.pbf / .osm via GDAL's OSM driver (needs no network)."""
+    import geopandas as gpd
+    import pandas as pd
+    frame = LocalFrame(lat, lon)
+    (s, w), (n, e) = frame.to_latlon(-dist_m, -dist_m), frame.to_latlon(dist_m, dist_m)
+    parts = []
+    for layer in ("points", "lines", "multipolygons"):
+        gdf = gpd.read_file(path, layer=layer, bbox=(w, s, e, n))
+        extra = [{k: v for k, v in _HSTORE.findall(t or "")} for t in gdf["other_tags"]]
+        gdf = gdf.drop(columns="other_tags").join(pd.DataFrame(extra, index=gdf.index), rsuffix="_tag")
+        parts.append(gdf)
+    allf = pd.concat(parts, ignore_index=True)
+    layers = {}
+    for name, tags in OSM_LAYER_TAGS.items():
+        keep = pd.Series(False, index=allf.index)
+        for key, want in tags.items():
+            if key in allf.columns:
+                keep |= allf[key].notna() if want is True else allf[key].isin(want)
+        layers[name] = _clean_layer(allf[keep]) if keep.any() else _empty_layer()
+    return layers
+
+
+def _write_layer_cache(layers: dict, cache_dir: str, path: str) -> None:
+    os.makedirs(cache_dir, exist_ok=True)
+    for name, gdf in layers.items():
+        if len(gdf):
+            gdf.to_file(path, layer=name, driver="GPKG")
+
+
 def fetch_osm_layers(lat: float = cfg.CENTER_LAT, lon: float = cfg.CENTER_LON,
                      dist_m: float = cfg.OSM_FETCH_RADIUS_M,
                      cache_dir: str = cfg.CACHE_DIR,
                      offline: bool = False,
                      fixture_dir: Optional[str] = None,
-                     fetcher: Optional[Callable] = None) -> dict:
+                     fetcher: Optional[Callable] = None,
+                     pbf_path: Optional[str] = None) -> dict:
     """
     OSM layers around (lat, lon): {"buildings", "restricted", "water", "landuse"}
     as EPSG:4326 GeoDataFrames, cached as one GeoPackage in cache_dir.
 
-    Order: cached GeoPackage → live Overpass/OSMnx geometry (skipped when
-    offline) → hand-made fixture layers from fixture_dir (only if given;
+    Order: cached GeoPackage → local .osm.pbf / .osm (pbf_path, env OSM_PBF_PATH or
+    config.OSM_PBF_PATH; skipped when unset) → live Overpass/OSMnx geometry (skipped
+    when offline) → fixture layers from fixture_dir (2 km real OSM clip; only if given;
     announced loudly) → empty layers.
 
     fetcher(lat, lon, dist_m, tags) → GeoDataFrame replaces live download (tests).
@@ -934,6 +980,17 @@ def fetch_osm_layers(lat: float = cfg.CENTER_LAT, lon: float = cfg.CENTER_LON,
         print(f"[OSM] Cached layers {path}: " + ", ".join(f"{k}={len(v)}" for k, v in layers.items()))
         return layers
 
+    pbf = pbf_path or os.environ.get(cfg.OSM_PBF_ENV) or cfg.OSM_PBF_PATH
+    if pbf:
+        if not os.path.exists(pbf):
+            raise FileNotFoundError(f"OSM extract not found: {pbf}")
+        layers = _layers_from_osm_file(pbf, lat, lon, dist_m)
+        if any(len(g) for g in layers.values()):
+            _write_layer_cache(layers, cache_dir, path)
+            print(f"[OSM] Local extract {pbf}: " + ", ".join(f"{k}={len(v)}" for k, v in layers.items()))
+            return layers
+        print(f"[OSM] Local extract {pbf} has no features here — trying Overpass")
+
     if not offline:
         try:
             if fetcher is None:
@@ -948,10 +1005,7 @@ def fetch_osm_layers(lat: float = cfg.CENTER_LAT, lon: float = cfg.CENTER_LON,
                         layers[name] = _empty_layer()          # no features of this kind
                     else:
                         raise
-            os.makedirs(cache_dir, exist_ok=True)
-            for name, gdf in layers.items():
-                if len(gdf):
-                    gdf.to_file(path, layer=name, driver="GPKG")
+            _write_layer_cache(layers, cache_dir, path)
             print(f"[OSM] Live osmnx: " + ", ".join(f"{k}={len(v)}" for k, v in layers.items()))
             return layers
         except Exception as exc:
@@ -965,8 +1019,8 @@ def fetch_osm_layers(lat: float = cfg.CENTER_LAT, lon: float = cfg.CENTER_LON,
             layers[name] = gpd.read_file(fixture)
             loaded.append(f"{name}={len(layers[name])}")
     if loaded:
-        print(f"[OSM] USING HAND-MADE FIXTURE layers ({', '.join(loaded)}) from {fixture_dir} "
-              f"— not real OSM data")
+        print(f"[OSM] USING FIXTURE layers ({', '.join(loaded)}) from {fixture_dir} "
+              f"— real OSM clipped to ~2 km around Thiruvanmiyur, empty beyond")
     else:
         print("[OSM] No cached layers and no network — continuing without OSM layers")
     return layers

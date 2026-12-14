@@ -58,7 +58,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import config as cfg
 from env_data import (FIXTURE_DEM, LocalFrame, LocalRasterProvider, build_layer_indexes,
                       default_elevation_providers, fetch_osm_layers, fetch_osm_roads,
-                      load_dotenv)
+                      load_dotenv, require_osm_data)
 from module1_graph_builder import LatticeAirspaceBuilder
 from module2_tier1_moastar  import TierOneEngine
 from pareto_store import ParetoStore, front_from_record
@@ -145,6 +145,8 @@ def load_environment(args, center=(cfg.CENTER_LAT, cfg.CENTER_LON), use_fixtures
         try:
             layers = fetch_osm_layers(center[0], center[1], offline=args.offline,
                                       fixture_dir=FIXTURE_DIR if args.offline and use_fixtures else None)
+            if not args.offline:
+                require_osm_data(layers, getattr(args, "allow_empty", False))
             layer_kwargs = build_layer_indexes(
                 layers, LocalFrame(*center),
                 buildings=not args.no_buildings, risk_layers=not args.no_risk_layers,
@@ -313,6 +315,8 @@ def parse_args(argv=None):
     )
     p.add_argument("--offline", action="store_true",
                    help="no network: use the cached weather snapshot, else calm")
+    p.add_argument("--allow-empty", action="store_true",
+                   help="continue when the online OSM fetch returns no features at all (default: error)")
     p.add_argument("--wind-override", nargs=2, type=float, metavar=("SPEED_KMH", "DIR_FROM_DEG"),
                    help="replace the wind: SPEED km/h blowing FROM DIR degrees (0 = north)")
     p.add_argument("--no-terrain", action="store_true", help="flat ground (skip the DEM)")

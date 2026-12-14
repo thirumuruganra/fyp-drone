@@ -32,6 +32,23 @@ class DsmFilterTests(unittest.TestCase):
         np.testing.assert_array_equal(dsm_filter(v, "none"), v)
 
 
+class EmptyOsmTests(unittest.TestCase):
+    def test_online_empty_osm_raises_unless_allowed(self):
+        from unittest import mock
+        import geopandas as gpd
+        import prepare_sim_region as psr
+        from env_data import OSMDataError, _empty_layer
+        empty = {n: _empty_layer() for n in ("buildings", "restricted", "water", "landuse")}
+        roads = gpd.GeoDataFrame({"geometry": []}, geometry="geometry", crs="EPSG:4326")
+        with tempfile.TemporaryDirectory() as tmp,                 mock.patch.object(psr, "fetch_osm_layers", return_value=empty),                 mock.patch.object(psr, "fetch_osm_roads", return_value=roads):
+            kw = dict(out_root=Path(tmp), elevation_providers=[FlatProvider()], cache_dir=tmp,
+                      dem_step_m=50.0, margin_m=50.0)
+            args = ("e", (12.9830, 80.2594), 400.0, latlon(-100, -100), [latlon(100, 100)])
+            with self.assertRaises(OSMDataError):
+                psr.build_bundle(*args, **kw)
+            psr.build_bundle(*args, allow_empty=True, **kw)
+
+
 class BundleTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
