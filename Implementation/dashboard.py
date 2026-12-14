@@ -134,13 +134,23 @@ def upload_mission(items: list, url: str, link_factory=None) -> list:
 PRESET_HINTS = {"fragile_medical": "Gentlest, lowest-risk air", "emergency_medicine": "Fastest arrival",
                 "disaster_relief": "Heavy load, saves battery", "mixed_cargo": "Balanced trade-off"}
 TAG_NAMES = {"F": "Fragility", "W": "Weight class", "U": "Urgency", "P": "Priority"}
-MIX = (("distance", "Shorter", "#1C2830"), ("energy", "Battery", "#5B7F95"), ("risk", "Safer", "#A9BCC8"))
+MIX = (("distance", "Shorter", "m1"), ("energy", "Battery", "m2"), ("risk", "Safer", "m3"))
 
 CSS = """
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root { --paper:#F2F4F3; --ink:#1C2830; --muted:#66757E; --line:#D5DCDF; --magenta:#C2187A; --amber:#B26B00; --go:#2E7D5B; }
+:root { --paper:#F2F4F3; --ink:#1C2830; --muted:#66757E; --line:#D5DCDF; --card:#FFFFFF; --magenta:#C2187A;
+        --amber:#B26B00; --amber-bg:#F6EBDA; --go:#2E7D5B; --go-bg:#E3EFE9; --alt:#8A98A0;
+        --m2:#5B7F95; --m3:#A9BCC8; --on-primary:#FFFFFF;
+        --tiles:grayscale(1) contrast(.72) brightness(1.1); }
+body { --q-primary:#1C2830 !important; }   /* NiceGUI writes Quasar colours inline on <body> */
+.body--dark { --q-primary:#C9D6DD !important; --q-dark:#1E2932 !important; --q-dark-page:#172028 !important; }
+/* night chart: same roles, inverted tiles, brighter magenta for contrast on slate */
+.body--dark { --paper:#172028; --ink:#E4EAED; --muted:#93A3AC; --line:#2C3943; --card:#1E2932; --magenta:#E5509F;
+              --amber:#E8A93C; --amber-bg:#3A2D15; --go:#6FCF9E; --go-bg:#1D3A2E; --alt:#5E6E78;
+              --m2:#7FA3B8; --m3:#46606F; --on-primary:#172028;
+              --tiles:grayscale(1) invert(1) brightness(.62) contrast(1.05); }
 body { background:var(--paper); color:var(--ink); font-family:'Barlow',system-ui,'Segoe UI',sans-serif;
        font-feature-settings:'tnum'; -webkit-font-smoothing:antialiased; }
 .nicegui-content { padding:0; gap:0; }
@@ -149,22 +159,35 @@ body { background:var(--paper); color:var(--ink); font-family:'Barlow',system-ui
          border-right:1px solid var(--line); }
 .map-wrap { position:relative; height:100vh; }
 .map-wrap .nicegui-leaflet { width:100%; height:100%; }
-.leaflet-tile-pane { filter:grayscale(1) contrast(.72) brightness(1.1); opacity:.85; }
+.leaflet-tile-pane { filter:var(--tiles); opacity:.85; }
+.leaflet-container { background:var(--paper); }
+.leaflet-bar a { background:var(--card); color:var(--ink); border-color:var(--line); }
+.leaflet-control-attribution { background:color-mix(in srgb, var(--paper) 80%, transparent) !important; color:var(--muted); }
+.leaflet-container .leaflet-control-attribution a { color:var(--muted); }
+path.alt-route { stroke:var(--alt); }
+path.route-casing { stroke:var(--paper); }
+path.route-line { stroke:var(--magenta); }
+path.pin-depot { stroke:var(--paper); fill:var(--ink); }
+path.pin-drop { stroke:var(--paper); fill:var(--magenta); }
+.mix .m1, .mix-legend .m1 { background:var(--ink); }
+.mix .m2, .mix-legend .m2 { background:var(--m2); }
+.mix .m3, .mix-legend .m3 { background:var(--m3); }
+.theme-btn { color:var(--muted); }
 .top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
 .title { font-size:24px; font-weight:600; letter-spacing:-.01em; line-height:1.15; }
 .sub { font-size:13px; color:var(--muted); }
 .pill { font-size:13px; font-weight:500; padding:4px 10px; border-radius:999px; white-space:nowrap;
         display:inline-flex; align-items:center; gap:6px; }
 .pill::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
-.pill.go { color:var(--go); background:#E3EFE9; }
-.pill.hold { color:var(--amber); background:#F6EBDA; }
+.pill.go { color:var(--go); background:var(--go-bg); }
+.pill.hold { color:var(--amber); background:var(--amber-bg); }
 .step { display:flex; flex-direction:column; gap:14px; }
 .step-head { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:600; }
 .step-num { width:22px; height:22px; border-radius:50%; border:1.5px solid var(--ink); font-size:12px;
             display:inline-flex; align-items:center; justify-content:center; }
 .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .tile { all:unset; box-sizing:border-box; cursor:pointer; padding:10px 12px; border-radius:10px;
-        background:#fff; border:1px solid var(--line); display:flex; flex-direction:column; gap:2px; }
+        background:var(--card); color:var(--ink); border:1px solid var(--line); display:flex; flex-direction:column; gap:2px; }
 .tile:hover { border-color:var(--muted); }
 .tile:focus-visible { outline:2px solid var(--magenta); outline-offset:2px; }
 .tile.on { border-color:var(--magenta); box-shadow:inset 0 0 0 1px var(--magenta); }
@@ -183,10 +206,11 @@ body { background:var(--paper); color:var(--ink); font-family:'Barlow',system-ui
 .muted { font-size:12.5px; color:var(--muted); }
 .warn { font-size:13.5px; color:var(--amber); }
 .status { font-size:13px; color:var(--muted); min-height:18px; }
+.q-btn.bg-primary .q-btn__content { color:var(--on-primary); }   /* Quasar's layered .text-white !important beats ours on .q-btn */
 .q-btn { text-transform:none; font-family:inherit; font-weight:500; letter-spacing:0; }
 .q-expansion-item .q-item { padding-left:0; padding-right:0; min-height:36px; font-size:14px; }
-.q-table { font-family:inherit; }
-.leaflet-tooltip.pin { background:var(--ink); color:#fff; border:0; border-radius:4px; box-shadow:none;
+.q-table, .q-table__card { font-family:inherit; background:transparent; color:var(--ink); }
+.leaflet-tooltip.pin { background:var(--ink); color:var(--paper); border:0; border-radius:4px; box-shadow:none;
                        font:500 12px 'Barlow',sans-serif; padding:2px 7px; }
 .leaflet-tooltip.pin::before { display:none; }
 @media (max-width:900px) {
@@ -202,7 +226,6 @@ def build_page(G, front, link_default: str) -> None:
     from nicegui import run, ui
 
     ui.add_head_html(CSS)
-    ui.colors(primary="#1C2830")
     reasons = G.graph.get("no_go_reasons") or []
     usable_wh = config.BATTERY_WH * (1.0 - config.BATTERY_RESERVE)
     latlon = lambda path: [[G.nodes[n]["lat"], G.nodes[n]["lon"]] for n in path]   # noqa: E731
@@ -213,7 +236,11 @@ def build_page(G, front, link_default: str) -> None:
         with ui.element("div").classes("panel"):
             # title + weather
             with ui.element("div"):
-                ui.label("Delivery route planner").classes("title")
+                with ui.element("div").classes("top").style("margin-top:0"):
+                    ui.label("Delivery route planner").classes("title")
+                    theme = ui.button(icon="brightness_auto", on_click=lambda: cycle_theme()) \
+                        .props('flat round dense title="Theme: follows your system" aria-label="Theme: follows your system"') \
+                        .classes("theme-btn")
                 with ui.element("div").classes("top"):
                     w = G.graph.get("weather")
                     ui.label(f"Wind {w.get('wind_speed_kmh', 0):.0f} km/h, gusts {w.get('gust_kmh', 0):.0f} km/h"
@@ -279,11 +306,10 @@ def build_page(G, front, link_default: str) -> None:
                          options={"attribution": '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>',
                                   "maxZoom": 19})
             for _, path in front:
-                m.generic_layer(name="polyline", args=[latlon(path), {"color": "#8A98A0", "weight": 1.5, "opacity": 0.7}])
+                m.generic_layer(name="polyline", args=[latlon(path), {"className": "alt-route", "weight": 1.5, "opacity": 0.7}])
             route0 = latlon(front[0][1])
-            pins = [m.generic_layer(name="circleMarker", args=[pt, {"radius": 7, "color": "#fff", "weight": 2,
-                                                                    "fillColor": fill, "fillOpacity": 1}])
-                    for pt, fill in ((route0[0], "#1C2830"), (route0[-1], "#C2187A"))]
+            pins = [m.generic_layer(name="circleMarker", args=[pt, {"radius": 7, "weight": 2, "fillOpacity": 1, "className": cls}])
+                    for pt, cls in ((route0[0], "pin-depot"), (route0[-1], "pin-drop"))]
             pts = [pt for _, path in front for pt in latlon(path)]
             bounds = [[min(p[0] for p in pts), min(p[1] for p in pts)], [max(p[0] for p in pts), max(p[1] for p in pts)]]
 
@@ -294,6 +320,15 @@ def build_page(G, front, link_default: str) -> None:
                     m.run_layer_method(layer.id, "bindTooltip", text,
                                        {"permanent": True, "direction": "right", "offset": [8, 0], "className": "pin"})
             m.on("init", on_map_init)
+
+    dark = ui.dark_mode(None)                          # None = follow the OS setting
+    THEMES = ((None, "brightness_auto", "follows your system"), (True, "dark_mode", "dark"), (False, "light_mode", "light"))
+
+    def cycle_theme() -> None:
+        i = next(k for k, (v, _, _) in enumerate(THEMES) if v is dark.value)
+        value, icon, name = THEMES[(i + 1) % len(THEMES)]
+        dark.value = value
+        theme.props(f'icon={icon} title="Theme: {name}" aria-label="Theme: {name}"')
 
     def refresh() -> None:
         t = {k: int(s.value) for k, s in sliders.items()}
@@ -315,9 +350,9 @@ def build_page(G, front, link_default: str) -> None:
                         ui.html(f"<b>{value}</b><span class='lbl'>{label}</span><br><small>{note}</small>", sanitize=False).classes("stat")
             ui.label("How this payload weighs the trade-off").classes("muted")
             ui.html("<div class='mix'>" + "".join(
-                f"<div style='flex:{r.weights[k]:.4f};background:{c}'></div>" for k, _, c in MIX) + "</div>"
+                f"<div class='{c}' style='flex:{r.weights[k]:.4f}'></div>" for k, _, c in MIX) + "</div>"
                 "<div class='mix-legend' style='margin-top:6px'>" + "".join(
-                f"<span><i style='background:{c}'></i>{name} {r.weights[k] * 100:.0f}%</span>" for k, name, c in MIX)
+                f"<span><i class='{c}'></i>{name} {r.weights[k] * 100:.0f}%</span>" for k, name, c in MIX)
                 + "</div>", sanitize=False)
         table.rows = [{"pick": "●" if i == r.selected_index else "", "id": i, "dist": f"{g[0]:.2f}",
                        "wh": f"{route_energy_wh(g[1], t['W']):.1f}", "risk": f"{g[2]:.2f}",
@@ -328,8 +363,8 @@ def build_page(G, front, link_default: str) -> None:
         state["layers"] = []
         if r.selected_index is not None:
             line = latlon(route_node_ids(r))
-            state["layers"] = [m.generic_layer(name="polyline", args=[line, {"color": "#fff", "weight": 9, "opacity": 0.9}]),
-                               m.generic_layer(name="polyline", args=[line, {"color": "#C2187A", "weight": 5}])]
+            state["layers"] = [m.generic_layer(name="polyline", args=[line, {"className": "route-casing", "weight": 9, "opacity": 0.9}]),
+                               m.generic_layer(name="polyline", args=[line, {"className": "route-line", "weight": 5}])]
             for pin in pins:                                   # keep pins above the route
                 m.run_layer_method(pin.id, "bringToFront")
         try:
