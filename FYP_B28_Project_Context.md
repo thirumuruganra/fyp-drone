@@ -51,12 +51,12 @@ SSN College of Engineering, Dept. of CSE. Agent-facing canonical context: why, n
 - `Implementation/` built:
   - M1: shared wind-aware cost pipeline. `LatticeAirspaceBuilder` (200 m lattice, 6 km box, Thiruvanmiyur) + DEM terrain + OSM buildings → node altitude. 11-component weighted risk, hard restricted zones, weather go/no-go gate.
   - M2: NAMOA* hardened (`truncated` flag, `g+h` pruning, no per-push copy) + `ParetoStore` (JSON fronts, 3 h expiry, weather-drift refresh).
-  - M3 baselines (A* ×3, compact MOPSO). M4 Tier 2: validation, battery feasibility filter (`select_detailed`), weather HOLD, `SelectionResult`, JSON/CSV export. M5 metrics (HV, IGD, IGD+, GD, I_ε+, spread, coverage, Tier 2 evidence, 225-tag sweep, wind robustness, area profile) + runners `run_benchmarks.py` (synthetic) / `run_real_benchmarks.py` (real areas). Ablation (`run_ablation.py`). `mission_export.py` (frame 3 = AMSL − home AMSL), Tkinter dashboard.
+  - M3 baselines (A* ×3, compact MOPSO). M4 Tier 2: validation, battery feasibility filter (`select_detailed`), weather HOLD, `SelectionResult`, JSON/CSV export. M5 metrics (HV, IGD, IGD+, GD, I_ε+, spread, coverage, Tier 2 evidence, 225-tag sweep, wind robustness, area profile) + runners `run_benchmarks.py` (synthetic) / `run_real_benchmarks.py` (real areas). Ablation (`run_ablation.py`). `mission_export.py` (frame 3 = AMSL − home AMSL), NiceGUI dashboard (2026-12-15: payload dropdown + sliders, live Tier 2, Leaflet map, `.plan` into QGC Missions folder, pymavlink upload + read-back; mission = sim `build_sim_mission` TAKEOFF…LAND).
   - Env: `env_data.py` (Open-Meteo weather, DEM provider chain, OSM layers), `overpass_client.py` (multi-endpoint Overpass w/ retry; Kumi mirror + env extra endpoints; see `OVERPASS_NOTES.md`). API keys via `<repo>/.env` (`load_dotenv()` in entry scripts only).
 - `Simulation/` built (2026-10-06): Gazebo Harmonic + ArduPilot SITL city sim. Frozen region bundle → world + clearance-checked lattice → Tier 1 cached / Tier 2 → `.plan`/`.waypoints` → pymavlink fly → eval (cross-track, clearance, landing offset). Read `Simulation/README.md`. Run in WSL2. 2026-10-19: `launch_simulation.py` one-command WSL run, default region `thiru_demo`, `gui.config` follow cam, `iris_with_ardupilot`, `sea_polygons` split-offset fix (buffer, single-sided). Gazebo flight WSL 2026-10-19: thiru_demo real data, fragile_medical, landed+disarmed, xtrack RMSE 0.22 m (max 1.11), vert 0.19 m, landing offset 0.5 m, min roof clr 49.67 m, 0 violations, RTF 0.69 vs old pipeline 0.33. SITL overrides `RNGFND1_TYPE 0`, `PLND_ENABLED 0` needed (SITL rangefinder = height above home → no land detect on raised pad).
   - Verified: `sitl_mission_runner.py` flown vs real ArduCopter SITL 4.8.0-dev (built-in `quad`, fixture bundle): upload/read-back/AUTO/land OK, cross-track RMSE 0.11–0.13 m, landing offset ≤ 0.02 m.
   - NOT run: Gazebo itself, live OSM/Open-Meteo bundle build, world load/real-time-factor gate. Needs WSL machine.
-- Tests: `Implementation/tests` 263 (all pass 2026-12-14, `PYTHONUTF8=1`), `Simulation/tests` 49 (2 errors = `trimesh` missing). Local Windows run: 2 Implementation errors (`test_ablation` smoke, `test_risk` gate) = cp1252 `UnicodeEncodeError` on print, not logic → set `PYTHONUTF8=1`. `test_world_builder` needs `trimesh`; `test_dashboard_helpers` needs Tk. Last full pass: audit 2026-10-06 (193 pass, Tk missing).
+- Tests: `Implementation/tests` 268 (all pass 2026-12-15, `PYTHONUTF8=1`), `Simulation/tests` 49 (2 errors = `trimesh` missing). Local Windows run: 2 Implementation errors (`test_ablation` smoke, `test_risk` gate) = cp1252 `UnicodeEncodeError` on print, not logic → set `PYTHONUTF8=1`. `test_world_builder` needs `trimesh`. Last full pass: audit 2026-10-06 (193 pass, Tk missing).
 - OSM reliability (plan C) DONE 2026-12-14 (commits `21c642d`, `5735074`): fail-loud on empty online fetch; downloaded PBF auto-used before Overpass; fixtures = real OSM + COP30 DEM clip of full 6.4 km box. Details § Open Defects 8.
 - Not built: calibrated risk weights, real battery model, live-OSM-verified Review 2 results, Mission Planner/QGC import check, Gazebo flights, hardware flights.
 
@@ -287,7 +287,7 @@ S1/S2/S3 (~50/200/500 nodes) × obstacle density 5/20/40% = 9 scenarios (`S1_50_
 
 1. **Tier 1:** MO A*/Dijkstra, precompute + store well-distributed Pareto set (distance, energy, risk) per region; periodic refresh, reuse across missions.
 2. **Tier 2:** payload metadata interpreter, four tags → one Pareto point, no weight re-tuning.
-3. **Ground-station dashboard:** tag entered once → `QGC WPL 110` mission file exported. Minimal Tkinter version built (defects 1–2 open); Mission Planner/QGroundControl import not verified.
+3. **Ground-station dashboard:** tag entered once → `QGC WPL 110` mission file exported. NiceGUI version (2026-12-15) replaces Tkinter: `.plan` written into QGC Daily Missions folder (checked: TAKEOFF, speed, 11 wp, LAND). Open in QGC GUI + live upload to SITL/radio not yet verified.
 4. **Simulation validation:** Gazebo + ArduPilot SITL city flight of Tier 2 pick; measure cross-track error, clearance, landing offset. Done in WSL Gazebo 2026-10-19 on thiru_demo (real OSM/DEM): xtrack RMSE 0.22 m, landing offset 0.5 m, 0 roof violations. Single preset so far; multi-preset / wind cases pending.
 5. **Hardware validation:** quadcopter outdoor flights; measure route adherence + end-to-end latency (tag → mission execution).
 
@@ -308,7 +308,7 @@ S1/S2/S3 (~50/200/500 nodes) × obstacle density 5/20/40% = 9 scenarios (`S1_50_
 | Visualization | Matplotlib |
 | Mission upload | ArduPilot / Mission Planner |
 | Ground-to-UAV comms | MAVLink |
-| Dashboard | Tkinter or React |
+| Dashboard | NiceGUI (browser, Leaflet map) |
 
 - Hardware: Pixhawk quadcopter, F450 frame, 433 MHz telemetry radio, servo payload release (Pixhawk AUX). RPi 5 dropped (plan D): Tier 2 negligible, laptop ground station uploads mission over radio. Saves ~100 g + cost.
 - Compute: Tier 1 on laptop, no GPU/cloud. Tier 2 negligible.
