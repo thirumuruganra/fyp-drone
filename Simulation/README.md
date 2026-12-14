@@ -256,7 +256,7 @@ python -m unittest discover -s Simulation/tests       # needs trimesh
 python -m unittest discover -s Implementation/tests   # planner suite (edge_filter / identity / altitude-frame tests added)
 ```
 
-`python prepare_sim_region.py --offline --region-id smoke_offline` builds a bundle from the hand-made fixtures in `Implementation/tests/fixtures`. These fixtures are **not real data** and are for smoke tests only; `--strict` rejects them.
+`python prepare_sim_region.py --offline --region-id smoke_offline` builds a bundle from the Thiruvanmiyur fixtures in `Implementation/tests/fixtures` (real OSM + COP30 DEM clip of a 6.4 km box, frozen). Smoke tests only; `--strict` rejects them.
 
 ## Verified in WSL2 Gazebo (2026-10-19)
 

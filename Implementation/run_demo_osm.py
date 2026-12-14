@@ -19,8 +19,8 @@ Key points
   • Wind: live Open-Meteo → last cached snapshot → calm.  No API key needed.
   • DEM: free OpenTopography key (env OPENTOPO_API_KEY) is optional; without it
     the keyless Open-Meteo elevation API is used.  $DEM_RASTER_PATH = local GeoTIFF.
-  • --offline          no network: cached weather/DEM/OSM, else hand-made
-                       FIXTURES in tests/fixtures (NOT real data) / calm wind
+  • --offline          no network: cached weather/DEM/OSM, else Thiruvanmiyur
+                       FIXTURES in tests/fixtures (real OSM + COP30 clip) / calm wind
   • --no-terrain / --no-buildings   Phase-1 behaviour (flat / no footprints)
   • --wind-override S D  force wind of S km/h blowing FROM D degrees
   • Source and target: the most distant pair in the largest strongly
@@ -131,13 +131,13 @@ def print_banner(step: int, title: str) -> None:
 def load_environment(args, center=(cfg.CENTER_LAT, cfg.CENTER_LON), use_fixtures=True):
     """
     (elevation providers, layer kwargs for the builder), honouring --offline and --no-*.
-    use_fixtures=False never falls back to the hand-made Thiruvanmiyur fixtures
+    use_fixtures=False never falls back to the Thiruvanmiyur fixtures
     (other regions: cached / live data only).
     """
     providers = None
     if not args.no_terrain:
         providers = default_elevation_providers()
-        if args.offline and use_fixtures:   # cached DEM first, hand-made fixture DEM last
+        if args.offline and use_fixtures:   # cached DEM first, fixture DEM last
             providers.append(LocalRasterProvider(os.path.join(FIXTURE_DIR, FIXTURE_DEM)))
 
     layer_kwargs: dict = {}
@@ -367,7 +367,7 @@ def main(argv=None):
     print("╚══════════════════════════════════════════════════════════════╝")
     print(f"\n  Location : {cfg.LOCATION_NAME}")
     print(f"  Lattice  : {args.box_km:g} km box, {args.spacing_m:g} m spacing")
-    mode = ("offline (cache, else hand-made fixtures / calm)" if args.offline
+    mode = ("offline (cache, else Thiruvanmiyur fixtures / calm)" if args.offline
             else "live wind (Open-Meteo), cached/calm fallback")
     print(f"  Weather  : {mode}"
           + (f", override {args.wind_override[0]:g} km/h from {args.wind_override[1]:g}°"

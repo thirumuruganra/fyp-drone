@@ -1,5 +1,7 @@
 # Plan C: flaky OSM fetches and fake test data
 
+**Status: DONE 2026-12-14.** Follow-ups: downloaded PBF now used automatically before Overpass (online runs); fixtures cover the full 6.4 km lattice box; DEM fixture is a real COP30 clip. Eval maps unchanged (18 lattices rebuilt, identical to the manifest).
+
 ## Facts
 
 - Real OSM data for all 6 benchmark areas is already cached in `Implementation/cache/osm_*.gpkg` (5–18 MB each, not in git).

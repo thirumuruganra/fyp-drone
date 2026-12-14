@@ -1,16 +1,24 @@
 {
- "source": "OpenStreetMap contributors (ODbL), fetched via Overpass/OSMnx by env_data.fetch_osm_layers",
+ "source": "OpenStreetMap contributors (ODbL), cached by env_data.fetch_osm_layers (Overpass or Geofabrik .osm.pbf)",
  "cache_file": "osm_12.9830_80.2594_4500.gpkg",
- "snapshot_date": "2026-10-18",
+ "snapshot_date": "2026-12-13",
  "centre": [
   12.983,
   80.2594
  ],
- "box_m": 2000.0,
+ "box_m": 6400.0,
  "layer_counts": {
-  "buildings": 3176,
-  "restricted": 4,
-  "water": 7,
-  "landuse": 189
+  "buildings": 17304,
+  "restricted": 14,
+  "water": 66,
+  "landuse": 561
+ },
+ "dem": {
+  "source": "Copernicus GLO-30 via OpenTopography (COP30)",
+  "fetched": "2026-12-14",
+  "shape": [
+   207,
+   213
+  ]
  }
 }

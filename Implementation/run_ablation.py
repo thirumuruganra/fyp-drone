@@ -193,7 +193,7 @@ def parse_args(argv=None):
     p = argparse.ArgumentParser(description="Phase 3 risk-model ablation on the lattice",
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--offline", action="store_true",
-                   help="no network: cached data, else hand-made fixtures (not real data)")
+                   help="no network: cached data, else Thiruvanmiyur fixtures (real OSM + DEM clip)")
     p.add_argument("--wind-override", nargs=2, type=float, metavar=("SPEED_KMH", "DIR_FROM_DEG"),
                    default=[30.0, 225.0], help="wind used by every variant but no_wind (default 30 225)")
     p.add_argument("--box-km", type=float, default=cfg.BOX_M / 1000.0)

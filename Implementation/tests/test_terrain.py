@@ -115,9 +115,11 @@ class ProviderTests(unittest.TestCase):
 
     def test_local_json_raster_matches_fixture_range(self):
         z = LocalRasterProvider(str(FIXTURES / "dem_thiruvanmiyur.json")).fetch(
-            [(cfg.CENTER_LAT, cfg.CENTER_LON), (cfg.CENTER_LAT, cfg.CENTER_LON - 0.03)])
-        self.assertTrue(all(0.0 < v < 15.0 for v in z))
+            [(cfg.CENTER_LAT, cfg.CENTER_LON), (cfg.CENTER_LAT, cfg.CENTER_LON - 0.025),
+             (cfg.CENTER_LAT, cfg.CENTER_LON + 0.01)])
+        self.assertTrue(all(-10.0 < v < 30.0 for v in z))          # real COP30: coastal Chennai
         self.assertGreater(z[1], z[0])                              # higher inland (west)
+        self.assertEqual(z[2], 0.0)                                 # Bay of Bengal (COP30 sea = 0)
 
     def test_local_raster_without_file_is_unavailable(self):
         with self.assertRaises(ElevationUnavailable):
@@ -344,18 +346,18 @@ class OsmLayerTests(unittest.TestCase):
     def test_fixture_buildings_become_a_height_index(self):
         idx = _fixture_index()
         self.assertGreater(len(idx), 1000)                            # real OSM clip, not hand-drawn
-        self.assertEqual(idx.heights.max(), 42.0)
+        self.assertEqual(idx.heights.max(), 105.27)                   # tallest tagged roof in the 6 km clip
         self.assertTrue(set(np.round(idx.heights)) & {9.0, 10.0, 15.0})   # type defaults present
 
     def test_fixture_lattice_blocks_exactly_the_injected_tall_tower_node(self):
-        real = _fixture_index()                       # real OSM has no roof above 105 m here
-        self.assertEqual(LatticeAirspaceBuilder(weather=CALM, building_index=real).fetch_graph()
-                         .graph["blocked_nodes"], 0)
+        real = _fixture_index()                       # real 105 m roofs already block a few nodes
+        base = LatticeAirspaceBuilder(weather=CALM, building_index=real).fetch_graph().graph["blocked_nodes"]
+        self.assertEqual(base, 4)
         tower = BuildingIndex(real.geoms + [box(887.5, -1312.5, 912.5, -1287.5)],
                               list(real.heights) + [118.0])  # 118 + 15 > 120 m
         G = LatticeAirspaceBuilder(weather=CALM, building_index=tower).fetch_graph()
-        self.assertEqual(G.graph["blocked_nodes"], 1)
-        self.assertEqual(G.number_of_nodes(), 899)
+        self.assertEqual(G.graph["blocked_nodes"], base + 1)
+        self.assertEqual(G.number_of_nodes(), 900 - base - 1)
         self.assertTrue(any(d["building"] > 0 for *_, d in G.edges(data=True)))
 
     def test_layers_are_fetched_once_cached_as_geopackage_and_reused(self):
@@ -442,6 +444,30 @@ class OsmLayerTests(unittest.TestCase):
             self.assertEqual(len(again["buildings"]), 1)
             with self.assertRaises(FileNotFoundError):
                 fetch_osm_layers(cache_dir=tmp, offline=True, pbf_path=str(pbf))
+
+    def test_downloaded_extract_replaces_overpass_on_online_runs(self):
+        import os
+        from unittest import mock
+        import env_data
+        osm = ("<?xml version='1.0'?><osm version='0.6'>"
+               "<node id='1' lat='12.9830' lon='80.2594'/><node id='2' lat='12.9830' lon='80.2600'/>"
+               "<node id='3' lat='12.9835' lon='80.2600'/><node id='4' lat='12.9835' lon='80.2594'/>"
+               "<way id='10'><nd ref='1'/><nd ref='2'/><nd ref='3'/><nd ref='4'/><nd ref='1'/>"
+               "<tag k='building' v='yes'/></way>"
+               "<way id='11'><nd ref='1'/><nd ref='3'/><tag k='highway' v='residential'/></way></osm>")
+        with tempfile.TemporaryDirectory() as tmp:
+            pbf = Path(tmp) / "default.osm"
+            pbf.write_text(osm, encoding="utf-8")
+            with mock.patch.object(env_data, "DEFAULT_PBF", str(pbf)), \
+                    mock.patch.object(cfg, "OSM_PBF_PATH", ""), \
+                    mock.patch.dict(os.environ, {cfg.OSM_PBF_ENV: ""}), \
+                    mock.patch("overpass_client.fetch_osm_features", side_effect=AssertionError("Overpass used")):
+                self.assertEqual(env_data._osm_extract(None, offline=True), "")          # fixtures stay offline
+                self.assertEqual(env_data._osm_extract(None, offline=False, fetcher=print), "")
+                layers = env_data.fetch_osm_layers(cache_dir=str(Path(tmp) / "c"), offline=False)
+                self.assertEqual(len(layers["buildings"]), 1)
+                roads = env_data.fetch_osm_roads(cache_dir=str(Path(tmp) / "c"), offline=False)
+                self.assertEqual(len(roads), 1)
 
     def test_failed_live_fetch_falls_back_cleanly(self):
         from env_data import fetch_osm_layers

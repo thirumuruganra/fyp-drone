@@ -944,7 +944,7 @@ def parse_args(argv=None):
     p.add_argument("--amortization-missions", type=int, default=100)
     p.add_argument("--force", action="store_true", help="re-run cached cases")
     p.add_argument("--allow-fixtures", action="store_true",
-                   help="tests only: accept hand-made fixtures / flat ground (NOT real data)")
+                   help="tests only: accept the Thiruvanmiyur fixtures / flat ground (not a benchmark area run)")
     p.add_argument("--output-dir", default="outputs/benchmarks_real")
     args = p.parse_args(argv)
     args.od_bands = dict(cfg.BENCHMARK_OD_BANDS_M)

@@ -45,6 +45,9 @@ OSM_FETCH_RADIUS_M = 4500.0      # features_from_point radius (covers the 6 km b
 # Optional local .osm.pbf / .osm extract, read before Overpass (empty = skipped); env var wins.
 OSM_PBF_PATH = ""
 OSM_PBF_ENV = "OSM_PBF_PATH"
+# Downloaded Geofabrik extract (git-ignored), relative to Implementation/CACHE_DIR. When present it
+# replaces Overpass on online runs even if OSM_PBF_PATH is unset; Overpass is then the last resort.
+OSM_PBF_DEFAULT = "pbf/southern-zone-latest.osm.pbf"
 # Global-data public instances; Private.coffee formerly used the Kumi hostname.
 # Base URLs, without /interpreter. Override here for a self-hosted deployment.
 OVERPASS_ENDPOINTS = (

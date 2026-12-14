@@ -8,7 +8,7 @@ Gazebo world are built from.  See sim_region.py for the layout.
 
     python prepare_sim_region.py                         # default region (sim_config)
     python prepare_sim_region.py --strict                # refuse fixtures / flat ground / no buildings
-    python prepare_sim_region.py --offline               # hand-made fixtures (smoke tests only)
+    python prepare_sim_region.py --offline               # Thiruvanmiyur fixtures (real OSM + DEM clip; smoke tests)
     python prepare_sim_region.py --region-id my_area --center 12.98 80.26 --box-m 1500 \
         --depot 12.9787 80.2546 --dest 12.9872 80.2642 --dest 12.9791 80.2638
 """
@@ -333,7 +333,7 @@ def main(argv=None):
     p.add_argument("--dem", default=None, help="local DEM (GeoTIFF or ElevationGrid JSON)")
     p.add_argument("--dem-step-m", type=float, default=scfg.SIM_DEM_FETCH_M)
     p.add_argument("--dsm-filter", choices=["p10", "none"], default=scfg.SIM_DSM_FILTER)
-    p.add_argument("--offline", action="store_true", help="hand-made fixtures (smoke tests only)")
+    p.add_argument("--offline", action="store_true", help="Thiruvanmiyur fixtures (real OSM + DEM clip; smoke tests)")
     p.add_argument("--allow-empty", action="store_true",
                    help="continue when the online OSM fetch returns no features at all (default: error)")
     p.add_argument("--strict", action="store_true",

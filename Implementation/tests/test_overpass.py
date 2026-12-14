@@ -151,7 +151,8 @@ class GeometryTests(unittest.TestCase):
     def test_layer_and_road_live_branches_use_verified_client(self):
         from env_data import _empty_layer, fetch_osm_layers, fetch_osm_roads, OSM_LAYER_TAGS
         with tempfile.TemporaryDirectory() as folder:
-            with patch("overpass_client.fetch_osm_features", return_value=_empty_layer()) as fetch:
+            with patch("overpass_client.fetch_osm_features", return_value=_empty_layer()) as fetch, \
+                    patch("env_data.DEFAULT_PBF", ""):                    # no downloaded extract
                 layers = fetch_osm_layers(cache_dir=folder)
                 self.assertEqual(set(layers), set(OSM_LAYER_TAGS))
                 self.assertEqual(fetch.call_count, len(OSM_LAYER_TAGS))

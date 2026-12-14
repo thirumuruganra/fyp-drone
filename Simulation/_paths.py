@@ -21,7 +21,7 @@ if str(SIM_DIR) not in sys.path:
     sys.path.insert(0, str(SIM_DIR))
 
 IMPL_CACHE_DIR = IMPL_DIR / "cache"            # OSM / elevation / weather cache shared with the planner
-FIXTURE_DIR = IMPL_DIR / "tests" / "fixtures"  # hand-made offline fixtures (NOT real data)
+FIXTURE_DIR = IMPL_DIR / "tests" / "fixtures"  # offline fixtures: real OSM + COP30 DEM clip, Thiruvanmiyur only
 
 # Generated artefacts (git-ignored)
 REGIONS_DIR = SIM_DIR / "regions"              # frozen region bundles

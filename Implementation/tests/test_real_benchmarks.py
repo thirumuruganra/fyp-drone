@@ -123,7 +123,7 @@ class CachedLayerCountTests(unittest.TestCase):
 
 
 class SmokeRunTests(unittest.TestCase):
-    """Fixture lattice (2 km real OSM clip + hand-made DEM) through the whole runner."""
+    """Fixture lattice (real OSM + COP30 DEM clip of the 6 km box) through the whole runner."""
 
     def test_smoke_run_resume_and_plots_only(self):
         with tempfile.TemporaryDirectory() as tmp:
