@@ -1,0 +1,18 @@
+# AHP pairwise comparison matrix of the 11 risk hazards (Plan A, risk weights step 1).
+# PLACEHOLDER: all 1 = every hazard equally important. The team + guide must fill it in.
+# Cell (row, col) = how much more important the ROW hazard is than the COLUMN hazard for UAV
+# delivery risk, Saaty scale 1,3,5,7,9 (2,4,6,8 between). Fill the upper triangle; the lower
+# triangle is its reciprocal (write 1/3, not 0.33). Then: python ahp.py ahp_pairwise_template.csv
+# Needs CR < 0.1. Keep the labels and their order.
+hazard,obstacle,building,terrain,wind,gust,weather,population,nfz,water,comm,turbulence
+obstacle,1,1,1,1,1,1,1,1,1,1,1
+building,1,1,1,1,1,1,1,1,1,1,1
+terrain,1,1,1,1,1,1,1,1,1,1,1
+wind,1,1,1,1,1,1,1,1,1,1,1
+gust,1,1,1,1,1,1,1,1,1,1,1
+weather,1,1,1,1,1,1,1,1,1,1,1
+population,1,1,1,1,1,1,1,1,1,1,1
+nfz,1,1,1,1,1,1,1,1,1,1,1
+water,1,1,1,1,1,1,1,1,1,1,1
+comm,1,1,1,1,1,1,1,1,1,1,1
+turbulence,1,1,1,1,1,1,1,1,1,1,1
