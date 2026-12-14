@@ -1,14 +1,13 @@
 # Plan B: run full-budget MOPSO on the real areas
 
-**Status: DONE 2026-12-14** (steps 1–4; step 5, editing the report .tex, not done).
+**Status: DONE 2026-12-14** (all steps; report switched to the full-budget run the same day).
 
 - Scope grew: Dec 2026 OSM (PBF) instead of Oct; both budgets for every method; synthetic too. Old `outputs/benchmarks/` and `outputs/benchmarks_real/` untouched; Oct gpkg kept in `Implementation/cache/osm_2026-10/`.
 - New runs: `outputs/benchmarks_real_medium_dec` (72 cases, 720 MOPSO runs), `outputs/benchmarks_real_full` (72 cases, 2160 MOPSO runs), `outputs/benchmarks_medium`, `outputs/benchmarks_full`.
 - Comparison: `python compare_runs.py` → `outputs/comparison/comparison.md` (+ CSVs).
-- Figures: `Sem_8/Evaluation_Report/full_budget/` and `medium_budget/` via `make_figures.py --syn --real --out`.
+- Report: `make_figures.py` now reads the full-budget runs by default; both PDFs rebuilt; budget limitation dropped.
 - Full real run took about 14 h wall time on 23 workers (MOPSO median 516 s per run vs 83 s medium). Stopped once at 56/72 and resumed from the per-case cache.
 - Result: full budget raises MOPSO pooled reference share 72.4 → 82.5 % and per-run HV ratio 0.9949 → 0.9977, but still misses some NAMOA* routes. NAMOA* exact in all 72 cases.
-- Left: switch the report text to the new numbers (or add a medium-vs-full section) and drop the budget limitation.
 
 ## Facts
 
