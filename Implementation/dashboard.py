@@ -143,7 +143,7 @@ CSS = """
 :root { --paper:#F2F4F3; --ink:#1C2830; --muted:#66757E; --line:#D5DCDF; --card:#FFFFFF; --magenta:#C2187A;
         --amber:#B26B00; --amber-bg:#F6EBDA; --go:#2E7D5B; --go-bg:#E3EFE9; --alt:#8A98A0;
         --m2:#5B7F95; --m3:#A9BCC8; --on-primary:#FFFFFF;
-        --tiles:grayscale(1) contrast(.72) brightness(1.1); }
+        --tiles:grayscale(1) contrast(.72) brightness(1.1); --r:8px; }
 body { --q-primary:#1C2830 !important; }   /* NiceGUI writes Quasar colours inline on <body> */
 .body--dark { --q-primary:#C9D6DD !important; --q-dark:#1E2932 !important; --q-dark-page:#172028 !important; }
 /* night chart: same roles, inverted tiles, brighter magenta for contrast on slate */
@@ -155,13 +155,16 @@ body { background:var(--paper); color:var(--ink); font-family:'Barlow',system-ui
        font-feature-settings:'tnum'; -webkit-font-smoothing:antialiased; }
 .nicegui-content { padding:0; gap:0; }
 .app { display:grid; grid-template-columns:400px 1fr; width:100%; height:100vh; }
-.panel { overflow-y:auto; padding:28px 28px 32px; display:flex; flex-direction:column; gap:30px;
-         border-right:1px solid var(--line); }
+.panel { overflow-y:auto; padding:18px 26px; display:flex; flex-direction:column; gap:18px;
+         border-right:1px solid var(--line); scrollbar-width:none; }
+.panel::-webkit-scrollbar, .compare::-webkit-scrollbar { display:none; }   /* fits the screen; still scrolls on very short ones */
+@media (min-width:901px) { html, body { overflow:hidden; } }
 .map-wrap { position:relative; height:100vh; }
 .map-wrap .nicegui-leaflet { width:100%; height:100%; }
 .leaflet-tile-pane { filter:var(--tiles); opacity:.85; }
 .leaflet-container { background:var(--paper); }
-.leaflet-bar a { background:var(--card); color:var(--ink); border-color:var(--line); }
+.leaflet-bar { border-radius:var(--r) !important; overflow:hidden; }
+.leaflet-bar a { background:var(--card); color:var(--ink); border-color:var(--line); border-radius:0 !important; }
 .leaflet-control-attribution { background:color-mix(in srgb, var(--paper) 80%, transparent) !important; color:var(--muted); }
 .leaflet-container .leaflet-control-attribution a { color:var(--muted); }
 path.alt-route { stroke:var(--alt); }
@@ -181,23 +184,23 @@ path.pin-drop { stroke:var(--paper); fill:var(--magenta); }
 .pill::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
 .pill.go { color:var(--go); background:var(--go-bg); }
 .pill.hold { color:var(--amber); background:var(--amber-bg); }
-.step { display:flex; flex-direction:column; gap:14px; }
+.step { display:flex; flex-direction:column; gap:10px; }
 .step-head { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:600; }
+.step-head .muted { margin-left:auto; font-weight:400; }
 .step-num { width:22px; height:22px; border-radius:50%; border:1.5px solid var(--ink); font-size:12px;
             display:inline-flex; align-items:center; justify-content:center; }
 .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.tile { all:unset; box-sizing:border-box; cursor:pointer; padding:10px 12px; border-radius:10px;
+.tile { all:unset; box-sizing:border-box; cursor:pointer; padding:8px 12px; border-radius:var(--r);
         background:var(--card); color:var(--ink); border:1px solid var(--line); display:flex; flex-direction:column; gap:2px; }
 .tile:hover { border-color:var(--muted); }
 .tile:focus-visible { outline:2px solid var(--magenta); outline-offset:2px; }
 .tile.on { border-color:var(--magenta); box-shadow:inset 0 0 0 1px var(--magenta); }
-.tile.wide { grid-column:span 2; }
 .tile b { font-size:14px; font-weight:600; }
 .tile span { font-size:12.5px; color:var(--muted); }
-.tag-row { display:grid; grid-template-columns:88px 1fr 36px; align-items:center; gap:12px; font-size:14px; }
+.tag-row { display:grid; grid-template-columns:88px 1fr 36px; align-items:center; gap:12px; font-size:14px; height:24px; }
 .tag-val { text-align:right; color:var(--muted); }
 .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-.stat b { font-size:26px; font-weight:500; line-height:1.1; }
+.stat b { font-size:24px; font-weight:500; line-height:1.1; }
 .stat small { font-size:12px; color:var(--muted); }
 .stat .lbl { font-size:13px; color:var(--muted); margin-left:3px; }
 .mix { display:flex; height:8px; gap:2px; border-radius:4px; overflow:hidden; }
@@ -205,10 +208,13 @@ path.pin-drop { stroke:var(--paper); fill:var(--magenta); }
 .mix-legend i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px; }
 .muted { font-size:12.5px; color:var(--muted); }
 .warn { font-size:13.5px; color:var(--amber); }
-.status { font-size:13px; color:var(--muted); min-height:18px; }
+.status { font-size:12.5px; color:var(--muted); }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.compare { background:var(--card) !important; color:var(--ink); border-radius:12px; max-height:82vh; overflow:auto;
+           scrollbar-width:none; min-width:360px; }
 .q-btn.bg-primary .q-btn__content { color:var(--on-primary); }   /* Quasar's layered .text-white !important beats ours on .q-btn */
-.q-btn { text-transform:none; font-family:inherit; font-weight:500; letter-spacing:0; }
-.q-expansion-item .q-item { padding-left:0; padding-right:0; min-height:36px; font-size:14px; }
+.q-btn.q-btn { text-transform:none; font-family:inherit; font-weight:500; letter-spacing:0; border-radius:var(--r); }
+.q-field--outlined .q-field__control { border-radius:var(--r); }
 .q-table, .q-table__card { font-family:inherit; background:transparent; color:var(--ink); }
 .leaflet-tooltip.pin { background:var(--ink); color:var(--paper); border:0; border-radius:4px; box-shadow:none;
                        font:500 12px 'Barlow',sans-serif; padding:2px 7px; }
@@ -239,7 +245,7 @@ def build_page(G, front, link_default: str) -> None:
                 with ui.element("div").classes("top").style("margin-top:0"):
                     ui.label("Delivery route planner").classes("title")
                     theme = ui.button(icon="brightness_auto", on_click=lambda: cycle_theme()) \
-                        .props('flat round dense title="Theme: follows your system" aria-label="Theme: follows your system"') \
+                        .props('flat dense title="Theme: follows your system" aria-label="Theme: follows your system"') \
                         .classes("theme-btn")
                 with ui.element("div").classes("top"):
                     w = G.graph.get("weather")
@@ -254,13 +260,14 @@ def build_page(G, front, link_default: str) -> None:
                 with ui.element("div").classes("step-head"):
                     ui.label("1").classes("step-num")
                     ui.label("What are you sending?")
+                    custom_tag = ui.label("Custom").classes("muted")
                 tiles = {}
                 with ui.element("div").classes("tiles"):
-                    for key, p in [*PAYLOAD_PRESETS.items(), (CUSTOM, {"label": "Custom"})]:
-                        with ui.element("button").classes("tile" + (" wide" if key == CUSTOM else "")) as t:
+                    for key, p in PAYLOAD_PRESETS.items():
+                        with ui.element("button").classes("tile") as t:
                             name = p["label"].replace("\n", " ")
                             ui.html(f"<b>{name[0] + name[1:].lower()}</b>", sanitize=False)
-                            ui.html(f"<span>{PRESET_HINTS.get(key, 'Set the four sliders yourself')}</span>", sanitize=False)
+                            ui.html(f"<span>{PRESET_HINTS[key]}</span>", sanitize=False)
                         t.on("click", lambda _e, k=key: pick(k))
                         tiles[key] = t
                 sliders = {}
@@ -277,11 +284,15 @@ def build_page(G, front, link_default: str) -> None:
                     ui.label("2").classes("step-num")
                     ui.label("Chosen route")
                 route_box = ui.element("div").classes("step")
-                with ui.expansion(f"Compare all {n_routes} routes").classes("w-full"):
+                with ui.dialog() as compare, ui.card().classes("compare"):
+                    ui.label(f"All {n_routes} candidate routes").classes("step-head")
                     table = ui.table(columns=[
                         {"name": c, "label": lbl, "field": c, "align": "left"} for c, lbl in (
                             ("pick", ""), ("dist", "km"), ("wh", "Wh"), ("risk", "Risk"), ("score", "Score"))
                     ], rows=[], row_key="id", pagination=0).classes("w-full").props("dense flat hide-bottom")
+                    ui.button("Close", on_click=compare.close).props("flat").classes("self-end")
+                ui.button(f"Compare all {n_routes} routes", icon="table_rows", on_click=compare.open) \
+                    .props("flat dense").classes("self-start")
 
             # 3 send
             with ui.element("div").classes("step"):
@@ -289,14 +300,12 @@ def build_page(G, front, link_default: str) -> None:
                     ui.label("3").classes("step-num")
                     ui.label("Send to QGroundControl")
                 mission_note = ui.label().classes("warn")
-                save_btn = ui.button("Save to QGroundControl", icon="save_alt").props("unelevated").classes("w-full")
-                ui.label("Saves a .plan file to QGroundControl's Missions folder. Open it from Plan view.") \
-                    .classes("muted").tooltip(str(qgc_missions_dir()))
-                with ui.row().classes("w-full items-end no-wrap gap-2"):
-                    link = ui.input("Drone connection", value=link_default).props("dense outlined").classes("grow")
-                    up_btn = ui.button("Upload to drone", icon="upload").props("outline").classes("shrink-0")
-                status = ui.label().classes("status")
-                ui.label("Arm and start the mission from QGroundControl.").classes("muted")
+                link = ui.input("Drone connection", value=link_default).props("dense outlined").classes("w-full")
+                with ui.element("div").classes("pair"):
+                    save_btn = ui.button("Save plan", icon="save_alt").props("unelevated") \
+                        .tooltip(f"Saves a .plan file to {qgc_missions_dir()}")
+                    up_btn = ui.button("Upload to drone", icon="upload").props("outline")
+                status = ui.label("Arm and start the flight from QGroundControl.").classes("status")   # results replace the hint
 
         # map
         with ui.element("div").classes("map-wrap"):
@@ -336,6 +345,7 @@ def build_page(G, front, link_default: str) -> None:
         state["t_tags"] = time.perf_counter()
         for key, tile in tiles.items():
             tile.classes(add="on") if key == state["preset"] else tile.classes(remove="on")
+        custom_tag.set_visibility(state["preset"] == CUSTOM)
         route_box.clear()
         with route_box:
             if r.hold_advisory:
@@ -348,7 +358,6 @@ def build_page(G, front, link_default: str) -> None:
                             (f"{route_energy_wh(r.cost_vector[1], t['W']):.1f}", "Wh", f"of {usable_wh:.0f} Wh usable"),
                             (f"{r.cost_vector[2]:.2f}", "risk", f"{beaten[2]} of {n_routes} lower" if beaten[2] else "Lowest")):
                         ui.html(f"<b>{value}</b><span class='lbl'>{label}</span><br><small>{note}</small>", sanitize=False).classes("stat")
-            ui.label("How this payload weighs the trade-off").classes("muted")
             ui.html("<div class='mix'>" + "".join(
                 f"<div class='{c}' style='flex:{r.weights[k]:.4f}'></div>" for k, _, c in MIX) + "</div>"
                 "<div class='mix-legend' style='margin-top:6px'>" + "".join(
@@ -379,11 +388,10 @@ def build_page(G, front, link_default: str) -> None:
 
     def pick(key: str) -> None:
         state["preset"] = key
-        if key != CUSTOM:
-            state["syncing"] = True                     # slider events mid-update must not flip to Custom
-            for k, s in sliders.items():
-                s.set_value(PAYLOAD_PRESETS[key][k])
-            state["syncing"] = False
+        state["syncing"] = True                         # slider events mid-update must not flip to Custom
+        for k, s in sliders.items():
+            s.set_value(PAYLOAD_PRESETS[key][k])
+        state["syncing"] = False
         refresh()
 
     def on_slider(_e) -> None:
