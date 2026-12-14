@@ -14,9 +14,10 @@ SSN College of Engineering, Dept. of CSE. Agent-facing canonical context: why, n
 
 **Guide:** Dr. Sujaudeen N, Asst. Professor, CSE
 
-## Status (2026-12-13)
+## Status (2026-12-15)
 
-- Plan A (2026-12-14, not committed): risk-weight sensitivity + AHP tool + SITL wind sweep. Details `plans/A_battery_gust_risk_calibration.md`.
+- Next (Review 2 sem 8 = 21–22 Jan 2027, Review 3 = 25–26 Feb 2027): Plan D H0 parts order + weight class pick (< 2 kg micro vs small) + college letter / Digital Sky check; AHP matrix fill (team + guide) → `ahp.py`; H1 bench + QGC `.waypoints` import (late Dec); H2 telemetry link + `DO_SET_SERVO` drop (early Jan); H3 first flights + payload hover (mid Jan); Review 2 report/PPT carry list (§ Status 2026-10-29) + weight sensitivity + real fixtures. Loose: refs r17–r24 DOIs, HOD/principal names, `trimesh` install.
+- Plan A (2026-12-14, commit `80e2a02`): risk-weight sensitivity + AHP tool + SITL wind sweep. Details `plans/A_battery_gust_risk_calibration.md`.
   - `Implementation/run_weight_sensitivity.py` → `outputs/weight_sensitivity/` (`summary.md`, 3 CSV). Each of 11 `RISK_WEIGHTS` ×0.5 / ×1.5 (no renormalise), 72 saved real cases × 4 presets = 6336 combos. Saved-front re-cost: picks unchanged 88.7 %. Full NAMOA* re-search on perturbed graphs (`--research`): 84.5 % → saved-front method ~4 pts optimistic. Most sensitive: population (×0.5: 57.6 % unchanged), nfz (61.5 / 65.3), building (75.7 / 73.3). Least: wind (89.6–91.7). obstacle / gust / weather = no effect (synthetic-only / benchmark gust = mean / clear sky). Eval report numbers + `benchmarks_*` untouched.
   - `Implementation/ahp.py` + `ahp_pairwise_template.csv` (all 1 = placeholder; team + guide must fill 11×11). Eigenvector + Saaty CR. Tests `test_ahp.py` (Saaty school matrix weights; consistent matrix CR 0). RI n ≥ 11 unverified.
   - `Simulation/sitl_wind_sweep.py`: ran once WSL SITL built-in quad (wind params dead with `--model JSON`). Cross-track blows 10–12 m/s mean wind (36–43 km/h, turb 0.3×): 3.9 m → 35 m, tilt ~30°. Near `NO_GO_GUST_KMH` 45. One flight, confounded with mission phase → indicative only.
@@ -27,14 +28,14 @@ SSN College of Engineering, Dept. of CSE. Agent-facing canonical context: why, n
 
 ## Status (2026-10-29)
 
-- Tier 2 P ≥ 4 rule changed (2026-10-29, not committed): `+0.1 × w_max` bonus → weight sharpening `w^1.07` renormalised. Fixes 6 real-area U-monotonicity violations; preset picks unchanged. Details § Step 2.
+- Tier 2 P ≥ 4 rule changed (2026-10-29, commit `0290150`): `+0.1 × w_max` bonus → weight sharpening `w^1.07` renormalised. Fixes 6 real-area U-monotonicity violations; preset picks unchanged. Details § Step 2.
 - **Submitted reports frozen (user, 2026-10-29):** Review 2 + Phase 1 reports already submitted → never edit them for these changes. They keep old `+0.1 × w_max` rule + old synthetic numbers. Carry into NEXT review's report/PPT instead:
   - Tier 2 P ≥ 4 sharpening (formula, why: monotonicity break at weight ties, 6 → 0 violations, alternatives simulated).
   - Real Chennai-area benchmark (6 areas, winds, OD bands, land-only endpoints, key numbers § Real-area benchmark).
   - New M5 indicators (IGD+, GD, I_ε+, coverage, per-run MOPSO mean ± std), reference-front tolerance fix.
   - Synthetic numbers after density fix (defect 5) — differ from submitted reports.
 
-- M5 extended (2026-10-28, not committed): real Chennai-area benchmark `run_real_benchmarks.py` (6 areas, 3 winds, 3 OD bands, scaling 2/4/6 km) + new indicators (IGD+, GD, I_ε+, ref share, Zitzler C, per-run MOPSO mean ± std) + defects 4/5/6 fixed + synthetic rerun at report scale (30 × 100 × 200). Details + numbers: § Dataset and Benchmarking.
+- M5 extended (2026-10-28, commits `f0a89f7`, `c14610d`): real Chennai-area benchmark `run_real_benchmarks.py` (6 areas, 3 winds, 3 OD bands, scaling 2/4/6 km) + new indicators (IGD+, GD, I_ε+, ref share, Zitzler C, per-run MOPSO mean ± std) + defects 4/5/6 fixed + synthetic rerun at report scale (30 × 100 × 200). Details + numbers: § Dataset and Benchmarking.
 
 - Phase 1 report (`Sem_7/Phase_1/Report/ug-project-report.tex`, UCS2717 template) draft done. Ch1 → end App C ≈ 66 pp (user target). TOC fits 3 pp (vi–viii); TOC spacing `1.35` in `Thesis.cls` `\tableofcontents` (was 1.5) so App B + C entries stay on page viii, no spill page. Algorithms = full-page `[p]` floats.
 - Review 0 done (FYP_B27.pdf). Review 1 done (Phase 1 Report, Review 1 Report, Review 1 PPT).
@@ -56,7 +57,7 @@ SSN College of Engineering, Dept. of CSE. Agent-facing canonical context: why, n
   - Verified: `sitl_mission_runner.py` flown vs real ArduCopter SITL 4.8.0-dev (built-in `quad`, fixture bundle): upload/read-back/AUTO/land OK, cross-track RMSE 0.11–0.13 m, landing offset ≤ 0.02 m.
   - NOT run: Gazebo itself, live OSM/Open-Meteo bundle build, world load/real-time-factor gate. Needs WSL machine.
 - Tests: `Implementation/tests` 263 (all pass 2026-12-14, `PYTHONUTF8=1`), `Simulation/tests` 49 (2 errors = `trimesh` missing). Local Windows run: 2 Implementation errors (`test_ablation` smoke, `test_risk` gate) = cp1252 `UnicodeEncodeError` on print, not logic → set `PYTHONUTF8=1`. `test_world_builder` needs `trimesh`; `test_dashboard_helpers` needs Tk. Last full pass: audit 2026-10-06 (193 pass, Tk missing).
-- OSM reliability (plan C) DONE 2026-12-14: fail-loud on empty online fetch; downloaded PBF auto-used before Overpass; fixtures = real OSM + COP30 DEM clip of full 6.4 km box. Details § Open Defects 8.
+- OSM reliability (plan C) DONE 2026-12-14 (commits `21c642d`, `5735074`): fail-loud on empty online fetch; downloaded PBF auto-used before Overpass; fixtures = real OSM + COP30 DEM clip of full 6.4 km box. Details § Open Defects 8.
 - Not built: calibrated risk weights, real battery model, live-OSM-verified Review 2 results, Mission Planner/QGC import check, Gazebo flights, hardware flights.
 
 ### Open Defects (from `Implementation/IMPLEMENTATION_AUDIT_2026-10-06.md`; re-verified 2026-10-07 by grep)
