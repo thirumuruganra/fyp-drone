@@ -1,6 +1,78 @@
 # Plan E: flight-stack validation in SITL (no hardware)
 
-**Status: OPEN 2026-12-17.** Nothing run yet. Question answered: does ArduPilot fly the planner's missions safely, also when things fail?
+**Status (2026-12-18): E0-E3 and E6 run, E4 and E5 partly. E4 GUI steps are yours.** Everything here ran in WSL on ArduCopter SITL 4.8.0-dev (`9dd2e0f3`). Question answered: ArduPilot flies the planner's missions inside the clearance limits in SITL, and two failsafe settings were wrong. Evidence in `Simulation/validation/summary.md` (+ `summary.csv`, worst-flight figure); raw runs in `Simulation/runs/validation/` (git-ignored).
+
+| Step | Status | Result |
+|---|---|---|
+| E0 parameter names | done | Names confirmed on this build, table below. Old names `SIM_GPS_DISABLE`, `SIM_GPS_GLITCH_X` do not exist; RTL params are `RTL_ALT_M` (default 15 m), `RTL_SPEED_MS`. |
+| E1 nominal batch | done, smaller than planned | New region `val_4km` (6 km box, 200 m lattice, pads about 1.0 / 2.0 / 3.9 km from the depot). 4 presets x 3 winds x 3 pads = 34 cases, which collapse to 16 distinct routes (presets often pick the same route). 16 of 16 flights passed. xtrack p95 0.33-0.56 m, max 1.8 m, vertical max 0.2 m, landing offset under 0.2 m, 0 roof violations, 0 restricted-zone incursions. |
+| E1 repeats | not useful | Repeats of one mission in SITL are almost identical (RMSE 0.18 / 0.18 / 0.19 m), so 3 repeats add nothing. One flight per route was used instead. |
+| E2 fault injection | done | 64 flights (8 faults, short 1.4 km and long 4.3 km route, calm and 25 km/h). See fault table. |
+| E3 gust limit | done | Hover hold, 12 wind directions: tilt reaches 25 deg at 10 m/s (36 km/h) mean wind, hits the 30 deg limit at 12 m/s, position holds until 12 m/s and is lost at 14 m/s (50 km/h) in 4 of 12 directions. Moving mission: cross-wind error 8-9 m at 10 m/s, 64-67 m at 12 m/s. Limit is about 10 m/s (36 km/h) mean wind. |
+| E3 published limits | partly | No published wind rating exists for a bare F450 frame. Comparable small commercial quads: DJI Mini 3 Pro 10 m/s, Mini 4 Pro 10.7 m/s, Air 3S / Mavic 3 Pro 12 m/s (manufacturer wind-tunnel figures, heliguy.com knowledge base). Same size of number as SITL. |
+| E4 GCS import | automated part done, GUI part open | `.waypoints` and `.plan` files parse back identical to `mission.json`, and upload + read-back through pymavlink shows 0 differences on 4 missions. Open: QGroundControl / Mission Planner clicks (steps below). |
+| E5 Gazebo spot checks | partly | See Gazebo section. Calm only (the Gazebo world has no wind). |
+| E6 latency | done | 20 runs: tags to mission uploaded and read back 355 ms mean, 385 ms p95. Tier 2 itself 0.8 ms. |
+
+### E0: parameter names (verified on this build)
+
+| Use | Name | Notes |
+|---|---|---|
+| RC loss | `SIM_RC_FAIL` | 1 = no pulses |
+| GPS off | `SIM_GPS1_ENABLE` | 0 = off |
+| GPS glitch | `SIM_GPS1_GLTCH_X/Y/Z` | degrees; 0.0005 deg latitude (about 55 m) used |
+| Battery | `SIM_BATT_VOLTAGE` | with `BATT_LOW_VOLT`, `BATT_CRT_VOLT`, `BATT_FS_LOW_ACT`, `BATT_FS_CRT_ACT` |
+| Weak motor | `SIM_ENGINE_FAIL` (mask of motors) + `SIM_ENGINE_MUL` (thrust scale) | MUL 0 = dead motor, 0.7 used on motor 1 |
+| Wind | `SIM_WIND_SPD`, `_DIR` (from), `_TURB`, `_TC` | work with built-in `quad` only |
+| Return | `RTL_ALT_M` 15, `FS_THR_ENABLE`, `SRTL_*`, `FENCE_*` | `FS_EKF_ACTION` has no SmartRTL option |
+
+### E2: fault results (details in `summary.md`)
+
+| Fault | ArduPilot defaults | With the new failsafe settings |
+|---|---|---|
+| RC loss, mid-route and during climb | RTL, lands at the depot (0.3 m), 0 roof violations, 8 of 8 | SmartRTL, same, 8 of 8 |
+| Low battery (10.6 V) | nothing happens (no action configured), flight completes | RTL (`rtl` variant) or SmartRTL, lands at the depot, 8 of 8 |
+| Critical battery (10.0 V) | nothing happens | LAND in place (`rtl` variant) or SmartRTL (`smartrtl` variant) |
+| GPS loss | EKF failsafe LAND in place: 2 of 4 runs landed on a roof (37 and 7 samples inside a building footprint, worst 11.7 m below the roof line). Both were the 25 km/h wind runs, where the vehicle drifts onto buildings while it descends. | not fixable by a setting: SmartRTL needs GPS |
+| GPS glitch of 55 m | no failsafe; EKF accepts it; the vehicle flew the mission and landed 55 m from the pad | same |
+| Weak motor (70 % on one) | flight completes, normal landing | same |
+| Geofence breach | RTL, lands at the depot | SmartRTL |
+
+Plain RTL return path: from any route node of the 16 routes, the straight line home at the current altitude clears every roof by at least 30 m and crosses no restricted zone (analytic check, `sitl_validation_batch.py rtl`). RTL flights also showed 0 violations. Not covered: the tallest tower in the box is 107 m above home (105 m tagged height); a route flown at 60 m that is forced to turn back over it would not clear. `RTL_ALT_M` 15 m is too low for any region with roofs above 15 m, so rely on SmartRTL.
+
+Settings now in `gazebo/sitl_overrides.parm`: `FS_THR_ENABLE 4`, `BATT_FS_LOW_ACT 3`, `BATT_FS_CRT_ACT 4`, `FENCE_ACTION 3`, battery thresholds for a 3S pack. Copy them to the real drone (Plan D H1) and set the battery thresholds from the real pack. The GPS-loss result is an open risk (needs a second GPS, optical flow or an accepted risk statement).
+
+### E3: hover-hold table (12 directions, 30 s per step, turbulence 0.3 x mean)
+
+| Mean wind m/s (km/h) | Max position error m | Max tilt deg |
+|---|---|---|
+| 0 | 0.01 | 0.2 |
+| 4 (14) | 0.18 | 6.9 |
+| 8 (29) | 0.30 | 17.5 |
+| 10 (36) | 0.37 | 25.3 |
+| 12 (43) | 0.58 | 30.0 (limit) |
+| 14 (50) | 11.1 | 30.1 |
+
+Proposed `NO_GO_GUST_KMH`: SITL limit about 36 km/h mean wind, published comparable about 36-43 km/h, so 0.7 x 36 = 25 km/h (the placeholder is 45 km/h). Not changed here (`Implementation/config.py` is outside this work). Caveats: SITL `quad` is not an F450 (default `copter.parm` gains and drag, ANGLE_MAX 30 deg), the limit is in mean wind, and a gust is mean plus turbulence. The planner's own 25 km/h benchmark wind sits exactly at the proposed limit.
+
+### E4: manual steps (yours)
+
+1. Start a SITL in WSL: `arducopter -w --model quad --speedup 1 --home 12.9786830,80.2541400,3.816,0 --defaults ~/ardupilot/Tools/autotest/default_params/copter.parm,Simulation/gazebo/sitl_overrides.parm --serial0 udpclient:<windows ip>:14550 --serial1 tcp:5762` (Windows IP: `ip route show default`).
+2. Open QGroundControl; it connects on UDP 14550. Plan view: Open `Simulation/missions/<run>/mission.plan`, press Upload. Press Download into a new plan and compare the item list (count 15, TAKEOFF, WAYPOINTs, LAND) and altitudes (relative, same values within 0.1 m).
+3. Mission Planner: connect UDP 14550, Plan, Load WP File `mission.waypoints`, Write WPs, then Read WPs and compare the grid with the file.
+4. In QGC press Start Mission and take a screenshot of the flown path for the report.
+5. Also load the dashboard export (`Implementation/mission_export.py`, ends in RTL, no TAKEOFF item): note that AUTO from the ground needs a takeoff first.
+
+### Gazebo (E5)
+
+`Simulation/gazebo/headless_flight.sh <region> <mission>` flies one mission in Gazebo Harmonic without a GUI (world built for `val_4km`, 16 881 buildings, 30 m terrain mesh). Three calm flights (1.4 km and 2.1 km routes; the 1.4 km one twice, before and after the new failsafe settings): all landed and disarmed within 0.02 m of the pad, 0 roof violations, real-time factor 0.78-0.80. Against the same missions in the built-in `quad` model (both scored on the EKF track): cross-track RMSE 0.08 / 0.09 m and 0.12 / 0.12 m, max 1.2-1.5 vs 1.1-1.3 m, flight time within 4 s, so the batch is not an artefact of the simpler model for these calm cases. Not done: windy Gazebo cases (the world has no wind), the other presets (they pick the same route as the flown one) and the 4 km routes (about 20 minutes each). The Gazebo ground-truth pose log (`gz_pose.csv`) came out empty in server-only mode, so these flights are scored on the MAVLink track.
+
+### What is still open
+
+- E4 GUI steps (above).
+- GPS-loss safety (above) and the published-limit search for the real F450 build.
+- Repeat E3 and E2 on the weighed F450 once Plan D H1 gives the mass and pack voltage.
+- Gazebo with wind: the world has none.
 
 ## Facts (what exists)
 

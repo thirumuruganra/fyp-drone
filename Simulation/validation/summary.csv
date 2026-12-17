@@ -1,0 +1,203 @@
+section,case,metric,value
+E1,calm,xtrack_rmse_m,0.20 / 0.21 / 0.21
+E1,calm,xtrack_p95_m,0.33 / 0.37 / 0.37
+E1,calm,xtrack_max_m,1.16 / 1.33 / 1.33
+E1,calm,vert_max_abs_m,0.10 / 0.11 / 0.11
+E1,calm,landing_offset_m,0.16 / 0.19 / 0.19
+E1,sw_monsoon 25 km/h,xtrack_rmse_m,0.24 / 0.32 / 0.32
+E1,sw_monsoon 25 km/h,xtrack_p95_m,0.45 / 0.54 / 0.54
+E1,sw_monsoon 25 km/h,xtrack_max_m,1.39 / 1.80 / 1.80
+E1,sw_monsoon 25 km/h,vert_max_abs_m,0.21 / 0.22 / 0.22
+E1,sw_monsoon 25 km/h,landing_offset_m,0.14 / 0.19 / 0.19
+E1,ne_monsoon 25 km/h,xtrack_rmse_m,0.22 / 0.25 / 0.25
+E1,ne_monsoon 25 km/h,xtrack_p95_m,0.39 / 0.56 / 0.56
+E1,ne_monsoon 25 km/h,xtrack_max_m,1.26 / 1.51 / 1.51
+E1,ne_monsoon 25 km/h,vert_max_abs_m,0.22 / 0.23 / 0.23
+E1,ne_monsoon 25 km/h,landing_offset_m,0.15 / 0.18 / 0.18
+E1,20261217_201625_val_4km_dest0_disaster_relief,flight,pass=True xtrack_p95=0.25 xtrack_max=1.02 vert_max=0.1 land=0.07 wall_s=77.5
+E1,20261217_201633_val_4km_dest0_disaster_relief,flight,pass=True xtrack_p95=0.31 xtrack_max=1.02 vert_max=0.21 land=0.07 wall_s=79.8
+E1,20261217_201633_val_4km_dest0_fragile_medical,flight,pass=True xtrack_p95=0.37 xtrack_max=1.08 vert_max=0.21 land=0.07 wall_s=86.4
+E1,20261217_201641_val_4km_dest0_disaster_relief,flight,pass=True xtrack_p95=0.23 xtrack_max=1.23 vert_max=0.23 land=0.11 wall_s=88.6
+E1,20261217_201641_val_4km_dest0_fragile_medical,flight,pass=True xtrack_p95=0.56 xtrack_max=1.13 vert_max=0.22 land=0.11 wall_s=101.4
+E1,20261217_201645_val_4km_dest1_disaster_relief,flight,pass=True xtrack_p95=0.31 xtrack_max=1.12 vert_max=0.1 land=0.18 wall_s=114.3
+E1,20261217_201650_val_4km_dest1_disaster_relief,flight,pass=True xtrack_p95=0.54 xtrack_max=1.55 vert_max=0.2 land=0.18 wall_s=143.8
+E1,20261217_201650_val_4km_dest1_fragile_medical,flight,pass=True xtrack_p95=0.54 xtrack_max=1.52 vert_max=0.22 land=0.18 wall_s=143.2
+E1,20261217_201650_val_4km_dest1_mixed_cargo,flight,pass=True xtrack_p95=0.54 xtrack_max=1.8 vert_max=0.22 land=0.18 wall_s=142.8
+E1,20261217_201655_val_4km_dest1_disaster_relief,flight,pass=True xtrack_p95=0.41 xtrack_max=1.29 vert_max=0.22 land=0.18 wall_s=115.3
+E1,20261217_201655_val_4km_dest1_fragile_medical,flight,pass=True xtrack_p95=0.29 xtrack_max=1.26 vert_max=0.22 land=0.18 wall_s=115.3
+E1,20261217_201655_val_4km_dest1_mixed_cargo,flight,pass=True xtrack_p95=0.31 xtrack_max=1.13 vert_max=0.19 land=0.18 wall_s=115.9
+E1,20261217_201700_val_4km_dest2_disaster_relief,flight,pass=True xtrack_p95=0.37 xtrack_max=1.18 vert_max=0.1 land=0.19 wall_s=206.4
+E1,20261217_201700_val_4km_dest2_fragile_medical,flight,pass=True xtrack_p95=0.37 xtrack_max=1.33 vert_max=0.11 land=0.19 wall_s=207.0
+E1,20261217_201705_val_4km_dest2_emergency_medicine,flight,pass=True xtrack_p95=0.37 xtrack_max=1.35 vert_max=0.19 land=0.19 wall_s=206.6
+E1,20261217_201710_val_4km_dest2_emergency_medicine,flight,pass=True xtrack_p95=0.53 xtrack_max=1.51 vert_max=0.22 land=0.17 wall_s=211.2
+E2,rc_loss/default/short/calm,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=50.73
+E2,rc_loss_early/default/short/calm,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=
+E2,gps_loss/default/short/calm,result,pass; modes=AUTO>LAND; end_xy=450.8; roof_viol=0; min_roof=50.73
+E2,gps_glitch/default/short/calm,result,record; modes=AUTO; end_xy=902.5; roof_viol=0; min_roof=50.6
+E2,weak_motor/default/short/calm,result,pass; modes=AUTO; end_xy=956.9; roof_viol=0; min_roof=50.66
+E2,fence/default/short/calm,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=50.73
+E2,batt_low/default/short/calm,result,FAIL; modes=AUTO; end_xy=956.9; roof_viol=0; min_roof=50.66
+E2,batt_crit/default/short/calm,result,FAIL; modes=AUTO; end_xy=956.9; roof_viol=0; min_roof=50.66
+E2,rc_loss/default/short/sw 25 km/h,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=50.74
+E2,rc_loss_early/default/short/sw 25 km/h,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=
+E2,gps_loss/default/short/sw 25 km/h,result,FAIL; modes=AUTO>LAND; end_xy=663.5; roof_viol=37; min_roof=-11.71
+E2,gps_glitch/default/short/sw 25 km/h,result,record; modes=AUTO; end_xy=902.5; roof_viol=0; min_roof=50.62
+E2,weak_motor/default/short/sw 25 km/h,result,pass; modes=AUTO; end_xy=956.8; roof_viol=0; min_roof=50.67
+E2,fence/default/short/sw 25 km/h,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=50.74
+E2,batt_low/default/short/sw 25 km/h,result,FAIL; modes=AUTO; end_xy=956.8; roof_viol=0; min_roof=50.68
+E2,batt_crit/default/short/sw 25 km/h,result,FAIL; modes=AUTO; end_xy=956.7; roof_viol=0; min_roof=50.67
+E2,rc_loss/default/long/calm,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=30.62
+E2,rc_loss_early/default/long/calm,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=
+E2,gps_loss/default/long/calm,result,pass; modes=AUTO>LAND; end_xy=1990.7; roof_viol=0; min_roof=30.62
+E2,gps_glitch/default/long/calm,result,record; modes=AUTO; end_xy=3905.8; roof_viol=0; min_roof=30.62
+E2,weak_motor/default/long/calm,result,pass; modes=AUTO; end_xy=3953.1; roof_viol=0; min_roof=30.62
+E2,fence/default/long/calm,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=30.62
+E2,batt_low/default/long/calm,result,FAIL; modes=AUTO; end_xy=3953.2; roof_viol=0; min_roof=30.62
+E2,batt_crit/default/long/calm,result,FAIL; modes=AUTO; end_xy=3953.1; roof_viol=0; min_roof=30.62
+E2,rc_loss/default/long/sw 25 km/h,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=30.62
+E2,rc_loss_early/default/long/sw 25 km/h,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=
+E2,gps_loss/default/long/sw 25 km/h,result,FAIL; modes=AUTO>LAND; end_xy=2044.4; roof_viol=7; min_roof=-0.95
+E2,gps_glitch/default/long/sw 25 km/h,result,record; modes=AUTO; end_xy=3905.8; roof_viol=0; min_roof=30.63
+E2,weak_motor/default/long/sw 25 km/h,result,pass; modes=AUTO; end_xy=3953.1; roof_viol=0; min_roof=30.53
+E2,fence/default/long/sw 25 km/h,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=30.53
+E2,batt_low/default/long/sw 25 km/h,result,FAIL; modes=AUTO; end_xy=3953.1; roof_viol=0; min_roof=30.58
+E2,batt_crit/default/long/sw 25 km/h,result,FAIL; modes=AUTO; end_xy=3953.1; roof_viol=0; min_roof=30.54
+E2,batt_low/rtl/short/calm,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=50.73
+E2,batt_crit/rtl/short/calm,result,pass; modes=AUTO>LAND; end_xy=442.9; roof_viol=0; min_roof=50.73
+E2,batt_low/rtl/short/sw 25 km/h,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=50.75
+E2,batt_crit/rtl/short/sw 25 km/h,result,pass; modes=AUTO>LAND; end_xy=443.1; roof_viol=0; min_roof=50.75
+E2,batt_low/rtl/long/calm,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=30.62
+E2,batt_crit/rtl/long/calm,result,pass; modes=AUTO>LAND; end_xy=1999.5; roof_viol=0; min_roof=30.62
+E2,batt_low/rtl/long/sw 25 km/h,result,pass; modes=AUTO>RTL; end_xy=0.3; roof_viol=0; min_roof=30.6
+E2,batt_crit/rtl/long/sw 25 km/h,result,pass; modes=AUTO>LAND; end_xy=2000.2; roof_viol=0; min_roof=30.53
+E2,rc_loss/smartrtl/short/calm,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=50.73
+E2,rc_loss_early/smartrtl/short/calm,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=
+E2,batt_low/smartrtl/short/calm,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=50.73
+E2,batt_crit/smartrtl/short/calm,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=50.73
+E2,fence/smartrtl/short/calm,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=50.73
+E2,rc_loss/smartrtl/short/sw 25 km/h,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=50.73
+E2,rc_loss_early/smartrtl/short/sw 25 km/h,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=
+E2,batt_low/smartrtl/short/sw 25 km/h,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=50.69
+E2,batt_crit/smartrtl/short/sw 25 km/h,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=50.64
+E2,fence/smartrtl/short/sw 25 km/h,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=50.7
+E2,rc_loss/smartrtl/long/calm,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=30.62
+E2,rc_loss_early/smartrtl/long/calm,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=
+E2,batt_low/smartrtl/long/calm,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=30.62
+E2,batt_crit/smartrtl/long/calm,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=30.62
+E2,fence/smartrtl/long/calm,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=30.62
+E2,rc_loss/smartrtl/long/sw 25 km/h,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=30.57
+E2,rc_loss_early/smartrtl/long/sw 25 km/h,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=
+E2,batt_low/smartrtl/long/sw 25 km/h,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=30.59
+E2,batt_crit/smartrtl/long/sw 25 km/h,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=30.56
+E2,fence/smartrtl/long/sw 25 km/h,result,pass; modes=AUTO>SMART_RTL; end_xy=0.3; roof_viol=0; min_roof=30.53
+E3,0 m/s,wind_ms,0.0
+E3,0 m/s,wind_kmh,0.0
+E3,0 m/s,dirs,12
+E3,0 m/s,max_err_m,0.01
+E3,0 m/s,median_err_m,0.01
+E3,0 m/s,max_tilt_deg,0.2
+E3,0 m/s,min_tilt_deg,0.2
+E3,0 m/s,dirs_err_over_buffer,0
+E3,2 m/s,wind_ms,2.0
+E3,2 m/s,wind_kmh,7.2
+E3,2 m/s,dirs,12
+E3,2 m/s,max_err_m,0.14
+E3,2 m/s,median_err_m,0.125
+E3,2 m/s,max_tilt_deg,3.3
+E3,2 m/s,min_tilt_deg,2.5
+E3,2 m/s,dirs_err_over_buffer,0
+E3,4 m/s,wind_ms,4.0
+E3,4 m/s,wind_kmh,14.4
+E3,4 m/s,dirs,12
+E3,4 m/s,max_err_m,0.18
+E3,4 m/s,median_err_m,0.165
+E3,4 m/s,max_tilt_deg,6.9
+E3,4 m/s,min_tilt_deg,5.4
+E3,4 m/s,dirs_err_over_buffer,0
+E3,6 m/s,wind_ms,6.0
+E3,6 m/s,wind_kmh,21.6
+E3,6 m/s,dirs,12
+E3,6 m/s,max_err_m,0.24
+E3,6 m/s,median_err_m,0.21
+E3,6 m/s,max_tilt_deg,11.9
+E3,6 m/s,min_tilt_deg,9.4
+E3,6 m/s,dirs_err_over_buffer,0
+E3,8 m/s,wind_ms,8.0
+E3,8 m/s,wind_kmh,28.8
+E3,8 m/s,dirs,12
+E3,8 m/s,max_err_m,0.3
+E3,8 m/s,median_err_m,0.24
+E3,8 m/s,max_tilt_deg,17.5
+E3,8 m/s,min_tilt_deg,13.7
+E3,8 m/s,dirs_err_over_buffer,0
+E3,10 m/s,wind_ms,10.0
+E3,10 m/s,wind_kmh,36.0
+E3,10 m/s,dirs,12
+E3,10 m/s,max_err_m,0.37
+E3,10 m/s,median_err_m,0.27
+E3,10 m/s,max_tilt_deg,25.3
+E3,10 m/s,min_tilt_deg,19.3
+E3,10 m/s,dirs_err_over_buffer,0
+E3,12 m/s,wind_ms,12.0
+E3,12 m/s,wind_kmh,43.2
+E3,12 m/s,dirs,12
+E3,12 m/s,max_err_m,0.58
+E3,12 m/s,median_err_m,0.375
+E3,12 m/s,max_tilt_deg,30.0
+E3,12 m/s,min_tilt_deg,25.7
+E3,12 m/s,dirs_err_over_buffer,0
+E3,14 m/s,wind_ms,14.0
+E3,14 m/s,wind_kmh,50.4
+E3,14 m/s,dirs,12
+E3,14 m/s,max_err_m,11.14
+E3,14 m/s,median_err_m,1.56
+E3,14 m/s,max_tilt_deg,30.1
+E3,14 m/s,min_tilt_deg,27.0
+E3,14 m/s,dirs_err_over_buffer,4
+E3,limit,mean_wind_ms,10.0
+E3b,dir0.0/0 m/s,xtrack_m/tilt_deg,nan/0.3
+E3b,dir0.0/2 m/s,xtrack_m/tilt_deg,0.89/22.8
+E3b,dir0.0/4 m/s,xtrack_m/tilt_deg,0.32/28.7
+E3b,dir0.0/6 m/s,xtrack_m/tilt_deg,0.05/30.0
+E3b,dir0.0/8 m/s,xtrack_m/tilt_deg,0.05/30.0
+E3b,dir0.0/10 m/s,xtrack_m/tilt_deg,0.07/30.0
+E3b,dir0.0/12 m/s,xtrack_m/tilt_deg,0.25/30.0
+E3b,dir0.0/14 m/s,xtrack_m/tilt_deg,0.43/30.0
+E3b,dir180.0/0 m/s,xtrack_m/tilt_deg,nan/0.3
+E3b,dir180.0/2 m/s,xtrack_m/tilt_deg,0.94/17.1
+E3b,dir180.0/4 m/s,xtrack_m/tilt_deg,0.33/5.9
+E3b,dir180.0/6 m/s,xtrack_m/tilt_deg,0.05/3.1
+E3b,dir180.0/8 m/s,xtrack_m/tilt_deg,0.05/7.9
+E3b,dir180.0/10 m/s,xtrack_m/tilt_deg,0.05/16.0
+E3b,dir180.0/12 m/s,xtrack_m/tilt_deg,0.06/25.2
+E3b,dir180.0/14 m/s,xtrack_m/tilt_deg,0.07/30.1
+E3b,dir270.0/0 m/s,xtrack_m/tilt_deg,nan/0.3
+E3b,dir270.0/2 m/s,xtrack_m/tilt_deg,0.93/21.3
+E3b,dir270.0/4 m/s,xtrack_m/tilt_deg,0.41/13.0
+E3b,dir270.0/6 m/s,xtrack_m/tilt_deg,0.34/17.5
+E3b,dir270.0/8 m/s,xtrack_m/tilt_deg,0.45/25.4
+E3b,dir270.0/10 m/s,xtrack_m/tilt_deg,7.99/30.0
+E3b,dir270.0/12 m/s,xtrack_m/tilt_deg,64.15/30.0
+E3b,dir270.0/14 m/s,xtrack_m/tilt_deg,170.36/30.0
+E3b,dir90.0/0 m/s,xtrack_m/tilt_deg,nan/0.3
+E3b,dir90.0/2 m/s,xtrack_m/tilt_deg,0.86/20.5
+E3b,dir90.0/4 m/s,xtrack_m/tilt_deg,0.45/12.7
+E3b,dir90.0/6 m/s,xtrack_m/tilt_deg,0.37/17.6
+E3b,dir90.0/8 m/s,xtrack_m/tilt_deg,0.48/26.9
+E3b,dir90.0/10 m/s,xtrack_m/tilt_deg,9.42/30.0
+E3b,dir90.0/12 m/s,xtrack_m/tilt_deg,67.41/30.0
+E3b,dir90.0/14 m/s,xtrack_m/tilt_deg,175.67/30.0
+E5,20261217_201625_val_4km_dest0_disaster_relief/Gazebo JSON,xtrack_rmse/max/vert_max/landing/time,0.08/1.2/0.03/0.01/333.2
+E5,20261217_201625_val_4km_dest0_disaster_relief/quad,xtrack_rmse/max/vert_max/landing/time,0.09/1.08/0.05/0.02/337.1
+E5,20261217_201625_val_4km_dest0_disaster_relief/Gazebo JSON,xtrack_rmse/max/vert_max/landing/time,0.08/1.22/0.03/0.01/333.2
+E5,20261217_201625_val_4km_dest0_disaster_relief/quad,xtrack_rmse/max/vert_max/landing/time,0.09/1.08/0.05/0.02/337.1
+E5,20261217_201645_val_4km_dest1_disaster_relief/Gazebo JSON,xtrack_rmse/max/vert_max/landing/time,0.12/1.47/0.03/0.0/521.1
+E5,20261217_201645_val_4km_dest1_disaster_relief/quad,xtrack_rmse/max/vert_max/landing/time,0.12/1.31/0.05/0.02/521.5
+E4,20261217_201650_val_4km_dest1_disaster_relief,diffs,"{""impl_waypoints_readback"": [""item 10: sent (3, 20, 0.0, 0.0, 0.0, 129623156, 802492480, 59.47) got (0, 20, 0.0, 0.0, 0.0, 0, 0, 0.0)""]}"
+E4,20261217_201650_val_4km_dest1_emergency_medicine,diffs,"{""impl_waypoints_readback"": [""item 10: sent (3, 20, 0.0, 0.0, 0.0, 129623156, 802492480, 59.47) got (0, 20, 0.0, 0.0, 0.0, 0, 0, 0.0)""]}"
+E4,20261217_201650_val_4km_dest1_fragile_medical,diffs,"{""impl_waypoints_readback"": [""item 10: sent (3, 20, 0.0, 0.0, 0.0, 129623156, 802492480, 59.47) got (0, 20, 0.0, 0.0, 0.0, 0, 0, 0.0)""]}"
+E4,20261217_201650_val_4km_dest1_mixed_cargo,diffs,"{""impl_waypoints_readback"": [""item 10: sent (3, 20, 0.0, 0.0, 0.0, 129623156, 802492480, 59.47) got (0, 20, 0.0, 0.0, 0.0, 0, 0, 0.0)""]}"
+E6,tier2_ms,mean_p95_max_ms,0.8/0.8/1.0
+E6,plan_check_write_ms,mean_p95_max_ms,71.4/99.2/111.6
+E6,upload_readback_ms,mean_p95_max_ms,282.7/285.3/285.4
+E6,total_ms,mean_p95_max_ms,354.8/385.0/396.5

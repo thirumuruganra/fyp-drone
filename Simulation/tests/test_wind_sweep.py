@@ -23,6 +23,22 @@ class WindSweepTests(unittest.TestCase):
         self.assertEqual(sw.first_limit(rows, 5.0, 25.0 + 10)["wind_ms"], 12)   # xtrack limit first
         self.assertIsNone(sw.first_limit(rows, 50.0, 50.0))
 
+    def test_event_time_parsing_and_trigger(self):
+        self.assertEqual(sw.parse_when("t12.5"), ("t", 12.5))
+        self.assertEqual(sw.parse_when("seq7"), ("seq", 7))
+        with self.assertRaises(ValueError):
+            sw.parse_when("12")
+        self.assertTrue(sw.is_due(("t", 5.0), 5.0, None))
+        self.assertFalse(sw.is_due(("t", 5.0), 4.9, 9))
+        self.assertFalse(sw.is_due(("seq", 5), 99.0, None))      # no MISSION_CURRENT seen yet
+        self.assertTrue(sw.is_due(("seq", 5), 0.0, 6))
+
+    def test_hover_offset_and_limit_key(self):
+        self.assertAlmostEqual(sw.local_offset_m(13.0, 80.0, 13.0 + 1 / 111320.0, 80.0), 1.0, places=3)
+        self.assertAlmostEqual(sw.local_offset_m(0.0, 80.0, 0.0, 80.0 + 3 / 111320.0), 3.0, places=3)
+        rows = [{"wind_ms": 0, "max_err_m": 0.2, "max_tilt_deg": 2.0}, {"wind_ms": 6, "max_err_m": 6.0, "max_tilt_deg": 12.0}]
+        self.assertEqual(sw.first_limit(rows, 5.0, 25.0, err_key="max_err_m")["wind_ms"], 6)
+
 
 if __name__ == "__main__":
     unittest.main()

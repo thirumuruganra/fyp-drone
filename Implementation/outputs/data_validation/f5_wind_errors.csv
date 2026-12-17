@@ -1,0 +1,17 @@
+season,metric,n,bias_kmh,mae_kmh,rmse_kmh,corr,note
+all,wind speed 10 m,8758,-3.047,4.074,5.181,0.685,
+all,gust 10 m (obs gust = speed when none reported),8758,9.762,10.401,12.255,0.701,
+all,"gust 10 m, hours with a reported gust",287,0.591,9.385,11.823,-0.012,
+all,"direction, both > 10 km/h (deg)",3755,-10.57,19.28,27.15,,bias/mae/rmse in degrees; p90 abs error 37.0
+sw_monsoon (Jun-Sep),wind speed 10 m,2928,-4.812,5.489,6.628,0.516,
+sw_monsoon (Jun-Sep),gust 10 m (obs gust = speed when none reported),2928,8.028,9.175,11.046,0.591,
+sw_monsoon (Jun-Sep),"gust 10 m, hours with a reported gust",190,-1.032,8.484,11.089,0.021,
+sw_monsoon (Jun-Sep),"direction, both > 10 km/h (deg)",1515,-5.43,19.32,30.07,,bias/mae/rmse in degrees; p90 abs error 39.0
+ne_monsoon (Oct-Dec),wind speed 10 m,2207,-1.379,3.373,4.335,0.711,
+ne_monsoon (Oct-Dec),gust 10 m (obs gust = speed when none reported),2207,10.928,11.415,13.138,0.744,
+ne_monsoon (Oct-Dec),"gust 10 m, hours with a reported gust",61,4.476,10.885,12.534,-0.321,
+ne_monsoon (Oct-Dec),"direction, both > 10 km/h (deg)",824,-12.59,18.28,23.5,,bias/mae/rmse in degrees; p90 abs error 34.0
+dry (Jan-May),wind speed 10 m,3623,-2.637,3.357,4.236,0.804,
+dry (Jan-May),gust 10 m (obs gust = speed when none reported),3623,10.453,10.774,12.621,0.799,
+dry (Jan-May),"gust 10 m, hours with a reported gust",36,2.572,11.6,14.111,-0.01,
+dry (Jan-May),"direction, both > 10 km/h (deg)",1416,-14.88,19.83,25.79,,bias/mae/rmse in degrees; p90 abs error 37.0

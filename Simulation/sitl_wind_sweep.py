@@ -14,6 +14,13 @@ with `--model JSON` the wind comes from the Gazebo world instead.
 `analyse` joins the steps with the run's attitude.csv / global_position.csv and prints one
 row per step: max cross-track to the planned route, max roll/pitch, and the first step
 that crosses a limit.  The limits are PLACEHOLDERS (see --help), set them with the guide.
+
+Plan E additions (autopilot time, so they hold at any `--speedup`):
+    python sitl_wind_sweep.py set --url tcp:127.0.0.1:5763 --event seq5 SIM_RC_FAIL 1 --out events.csv
+        any `NAME VALUE` during the runner's AUTO flight; WHEN = t<sec after AUTO start> | seq<mission item>;
+        also logs every flight-mode change (the failsafe response)
+    python sitl_wind_sweep.py hover --url tcp:127.0.0.1:5762 --dir-deg 90 --out hover_90.csv
+        take off, hold one point in GUIDED, step the wind, max position error + tilt per step (no mission)
 """
 
 from __future__ import annotations
@@ -21,6 +28,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import time
 from pathlib import Path
 
@@ -35,18 +43,35 @@ def schedule(speeds_ms, dwell_s: float, turb_ratio: float) -> list[dict]:
             for i, v in enumerate(speeds_ms)]
 
 
-def first_limit(rows: list[dict], xt_limit_m: float, tilt_limit_deg: float):
-    """First step whose max cross-track or tilt exceeds its limit (None = never)."""
-    return next((r for r in rows if r["max_xtrack_m"] > xt_limit_m or r["max_tilt_deg"] > tilt_limit_deg), None)
+def first_limit(rows: list[dict], xt_limit_m: float, tilt_limit_deg: float, err_key: str = "max_xtrack_m"):
+    """First step whose max cross-track (hover: max_err_m) or tilt exceeds its limit (None = never)."""
+    return next((r for r in rows if r[err_key] > xt_limit_m or r["max_tilt_deg"] > tilt_limit_deg), None)
+
+
+def parse_when(text: str) -> tuple:
+    """'t30' = 30 s of autopilot time after AUTO starts; 'seq5' = once mission item 5 is current."""
+    for kind, cast in (("seq", int), ("t", float)):
+        if text.startswith(kind):
+            return kind, cast(text[len(kind):])
+    raise ValueError(f"event time {text!r}: use t<seconds> or seq<item>")
+
+
+def is_due(when: tuple, t_s: float, seq) -> bool:
+    return t_s >= when[1] if when[0] == "t" else seq is not None and seq >= when[1]
+
+
+def local_offset_m(lat0: float, lon0: float, lat: float, lon: float) -> float:
+    """Horizontal distance (m) between two nearby lat/lon points (equirectangular)."""
+    dn = (lat - lat0) * 111320.0
+    de = (lon - lon0) * 111320.0 * math.cos(math.radians(lat0))
+    return math.hypot(dn, de)
 
 
 def run_steps(args) -> int:
     from sitl_mission_runner import SitlLink                    # sets the MAVLink env vars
     link = SitlLink(args.url)
     steps = schedule(args.speeds, args.dwell_s, args.turb_ratio)
-    print("[Sweep] waiting for AUTO + armed …")
-    while not (link.m.motors_armed() and link.m.flightmode == "AUTO"):
-        link.recv({"HEARTBEAT"}, timeout=1.0)
+    wait_auto(link)
     for name, val in (("SIM_WIND_DIR", args.dir_deg), ("SIM_WIND_TC", 2.0)):
         link.set_param(name, val)
     t0, out = time.time(), []
@@ -63,6 +88,93 @@ def run_steps(args) -> int:
         link.recv(timeout=0.5)
     link.set_param("SIM_WIND_SPD", 0)
     link.set_param("SIM_WIND_TURB", 0)
+    with open(args.out, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(out[0]))
+        w.writeheader()
+        w.writerows(out)
+    return 0
+
+
+def wait_auto(link) -> None:
+    print("[Sweep] waiting for AUTO + armed …")
+    while not (link.m.motors_armed() and link.m.flightmode == "AUTO"):
+        link.recv({"HEARTBEAT"}, timeout=1.0)
+
+
+def run_events(args) -> int:
+    from sitl_mission_runner import SitlLink
+    link = SitlLink(args.url)
+    link.set_intervals()                           # stream rates are per serial port
+    pending = [(parse_when(w), n, float(v)) for w, n, v in args.event]
+    wait_auto(link)
+    t0, seq, mode, rows, t_s = link.sim_ms, None, link.m.flightmode, [], 0.0
+
+    def log(kind, name, value, ok=""):
+        rows.append({"kind": kind, "wall_s": round(time.time(), 3), "sim_s": round(t_s, 2),
+                     "name": name, "value": value, "ok": ok})
+    log("mode", mode, "")
+    while link.m.motors_armed() and t_s < args.timeout_s:
+        msg = link.recv(timeout=0.5)
+        t_s = (link.sim_ms - t0) / 1000.0
+        if msg is not None and msg.get_type() == "MISSION_CURRENT":
+            seq = msg.seq
+        if link.m.flightmode != mode:
+            mode = link.m.flightmode
+            log("mode", mode, "")
+            print(f"[Events] t={t_s:.1f}s mode → {mode}")
+        for ev in [e for e in pending if is_due(e[0], t_s, seq)]:
+            pending.remove(ev)
+            ok = link.set_param(ev[1], ev[2])
+            log("param", ev[1], ev[2], int(ok))
+            print(f"[Events] t={t_s:.1f}s seq={seq} {ev[1]}={ev[2]} (set={ok})")
+    log("end", "disarmed" if not link.m.motors_armed() else "timeout", "")
+    with open(args.out, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    return 0
+
+
+def run_hover(args) -> int:
+    from sitl_mission_runner import SitlLink
+    link = SitlLink(args.url)
+    link.set_intervals()
+    link.wait_home()
+    for name, val in (("SIM_WIND_DIR", args.dir_deg), ("SIM_WIND_TC", 2.0), ("SIM_WIND_SPD", 0), ("SIM_WIND_TURB", 0)):
+        link.set_param(name, val)
+    link.set_mode("GUIDED")
+    link.arm()
+    link.command(link.ml.MAV_CMD_NAV_TAKEOFF, 0, 0, 0, 0, 0, 0, args.alt_m)
+    while link.position is None or link.position[2] < 0.95 * args.alt_m:
+        link.recv({"GLOBAL_POSITION_INT"}, timeout=1.0)
+    # stay in GUIDED (holds the take-off point): LOITER with no RC input reads throttle at minimum and descends
+    end = link.sim_ms + 10000                      # settle 10 s, then the hold point is where it sits
+    while link.sim_ms < end:
+        link.recv(timeout=0.5)
+    hold = link.position
+    out = []
+    for v in args.speeds:
+        link.set_param("SIM_WIND_SPD", v)
+        link.set_param("SIM_WIND_TURB", round(args.turb_ratio * v, 3))
+        end, err, tilt = link.sim_ms + args.dwell_s * 1000, [], []
+        while link.sim_ms < end and link.m.motors_armed():
+            msg = link.recv(timeout=0.5)
+            if msg is None:
+                continue
+            if msg.get_type() == "GLOBAL_POSITION_INT":
+                err.append(local_offset_m(hold[0], hold[1], msg.lat / 1e7, msg.lon / 1e7))
+            elif msg.get_type() == "ATTITUDE":
+                tilt.append(math.degrees(max(abs(msg.roll), abs(msg.pitch))))
+        out.append({"dir_deg": args.dir_deg, "wind_ms": float(v), "turb_ms": round(args.turb_ratio * v, 3),
+                    "max_err_m": round(max(err, default=math.nan), 2), "max_tilt_deg": round(max(tilt, default=math.nan), 1),
+                    "alt_loss_m": round(args.alt_m - min(hold[2], link.position[2]), 2) if link.position else math.nan})
+        print(f"[Hover] {v} m/s: err {out[-1]['max_err_m']} m, tilt {out[-1]['max_tilt_deg']} deg")
+        if not link.m.motors_armed():
+            print("[Hover] vehicle disarmed (crash?), stopping")
+            break
+    link.set_param("SIM_WIND_SPD", 0)
+    link.set_param("SIM_WIND_TURB", 0)
+    link.set_mode("LAND")
     with open(args.out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out[0]))
         w.writeheader()
@@ -107,6 +219,19 @@ def main(argv=None) -> int:
     s.add_argument("--dwell-s", type=float, default=10.0)
     s.add_argument("--turb-ratio", type=float, default=0.3, help="SIM_WIND_TURB = ratio x speed (judgement)")
     s.add_argument("--dir-deg", type=float, default=90.0, help="SIM_WIND_DIR, direction wind comes FROM")
+    e = sub.add_parser("set", help="set SITL parameters at a time / mission item during an AUTO flight")
+    e.add_argument("--url", default="tcp:127.0.0.1:5763")
+    e.add_argument("--event", nargs=3, action="append", required=True, metavar=("WHEN", "NAME", "VALUE"))
+    e.add_argument("--out", type=Path, default=Path("events.csv"))
+    e.add_argument("--timeout-s", type=float, default=3000.0, help="autopilot seconds after AUTO start")
+    h = sub.add_parser("hover", help="GUIDED hold while the wind steps up (no mission, vehicle must be disarmed)")
+    h.add_argument("--url", default="tcp:127.0.0.1:5762")
+    h.add_argument("--out", type=Path, default=Path("hover.csv"))
+    h.add_argument("--speeds", type=float, nargs="+", default=[0, 2, 4, 6, 8, 10, 12, 14])
+    h.add_argument("--dwell-s", type=float, default=30.0, help="autopilot seconds per step")
+    h.add_argument("--turb-ratio", type=float, default=0.3)
+    h.add_argument("--dir-deg", type=float, default=90.0)
+    h.add_argument("--alt-m", type=float, default=30.0)
     a = sub.add_parser("analyse", help="per-step cross-track and tilt from a finished run")
     a.add_argument("run_dir", type=Path)
     a.add_argument("steps_csv", type=Path)
@@ -118,6 +243,10 @@ def main(argv=None) -> int:
     args = p.parse_args(argv)
     if args.cmd == "step":
         return run_steps(args)
+    if args.cmd == "set":
+        return run_events(args)
+    if args.cmd == "hover":
+        return run_hover(args)
     rows = analyse(args.run_dir, args.steps_csv, args.dwell_s)
     print(f"{'wind m/s':>9} {'km/h':>6} {'turb':>5} {'xtrack max m':>13} {'tilt max deg':>13}")
     for r in rows:

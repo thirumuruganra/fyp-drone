@@ -43,7 +43,8 @@ SIM_PARAMS = {
     "AUTO_OPTIONS": 3,            # bit0 allow arming in AUTO, bit1 take off without throttle
 }
 STREAM_HZ = {"GLOBAL_POSITION_INT": 10, "LOCAL_POSITION_NED": 10, "ATTITUDE": 10,
-             "MISSION_CURRENT": 2, "EXTENDED_SYS_STATE": 2, "BATTERY_STATUS": 1, "HOME_POSITION": 0.5}
+             "MISSION_CURRENT": 2, "EXTENDED_SYS_STATE": 2, "BATTERY_STATUS": 1, "HOME_POSITION": 0.5,
+             "SIM_STATE": 5}
 
 
 class PreflightError(RuntimeError):
@@ -111,6 +112,7 @@ class SitlLink:
         self.position = None          # (lat, lon, rel_alt_m) from GLOBAL_POSITION_INT
         self.armed_ever = False
         self.landed_state = None
+        self.sim_ms = 0               # autopilot clock (time_boot_ms) of the last message: speed-up safe
         self.max_seq = -1             # highest mission item made current (ArduPilot rewinds to 1 after landing)
 
     # message pump ------------------------------------------------------------
@@ -125,6 +127,7 @@ class SitlLink:
                 continue
             if self.logger is not None:
                 self.logger.record(msg)
+            self.sim_ms = getattr(msg, "time_boot_ms", self.sim_ms)
             if t == "HOME_POSITION":
                 self.home = (msg.latitude / 1e7, msg.longitude / 1e7, msg.altitude / 1000.0)
             elif t == "GLOBAL_POSITION_INT":
@@ -294,7 +297,7 @@ def main(argv=None) -> int:
         print(f"[Preflight] BLOCKED: {exc}")
         return 2
 
-    run_dir = _paths.RUNS_DIR / f"{meta['run_id']}__{datetime.now().strftime('%H%M%S')}"
+    run_dir = _paths.RUNS_DIR / f"{meta['run_id']}__{datetime.now().strftime('%H%M%S%f')}"   # %f: parallel batches
     run_dir.mkdir(parents=True, exist_ok=True)
     for name in ("mission.json", "front_world_xyz.json", "mission.plan"):
         if (mdir / name).exists():
