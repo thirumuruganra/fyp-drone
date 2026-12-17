@@ -134,52 +134,100 @@ def upload_mission(items: list, url: str, link_factory=None) -> list:
 PRESET_HINTS = {"fragile_medical": "Gentlest, lowest-risk air", "emergency_medicine": "Fastest arrival",
                 "disaster_relief": "Heavy load, saves battery", "mixed_cargo": "Balanced trade-off"}
 TAG_NAMES = {"F": "Fragility", "W": "Weight class", "U": "Urgency", "P": "Priority"}
-MIX = (("distance", "Shorter", "m1"), ("energy", "Battery", "m2"), ("risk", "Safer", "m3"))
+FAVOURS = {"distance": "a short flight", "energy": "saving battery", "risk": "safe air"}
+MIX = (("distance", "Shorter", "c-dist"), ("energy", "Battery", "c-batt"), ("risk", "Safer", "c-safe"))
+
+
+def route_story(front, cost, weights) -> str:
+    """One plain sentence: what this payload favours and how the pick sits among the other routes."""
+    shorter = sum(g[0] < cost[0] - 1e-9 for g, _ in front)
+    safer = sum(g[2] < cost[2] - 1e-9 for g, _ in front)
+    part = lambda k, word: f"none is {word}" if k == 0 else f"{k} {'is' if k == 1 else 'are'} {word}"   # noqa: E731
+    lean = max(FAVOURS, key=lambda k: weights[k])
+    return (f"This payload favours {FAVOURS[lean]} ({weights[lean] * 100:.0f}%). Of {len(front)} routes, "
+            f"{part(shorter, 'shorter')} and {part(safer, 'safer')}, but none scores higher for it.")
+
+
+def tradeoff_svg(front, selected) -> str:
+    """Distance (x) vs risk (y) for every route on the front; the pick in magenta, drawn last."""
+    W, H, L, R, T, B = 300, 132, 30, 7, 24, 20
+    ds, rs = [g[0] for g, _ in front], [g[2] for g, _ in front]
+    sx = lambda v: L + (v - min(ds)) / ((max(ds) - min(ds)) or 1) * (W - L - R)   # noqa: E731
+    sy = lambda v: H - B - (v - min(rs)) / ((max(rs) - min(rs)) or 1) * (H - B - T)   # noqa: E731
+    dots = "".join(
+        f"<circle class='{'pick' if i == selected else 'dot'}' cx='{sx(g[0]):.1f}' cy='{sy(g[2]):.1f}' "
+        f"r='{7 if i == selected else 5}'><title>{g[0]:.2f} km, risk {g[2]:.2f}</title></circle>"
+        for i, (g, _) in sorted(enumerate(front), key=lambda e: e[0] == selected))
+    return (f"<svg class='plot' viewBox='0 0 {W} {H}' role='img' aria-label='Distance against risk for all routes'>"
+            f"<line class='axis' x1='{L}' y1='{H - B}' x2='{W - R}' y2='{H - B}'/>"
+            f"<line class='axis' x1='{L}' y1='{T}' x2='{L}' y2='{H - B}'/>"
+            f"<text x='{L - 5}' y='{T + 4}' text-anchor='end'>{max(rs):.1f}</text>"
+            f"<text x='{L - 5}' y='{H - B}' text-anchor='end'>{min(rs):.1f}</text>"
+            f"<text x='0' y='12'>Risk</text>"
+            f"<text x='{L}' y='{H - 4}'>{min(ds):.2f}</text>"
+            f"<text x='{(L + W - R) / 2}' y='{H - 4}' text-anchor='middle'>Distance, km</text>"
+            f"<text x='{W - R}' y='{H - 4}' text-anchor='end'>{max(ds):.2f}</text>{dots}</svg>")
+
 
 CSS = """
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Saira+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root { --paper:#F2F4F3; --ink:#1C2830; --muted:#66757E; --line:#D5DCDF; --card:#FFFFFF; --magenta:#C2187A;
-        --amber:#B26B00; --amber-bg:#F6EBDA; --go:#2E7D5B; --go-bg:#E3EFE9; --alt:#8A98A0;
-        --m2:#5B7F95; --m3:#A9BCC8; --on-primary:#FFFFFF;
-        --tiles:grayscale(1) contrast(.72) brightness(1.1); --r:8px; }
-body { --q-primary:#1C2830 !important; }   /* NiceGUI writes Quasar colours inline on <body> */
-.body--dark { --q-primary:#C9D6DD !important; --q-dark:#1E2932 !important; --q-dark-page:#172028 !important; }
-/* night chart: same roles, inverted tiles, brighter magenta for contrast on slate */
-.body--dark { --paper:#172028; --ink:#E4EAED; --muted:#93A3AC; --line:#2C3943; --card:#1E2932; --magenta:#E5509F;
-              --amber:#E8A93C; --amber-bg:#3A2D15; --go:#6FCF9E; --go-bg:#1D3A2E; --alt:#5E6E78;
-              --m2:#7FA3B8; --m3:#46606F; --on-primary:#172028;
-              --tiles:grayscale(1) invert(1) brightness(.62) contrast(1.05); }
-body { background:var(--paper); color:var(--ink); font-family:'Barlow',system-ui,'Segoe UI',sans-serif;
-       font-feature-settings:'tnum'; -webkit-font-smoothing:antialiased; }
+/* Calm instrument over a tinted chart. Every neutral leans to hue 245; magenta = active route (avionics convention);
+   one colour per objective: distance blue, battery ochre, safety green. */
+:root { --paper:oklch(.965 .008 245); --card:oklch(.995 .003 245); --ink:oklch(.26 .03 245); --muted:oklch(.5 .025 245);
+        --line:oklch(.9 .012 245); --alt:oklch(.58 .035 245); --magenta:oklch(.55 .22 350); --on-primary:oklch(.99 .003 245);
+        --amber:oklch(.56 .13 65); --amber-bg:oklch(.94 .04 75); --go:oklch(.5 .11 160); --go-bg:oklch(.94 .035 160);
+        --c-dist:oklch(.48 .12 255); --c-batt:oklch(.74 .14 80); --c-safe:oklch(.62 .12 165);
+        --shadow:0 1px 2px oklch(.3 .03 245 / .08), 0 14px 36px -10px oklch(.3 .03 245 / .22);
+        --tiles:grayscale(1) sepia(.25) hue-rotate(165deg) saturate(1.4) contrast(.78) brightness(1.07);
+        --r:8px; }
+body { --q-primary:oklch(.26 .03 245) !important; }   /* NiceGUI writes Quasar colours inline on <body> */
+.body--dark { --q-primary:oklch(.86 .02 245) !important; --q-dark:oklch(.235 .02 245) !important;
+              --q-dark-page:oklch(.19 .018 245) !important; }
+.body--dark { --paper:oklch(.19 .018 245); --card:oklch(.235 .02 245); --ink:oklch(.93 .01 245); --muted:oklch(.7 .02 245);
+              --line:oklch(.33 .02 245); --alt:oklch(.6 .03 245); --magenta:oklch(.7 .19 350); --on-primary:oklch(.19 .018 245);
+              --amber:oklch(.8 .13 75); --amber-bg:oklch(.32 .05 75); --go:oklch(.8 .12 160); --go-bg:oklch(.31 .05 160);
+              --c-dist:oklch(.72 .1 250); --c-batt:oklch(.8 .13 80); --c-safe:oklch(.74 .11 165);
+              --shadow:0 1px 2px oklch(0 0 0 / .3), 0 14px 36px -10px oklch(0 0 0 / .55);
+              --tiles:grayscale(1) invert(1) sepia(.2) hue-rotate(170deg) saturate(1.3) brightness(.78) contrast(1.02); }
+body { background:var(--paper); color:var(--ink); font-family:'Barlow',system-ui,'Segoe UI',sans-serif; font-size:14px;
+       line-height:1.45; -webkit-font-smoothing:antialiased; }
+.body--dark { line-height:1.52; }   /* light type on dark reads thinner */
 .nicegui-content { padding:0; gap:0; }
-.app { display:grid; grid-template-columns:400px 1fr; width:100%; height:100vh; }
-.panel { overflow-y:auto; padding:18px 26px; display:flex; flex-direction:column; gap:18px;
-         border-right:1px solid var(--line); scrollbar-width:none; }
-.panel::-webkit-scrollbar, .compare::-webkit-scrollbar { display:none; }   /* fits the screen; still scrolls on very short ones */
 @media (min-width:901px) { html, body { overflow:hidden; } }
-.map-wrap { position:relative; height:100vh; }
+.app { position:relative; width:100%; height:100vh; overflow:hidden; }
+.map-wrap { position:absolute; inset:0; }
 .map-wrap .nicegui-leaflet { width:100%; height:100%; }
-.leaflet-tile-pane { filter:var(--tiles); opacity:.85; }
-.leaflet-container { background:var(--paper); }
-.leaflet-bar { border-radius:var(--r) !important; overflow:hidden; }
+.sheet { position:absolute; z-index:1000; background:var(--card); border:1px solid var(--line); border-radius:14px;
+         box-shadow:var(--shadow); }
+.panel { top:16px; left:16px; bottom:16px; width:384px; padding:20px 22px; display:flex; flex-direction:column; gap:20px;
+         overflow-y:auto; scrollbar-width:none; }
+.why { right:16px; bottom:28px; width:344px; padding:16px 18px 10px; display:flex; flex-direction:column; gap:10px; }
+.panel::-webkit-scrollbar, .compare::-webkit-scrollbar { display:none; }   /* fits the screen; still scrolls on very short ones */
+.leaflet-tile-pane { filter:var(--tiles); }
+.leaflet-container { background:var(--paper); font-family:inherit; }
+.map-wrap .leaflet-top.leaflet-left { left:auto; right:16px; top:16px; }   /* zoom clear of the panel */
+.map-wrap .leaflet-top.leaflet-left .leaflet-control { margin:0; }
+.leaflet-bar { border-radius:var(--r) !important; overflow:hidden; border:1px solid var(--line) !important; box-shadow:var(--shadow) !important; }
 .leaflet-bar a { background:var(--card); color:var(--ink); border-color:var(--line); border-radius:0 !important; }
-.leaflet-control-attribution { background:color-mix(in srgb, var(--paper) 80%, transparent) !important; color:var(--muted); }
+.leaflet-control-attribution { background:color-mix(in oklch, var(--paper) 80%, transparent) !important; color:var(--muted); }
 .leaflet-container .leaflet-control-attribution a { color:var(--muted); }
 path.alt-route { stroke:var(--alt); }
-path.route-casing { stroke:var(--paper); }
+path.route-casing { stroke:var(--card); }
 path.route-line { stroke:var(--magenta); }
-path.pin-depot { stroke:var(--paper); fill:var(--ink); }
-path.pin-drop { stroke:var(--paper); fill:var(--magenta); }
-.mix .m1, .mix-legend .m1 { background:var(--ink); }
-.mix .m2, .mix-legend .m2 { background:var(--m2); }
-.mix .m3, .mix-legend .m3 { background:var(--m3); }
+path.pin-depot { stroke:var(--card); fill:var(--ink); }
+path.pin-drop { stroke:var(--card); fill:var(--magenta); }
+.leaflet-tooltip.pin { background:var(--ink); color:var(--card); border:0; border-radius:4px; box-shadow:none;
+                       font:500 12px 'Barlow',sans-serif; padding:2px 7px; }
+.leaflet-tooltip.pin::before { display:none; }
+.title, .readout b, .step-num { font-family:'Saira Semi Condensed','Barlow',sans-serif; font-variant-numeric:tabular-nums; }
+.title { font-size:20px; font-weight:600; letter-spacing:.01em; line-height:1.2; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .theme-btn { color:var(--muted); }
-.top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
-.title { font-size:24px; font-weight:600; letter-spacing:-.01em; line-height:1.15; }
-.sub { font-size:13px; color:var(--muted); }
-.pill { font-size:13px; font-weight:500; padding:4px 10px; border-radius:999px; white-space:nowrap;
+.sub, .muted, .status { font-size:12px; color:var(--muted); }
+.warn { font-size:14px; color:var(--amber); }
+.pill { font-size:12px; font-weight:500; padding:3px 10px; border-radius:999px; white-space:nowrap;
         display:inline-flex; align-items:center; gap:6px; }
 .pill::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
 .pill.go { color:var(--go); background:var(--go-bg); }
@@ -187,43 +235,50 @@ path.pin-drop { stroke:var(--paper); fill:var(--magenta); }
 .step { display:flex; flex-direction:column; gap:10px; }
 .step-head { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:600; }
 .step-head .muted { margin-left:auto; font-weight:400; }
-.step-num { width:22px; height:22px; border-radius:50%; border:1.5px solid var(--ink); font-size:12px;
+.step-num { width:22px; height:22px; border-radius:50%; border:1.5px solid var(--ink); font-size:13px; font-weight:600;
             display:inline-flex; align-items:center; justify-content:center; }
 .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .tile { all:unset; box-sizing:border-box; cursor:pointer; padding:8px 12px; border-radius:var(--r);
-        background:var(--card); color:var(--ink); border:1px solid var(--line); display:flex; flex-direction:column; gap:2px; }
+        background:var(--paper); color:var(--ink); border:1px solid var(--line); display:flex; flex-direction:column; gap:2px;
+        transition:border-color .15s cubic-bezier(.22,1,.36,1); }
 .tile:hover { border-color:var(--muted); }
 .tile:focus-visible { outline:2px solid var(--magenta); outline-offset:2px; }
-.tile.on { border-color:var(--magenta); box-shadow:inset 0 0 0 1px var(--magenta); }
+.tile.on { border-color:var(--magenta); box-shadow:inset 0 0 0 1px var(--magenta);
+           background:color-mix(in oklch, var(--magenta) 6%, var(--card)); }
 .tile b { font-size:14px; font-weight:600; }
-.tile span { font-size:12.5px; color:var(--muted); }
-.tag-row { display:grid; grid-template-columns:88px 1fr 36px; align-items:center; gap:12px; font-size:14px; height:24px; }
-.tag-val { text-align:right; color:var(--muted); }
-.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-.stat b { font-size:24px; font-weight:500; line-height:1.1; }
-.stat small { font-size:12px; color:var(--muted); }
-.stat .lbl { font-size:13px; color:var(--muted); margin-left:3px; }
+.tile span { font-size:12px; color:var(--muted); }
+.tag-row { display:grid; grid-template-columns:88px 1fr 32px; align-items:center; gap:12px; height:24px; }
+.tag-val { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+.readouts { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.readout b { display:block; font-size:28px; font-weight:500; line-height:1.05; }
+.readout em { font:normal 400 13px 'Barlow',sans-serif; color:var(--muted); margin-left:3px; }
+.readout span { font-size:12px; color:var(--muted); }
+.story { font-size:14px; line-height:1.45; }
+.plot { display:block; width:100%; height:auto; overflow:visible; }
+.plot .dot { fill:var(--alt); fill-opacity:.45; stroke:var(--alt); stroke-width:1; }
+.plot .pick { fill:var(--magenta); stroke:var(--card); stroke-width:2; }
+.plot .axis { stroke:var(--line); stroke-width:1; }
+.plot text { fill:var(--muted); font:12px 'Barlow',sans-serif; }
 .mix { display:flex; height:8px; gap:2px; border-radius:4px; overflow:hidden; }
-.mix-legend { display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); }
+.mix-legend { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:6px; }
 .mix-legend i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px; }
-.muted { font-size:12.5px; color:var(--muted); }
-.warn { font-size:13.5px; color:var(--amber); }
-.status { font-size:12.5px; color:var(--muted); }
-.pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.compare { background:var(--card) !important; color:var(--ink); border-radius:12px; max-height:82vh; overflow:auto;
+.c-dist { background:var(--c-dist); } .c-batt { background:var(--c-batt); } .c-safe { background:var(--c-safe); }
+.pair { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+@media (max-width:420px) { .pair { grid-template-columns:1fr; } }   /* too narrow for two equal buttons: stack them */
+.pair .q-btn__content { flex-wrap:nowrap; white-space:nowrap; }
+.compare { background:var(--card) !important; color:var(--ink); border-radius:14px; max-height:82vh; overflow:auto;
            scrollbar-width:none; min-width:360px; }
 .q-btn.bg-primary .q-btn__content { color:var(--on-primary); }   /* Quasar's layered .text-white !important beats ours on .q-btn */
 .q-btn.q-btn { text-transform:none; font-family:inherit; font-weight:500; letter-spacing:0; border-radius:var(--r); }
 .q-field--outlined .q-field__control { border-radius:var(--r); }
 .q-table, .q-table__card { font-family:inherit; background:transparent; color:var(--ink); }
-.leaflet-tooltip.pin { background:var(--ink); color:var(--paper); border:0; border-radius:4px; box-shadow:none;
-                       font:500 12px 'Barlow',sans-serif; padding:2px 7px; }
-.leaflet-tooltip.pin::before { display:none; }
 @media (max-width:900px) {
-  .app { grid-template-columns:1fr; height:auto; }
-  .map-wrap { height:55vh; order:-1; }
-  .panel { border-right:0; overflow:visible; }
+  .app { height:auto; overflow:visible; display:flex; flex-direction:column; gap:12px; padding-bottom:12px; }
+  .map-wrap { position:relative; height:55vh; }
+  .sheet { position:static; width:auto; margin:0 12px; }
+  .panel { overflow:visible; }
 }
+@media (prefers-reduced-motion:reduce) { .tile { transition:none; } }
 </style>
 """
 
@@ -239,10 +294,35 @@ def build_page(G, front, link_default: str) -> None:
     state = {"preset": "mixed_cargo", "result": None, "t_tags": time.perf_counter(), "layers": [], "syncing": False}
 
     with ui.element("div").classes("app"):
-        with ui.element("div").classes("panel"):
+        # map: full bleed; the two sheets float over it
+        with ui.element("div").classes("map-wrap"):
+            m = ui.leaflet(center=tuple(latlon(front[0][1])[0]), zoom=14, options={"zoomSnap": 0.25})
+            m.layers.clear()                                  # drop default OSM tiles before first render
+            m.tile_layer(url_template="https://tile.openstreetmap.org/{z}/{x}/{y}.png",   # tinted in CSS
+                         options={"attribution": '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>',
+                                  "maxZoom": 19})
+            for _, path in front:
+                m.generic_layer(name="polyline", args=[latlon(path), {"className": "alt-route", "weight": 1.5, "opacity": 0.7}])
+            route0 = latlon(front[0][1])
+            pins = [m.generic_layer(name="circleMarker", args=[pt, {"radius": 7, "weight": 2, "fillOpacity": 1, "className": cls}])
+                    for pt, cls in ((route0[0], "pin-depot"), (route0[-1], "pin-drop"))]
+            pts = [pt for _, path in front for pt in latlon(path)]
+            bounds = [[min(p[0] for p in pts), min(p[1] for p in pts)], [max(p[0] for p in pts), max(p[1] for p in pts)]]
+
+            async def on_map_init() -> None:
+                m.run_map_method("invalidateSize")
+                wide = await ui.run_javascript("window.innerWidth > 900")
+                pad = {"paddingTopLeft": [430, 60], "paddingBottomRight": [220, 60]} if wide else {"paddingTopLeft": [30, 30], "paddingBottomRight": [80, 30]}
+                m.run_map_method("fitBounds", bounds, pad)    # keep the routes clear of both sheets
+                for layer, text in zip(pins, ("Depot", "Drop-off")):
+                    m.run_layer_method(layer.id, "bindTooltip", text,
+                                       {"permanent": True, "direction": "right", "offset": [8, 0], "className": "pin"})
+            m.on("init", on_map_init)
+
+        with ui.element("div").classes("sheet panel"):
             # title + weather
-            with ui.element("div"):
-                with ui.element("div").classes("top").style("margin-top:0"):
+            with ui.element("div").classes("step").style("gap:6px"):
+                with ui.element("div").classes("top"):
                     ui.label("Delivery route planner").classes("title")
                     theme = ui.button(icon="brightness_auto", on_click=lambda: cycle_theme()) \
                         .props('flat dense title="Theme: follows your system" aria-label="Theme: follows your system"') \
@@ -284,15 +364,6 @@ def build_page(G, front, link_default: str) -> None:
                     ui.label("2").classes("step-num")
                     ui.label("Chosen route")
                 route_box = ui.element("div").classes("step")
-                with ui.dialog() as compare, ui.card().classes("compare"):
-                    ui.label(f"All {n_routes} candidate routes").classes("step-head")
-                    table = ui.table(columns=[
-                        {"name": c, "label": lbl, "field": c, "align": "left"} for c, lbl in (
-                            ("pick", ""), ("dist", "km"), ("wh", "Wh"), ("risk", "Risk"), ("score", "Score"))
-                    ], rows=[], row_key="id", pagination=0).classes("w-full").props("dense flat hide-bottom")
-                    ui.button("Close", on_click=compare.close).props("flat").classes("self-end")
-                ui.button(f"Compare all {n_routes} routes", icon="table_rows", on_click=compare.open) \
-                    .props("flat dense").classes("self-start")
 
             # 3 send
             with ui.element("div").classes("step"):
@@ -307,28 +378,19 @@ def build_page(G, front, link_default: str) -> None:
                     up_btn = ui.button("Upload to drone", icon="upload").props("outline")
                 status = ui.label("Arm and start the flight from QGroundControl.").classes("status")   # results replace the hint
 
-        # map
-        with ui.element("div").classes("map-wrap"):
-            m = ui.leaflet(center=tuple(latlon(front[0][1])[0]), zoom=14, options={"zoomSnap": 0.25})
-            m.layers.clear()                                  # drop default OSM tiles before first render
-            m.tile_layer(url_template="https://tile.openstreetmap.org/{z}/{x}/{y}.png",   # greyed in CSS
-                         options={"attribution": '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>',
-                                  "maxZoom": 19})
-            for _, path in front:
-                m.generic_layer(name="polyline", args=[latlon(path), {"className": "alt-route", "weight": 1.5, "opacity": 0.7}])
-            route0 = latlon(front[0][1])
-            pins = [m.generic_layer(name="circleMarker", args=[pt, {"radius": 7, "weight": 2, "fillOpacity": 1, "className": cls}])
-                    for pt, cls in ((route0[0], "pin-depot"), (route0[-1], "pin-drop"))]
-            pts = [pt for _, path in front for pt in latlon(path)]
-            bounds = [[min(p[0] for p in pts), min(p[1] for p in pts)], [max(p[0] for p in pts), max(p[1] for p in pts)]]
-
-            def on_map_init() -> None:
-                m.run_map_method("invalidateSize")
-                m.run_map_method("fitBounds", bounds, {"padding": [70, 70]})
-                for layer, text in zip(pins, ("Depot", "Drop-off")):
-                    m.run_layer_method(layer.id, "bindTooltip", text,
-                                       {"permanent": True, "direction": "right", "offset": [8, 0], "className": "pin"})
-            m.on("init", on_map_init)
+        # why this route
+        with ui.element("div").classes("sheet why"):
+            ui.label("Why this route").classes("step-head")
+            why_box = ui.element("div").classes("step")
+            with ui.dialog() as compare, ui.card().classes("compare"):
+                ui.label(f"All {n_routes} candidate routes").classes("step-head")
+                table = ui.table(columns=[
+                    {"name": c, "label": lbl, "field": c, "align": "left"} for c, lbl in (
+                        ("pick", ""), ("dist", "km"), ("wh", "Wh"), ("risk", "Risk"), ("score", "Score"))
+                ], rows=[], row_key="id", pagination=0).classes("w-full").props("dense flat hide-bottom")
+                ui.button("Close", on_click=compare.close).props("flat").classes("self-end")
+            ui.button(f"Compare all {n_routes} routes", icon="table_rows", on_click=compare.open) \
+                .props("flat dense").classes("self-start")
 
     dark = ui.dark_mode(None)                          # None = follow the OS setting
     THEMES = ((None, "brightness_auto", "follows your system"), (True, "dark_mode", "dark"), (False, "light_mode", "light"))
@@ -347,20 +409,26 @@ def build_page(G, front, link_default: str) -> None:
             tile.classes(add="on") if key == state["preset"] else tile.classes(remove="on")
         custom_tag.set_visibility(state["preset"] == CUSTOM)
         route_box.clear()
+        why_box.clear()
         with route_box:
             if r.hold_advisory:
                 ui.label(r.hold_advisory).classes("warn")
             if r.cost_vector:
-                beaten = [sum(g[i] < r.cost_vector[i] - 1e-9 for g, _ in front) for i in range(3)]
-                with ui.element("div").classes("stats"):
-                    for value, label, note in (
-                            (f"{r.cost_vector[0]:.2f}", "km", f"{beaten[0]} of {n_routes} shorter" if beaten[0] else "Shortest"),
+                with ui.element("div").classes("readouts"):
+                    for value, unit, note in (
+                            (f"{r.cost_vector[0]:.2f}", "km", "Flight distance"),
                             (f"{route_energy_wh(r.cost_vector[1], t['W']):.1f}", "Wh", f"of {usable_wh:.0f} Wh usable"),
-                            (f"{r.cost_vector[2]:.2f}", "risk", f"{beaten[2]} of {n_routes} lower" if beaten[2] else "Lowest")):
-                        ui.html(f"<b>{value}</b><span class='lbl'>{label}</span><br><small>{note}</small>", sanitize=False).classes("stat")
-            ui.html("<div class='mix'>" + "".join(
+                            (f"{r.cost_vector[2]:.2f}", "", "Risk exposure")):
+                        ui.html(f"<b>{value}<em>{unit}</em></b><span>{note}</span>", sanitize=False).classes("readout")
+        with why_box:
+            if r.cost_vector:
+                ui.label(route_story(front, r.cost_vector, r.weights)).classes("story")
+            else:
+                ui.label("No route while the weather hold is on.").classes("story")
+            ui.html(tradeoff_svg(front, r.selected_index), sanitize=False)
+            ui.html("<div class='muted' style='margin-bottom:6px'>How this payload weighs it</div><div class='mix'>" + "".join(
                 f"<div class='{c}' style='flex:{r.weights[k]:.4f}'></div>" for k, _, c in MIX) + "</div>"
-                "<div class='mix-legend' style='margin-top:6px'>" + "".join(
+                "<div class='mix-legend'>" + "".join(
                 f"<span><i class='{c}'></i>{name} {r.weights[k] * 100:.0f}%</span>" for k, name, c in MIX)
                 + "</div>", sanitize=False)
         table.rows = [{"pick": "●" if i == r.selected_index else "", "id": i, "dist": f"{g[0]:.2f}",

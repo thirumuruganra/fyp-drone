@@ -11,7 +11,7 @@ import networkx as nx
 IMPLEMENTATION_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(IMPLEMENTATION_DIR))
 
-from dashboard import (_sim_modules, mission_items, qgc_missions_dir, route_node_ids,  # noqa: E402
+from dashboard import (_sim_modules, mission_items, qgc_missions_dir, route_node_ids, route_story, tradeoff_svg,  # noqa: E402
                        save_qgc_plan, select_payload_route, upload_mission)
 
 
@@ -113,6 +113,19 @@ class DashboardHelperTests(unittest.TestCase):
         items, _ = mission_items(select_payload_route(G, front, 3, 1, 2, 3, write_outputs=False))
 
         self.assertEqual(upload_mission(items, "tcp:fake", link_factory=FakeLink), [])
+
+    def test_route_story_counts_strictly_better_routes(self):
+        front = [((1.0, 1.0, 5.0), [0]), ((2.0, 2.0, 2.0), [1]), ((2.0, 2.0, 3.0), [2])]
+        text = route_story(front, front[2][0], {"distance": 0.2, "energy": 0.2, "risk": 0.6})
+        self.assertIn("favours safe air (60%)", text)
+        self.assertIn("1 is shorter and 1 is safer", text)
+
+    def test_tradeoff_svg_marks_only_the_pick(self):
+        front = [((1.0, 1.0, 5.0), [0]), ((2.0, 2.0, 2.0), [1]), ((2.0, 2.0, 2.0), [2])]
+        svg = tradeoff_svg(front, 1)
+        self.assertEqual(svg.count("<circle"), 3)
+        self.assertEqual(svg.count("class='pick'"), 1)
+        self.assertEqual(tradeoff_svg(front, None).count("class='pick'"), 0)
 
 
 if __name__ == "__main__":
