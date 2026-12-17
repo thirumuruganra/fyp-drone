@@ -308,7 +308,7 @@ S1/S2/S3 (~50/200/500 nodes) × obstacle density 5/20/40% = 9 scenarios (`S1_50_
 | Visualization | Matplotlib |
 | Mission upload | ArduPilot / Mission Planner |
 | Ground-to-UAV comms | MAVLink |
-| Dashboard | NiceGUI (browser, Leaflet map) |
+| Dashboard | NiceGUI (browser or `--native` desktop window via pywebview, Leaflet map) |
 
 - Hardware: Pixhawk quadcopter, F450 frame, 433 MHz telemetry radio, servo payload release (Pixhawk AUX). RPi 5 dropped (plan D): Tier 2 negligible, laptop ground station uploads mission over radio. Saves ~100 g + cost.
 - Compute: Tier 1 on laptop, no GPU/cloud. Tier 2 negligible.

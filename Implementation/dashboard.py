@@ -1,7 +1,8 @@
 """
-Operator dashboard (NiceGUI, opens in the browser).
+Operator dashboard (NiceGUI, opens in the browser or its own window).
 
     python dashboard.py                       # http://localhost:8080
+    python dashboard.py --native              # desktop window (needs pywebview)
     python dashboard.py --link udpin:0.0.0.0:14551
 
 Loads the stored Tier 1 pair (graph + Pareto front, written by run_demo_osm.py /
@@ -510,8 +511,9 @@ def main(argv=None) -> int:
     p.add_argument("--graph", default=str(DEFAULT_GRAPH_PATH))
     p.add_argument("--front", default=str(DEFAULT_FRONT_PATH))
     p.add_argument("--link", default=DEFAULT_LINK, help="pymavlink connection string for Upload")
-    p.add_argument("--port", type=int, default=8080)
+    p.add_argument("--port", type=int, default=None, help="default 8080; --native picks a free port")
     p.add_argument("--no-browser", action="store_true")
+    p.add_argument("--native", action="store_true", help="open in a desktop window instead of the browser")
     args = p.parse_args(argv)
 
     from nicegui import ui
@@ -522,7 +524,8 @@ def main(argv=None) -> int:
     def index():
         build_page(G, front, args.link)
 
-    ui.run(title="Delivery route planner", port=args.port, reload=False, show=not args.no_browser)
+    ui.run(title="Delivery route planner", port=args.port, reload=False, show=not args.no_browser,
+           native=args.native, window_size=(1280, 820) if args.native else None)
     return 0
 
 
