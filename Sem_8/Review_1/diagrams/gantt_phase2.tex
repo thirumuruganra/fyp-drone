@@ -1,0 +1,37 @@
+% Phase 2 detailed timeline, day slots (weekly grid). Shared by report and PPT (needs pgfgantt).
+\begin{ganttchart}[
+  hgrid, vgrid={*6{draw=none}, *1{black!15, dotted}},
+  time slot format=isodate, x unit=0.072cm, y unit chart=0.47cm, y unit title=0.55cm,
+  title label font=\sffamily\scriptsize\bfseries, bar label font=\sffamily\scriptsize,
+  group label font=\sffamily\scriptsize\bfseries, milestone label font=\sffamily\scriptsize\itshape,
+  bar/.style={fill=orange!45, draw=orange!70!black}, bar height=0.6,
+  group/.style={fill=black!70, draw=black}, group height=0.25,
+  milestone/.style={fill=red!70!black, draw=red!50!black}, milestone height=0.7,
+  today=2026-12-18, today label=Today, today label font=\sffamily\scriptsize\bfseries,
+  today rule/.style={draw=red!70!black, line width=1pt}
+]{2026-12-01}{2027-04-30}
+\gantttitlecalendar{year, month=shortname} \\
+\ganttgroup{Completed for Review I}{2026-12-01}{2026-12-18} \\
+\ganttbar[bar/.append style={fill=green!45, draw=green!40!black}]{M8 real-region benchmark, full MOPSO budget}{2026-12-01}{2026-12-14} \\
+\ganttbar[bar/.append style={fill=green!45, draw=green!40!black}]{M8 evaluation report, risk-weight sensitivity, AHP}{2026-12-08}{2026-12-14} \\
+\ganttbar[bar/.append style={fill=green!45, draw=green!40!black}]{M10 operator UI with QGC hand-off}{2026-12-14}{2026-12-16} \\
+\ganttbar[bar/.append style={fill=green!45, draw=green!40!black}]{M9 SITL, input-data, energy-model validation}{2026-12-15}{2026-12-18} \\
+\ganttmilestone{Phase 2 Review I}{2026-12-21} \\
+\ganttgroup{Hardware (M11)}{2026-12-19}{2027-01-20} \\
+\ganttbar{H0 parts order, weight class, permissions}{2026-12-19}{2026-12-31} \\
+\ganttbar{H1 bench setup, calibration, failsafes}{2026-12-28}{2027-01-08} \\
+\ganttbar{H2 telemetry link, latency, servo drop}{2027-01-05}{2027-01-14} \\
+\ganttbar{H3 first flights, payload hover tests}{2027-01-12}{2027-01-20} \\
+\ganttmilestone{Phase 2 Review II}{2027-01-21} \\
+\ganttgroup{Field trials and calibration (M12)}{2027-01-04}{2027-02-24} \\
+\ganttbar{AHP risk weights with guide}{2027-01-04}{2027-01-15} \\
+\ganttbar{Battery scale and gust limit from F450 data}{2027-01-20}{2027-02-10} \\
+\ganttbar{H4 campus planner flights, 2--3 presets}{2027-01-27}{2027-02-20} \\
+\ganttmilestone{Phase 2 Review III}{2027-02-25} \\
+\ganttgroup{Publication and closure}{2027-01-04}{2027-04-30} \\
+\ganttbar{Paper outline, venue choice}{2027-01-04}{2027-01-15} \\
+\ganttbar{Paper draft (sim + benchmark parts)}{2027-01-16}{2027-02-28} \\
+\ganttbar{Add flight results, guide review}{2027-03-01}{2027-03-25} \\
+\ganttmilestone{Paper submission}{2027-03-31} \\
+\ganttbar{Final report and viva preparation}{2027-03-01}{2027-04-30}
+\end{ganttchart}
