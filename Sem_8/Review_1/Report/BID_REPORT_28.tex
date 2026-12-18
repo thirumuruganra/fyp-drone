@@ -330,7 +330,34 @@ estimated airframe mass is about 1.35\,kg, so with the heaviest payload class th
 take-off mass passes 2\,kg and the drone falls into the small category of the Drone Rules
 2021 \cite{dronerules}; the weight class will be fixed before ordering. The failsafe
 settings found in M9 (SmartRTL on RC and battery failsafe, fence action RTL) go straight
-onto the real drone. The parts list is costed at about Rs.~36,800.
+onto the real drone. Table~\ref{tab:parts} lists the parts to be bought.
+
+\begin{table}[H]
+\centering\caption{UAV hardware parts list}\label{tab:parts}\small
+\begin{tabularx}{\textwidth}{L{6.2cm} c Y}
+\toprule
+\textbf{Part} & \textbf{Qty} & \textbf{Purpose}\\
+\midrule
+F450 frame with integrated PCB & 1 & Airframe and power distribution\\
+2212 920\,KV brushless motor (2 CW, 2 CCW) & 4 & Propulsion\\
+BLS-MAX BLHeli 30\,A ESC & 4 & Motor speed control\\
+1045 propeller pair, CW + CCW & 4 pairs & Propulsion (2 pairs spare)\\
+Pro-Range 4S 5200\,mAh 40C LiPo & 1 & Flight battery (about 77\,Wh)\\
+iMAX B6 80\,W balance charger & 1 & Battery charging\\
+LiPo fire-resistant bag & 1 & Safe charging and storage\\
+Pixhawk 2.4.8 & 1 & Flight controller (ArduCopter)\\
+NEO-M8N GPS with compass & 1 & Position and heading\\
+Power module, XT60 & 1 & Battery voltage and current to Pixhawk\\
+FlySky FS-i6X transmitter + FS-iA10B receiver & 1 & Manual control, RC failsafe\\
+3DR telemetry radio, 433\,MHz, 500\,mW & 1 pair & Mission upload and telemetry from the laptop\\
+MG996R servo, 180\textdegree{} & 1 & Payload release (Pixhawk AUX output)\\
+F450 propeller guards, set of 4 & 1 & Safety during first flights\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The servo arm and release hook will be made in the lab or 3D printed. The charger needs a
+separate 12\,V supply.
 
 \subsection{Phase~2 module M12: Field trials (planned)}
 
@@ -727,6 +754,7 @@ before Review~III.
 M8 & Real-region benchmark at full MOPSO budget, evaluation report, sensitivity, AHP tool & Dec 2026 & Done\\
 M10 & Operator interface with QGroundControl hand-off & Dec 2026 & Done\\
 M9 & SITL batch and faults, input-data and energy-model checks & Dec 2026 & Done\\
+-- & Phase 2 Review I & 22 Dec 2026 & --\\
 H0 & Parts ordered, weight class fixed, college letter and airspace zone checked & end of Dec 2026 & Pending\\
 H1 & Bench setup: firmware, calibration, failsafes from M9, mission import in QGC & early Jan 2027 & Planned\\
 H2 & Telemetry radio link, upload latency, servo payload drop & mid Jan 2027 & Planned\\
