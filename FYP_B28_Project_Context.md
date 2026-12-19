@@ -14,6 +14,24 @@ SSN College of Engineering, Dept. of CSE. Agent-facing canonical context: why, n
 
 **Guide:** Dr. Sujaudeen N, Asst. Professor, CSE
 
+## Status (2026-12-19)
+
+- Benchmark suite changed (user): out = A* ×3, weighted-sum A* (code + `tier2_vs_weighted` deleted); in = EMOA* (arXiv:2202.08992 + AIJ 2024 sorted-array frontier), LTMOA* (doi:10.24963/ijcai.2023/850), T-MDA (arXiv:2110.10978; Networks 82(3)), pymoo 0.6.2 `MOPSO_CD`; own MOPSO renamed "Tuned MOPSO" (`tuned_mopso`). Three exact ones re-implemented in Python from paper pseudocode; match brute force (24 random graphs) + all 72 saved NAMOA* real fronts.
+  - NAMOA* heuristic changed (user OK): great-circle `[h, h, 0]` → exact backward Dijkstra per objective (`ideal_heuristic`, module 2, same as papers). Old vs new, same session, 5 repeats, 72 real cases: median 0.125 → 0.015 s (per case median 6.8×, max 79×; 1 tiny case 1 ms slower), max 5.37 → 0.89 s, labels expanded median 4,095 → 233. Routes identical 81 / 81, preset picks identical. Still ~2.5× slower than EMOA* / LTMOA* / T-MDA (0.006–0.007 s). Never claim NAMOA* fastest; claim = exact front + Tier 2.
+  - pymoo particle = 1 map waypoint + objective weights per leg (1 beat 2, 3 on tuning instances). pymoo 0.6.2 bug worked around: archive overflow cut to 100 at random, unseeded.
+  - `route_cost` = plain floats (same output, faster MOPSOs).
+  - Full run done 2026-12-19 (2 h 47 min, 23 workers, 30 × 100 × 200 per MOPSO) → `outputs/benchmarks_real_full_v2` (72 cases) + `benchmarks_full_v2` (9). NAMOA* fronts + 288 picks = identical to Review I run. 0 truncated, 0 monotonicity violations.
+  - Real 72, median runtime: LTMOA* 0.007, T-MDA 0.008, EMOA* 0.008, NAMOA* 0.151, Tuned MOPSO run 24.5, pymoo run 55.9 s. Exact routes found: all four exact 100 %; one run Tuned 69.6 % (min 11.9), pymoo 71.8 % (min 11.5); 30 runs pooled 83.2 / 82.8 %. Front > 100 routes (8 cases): 30.9 / 27.5 % per run. HV ratio per run 0.9977 / 0.9987. NAMOA* ≈ 160× faster than one Tuned run (ratio of medians), not 3,389×.
+  - **Rerun with new NAMOA* heuristic (2026-12-19, 3 h 20 min) → `benchmarks_real_full_v3` + `benchmarks_full_v3` = use these.** Quality rows identical to `_v2` (all methods, all 4,860 runs). Real 72 median: LTMOA* 0.007, T-MDA 0.008, EMOA* 0.008, NAMOA* 0.021 (max 0.97), Tuned run 29.9, pymoo run 60.0 s. Supersedes NAMOA* time + 160× in line above.
+  - **MOPSO times in all runs are inflated by 23 parallel workers:** alone on 9 sample cases (short/medium trips) Tuned takes 0.26×, pymoo 0.34× of logged time → ~8 s / ~20 s per run. Fair speed claim: NAMOA* ≈ 400× faster than one Tuned run, ≈ 1,000× than pymoo (ratio of medians, scaled). Never quote 3,389× / 160× / raw logged ratio.
+  - Synthetic 9: per run Tuned 97.7 %, pymoo 99.2 %; pooled 100 %.
+  - Scoring bug fixed (`normalization_bounds`): one-route front → span ~1e-12 → float noise scored MOPSO 0 % share. 4 / 81 cases; also in all older saved runs (Review I MOPSO slightly understated). Affected cases rerun.
+- MOPSO speed fix: no `G.copy()` + plain float compare → same 12 cases median 598 s → 56 s per run (10.8×, includes less worker load), same quality. Eval report + Review I MOPSO timings (477.6 s, 3,389×, 47,759 s) = OLD slow code → real speed edge ≈ 300×. Rerun before Review II.
+- AHP: suggested matrix `Implementation/ahp_pairwise_suggested.csv` saved, NOT applied (user: keep original `RISK_WEIGHTS`, evaluation results depend on them). Original weights reproduce all 72 saved `benchmarks_real_full` fronts + 288 preset picks.
+- MOPSO tuned (`tune_mopso.py`, user chose tuning over published lib): `guide_prob` 0.70→1.0, archive 100→500, now benchmark defaults (`config.MOPSO_*`). 12 eval cases × 5 seeds: exact-route share 42.5 → 46.2 % per run, HV 99.40 → 99.48 %, front>100 cases 23.9 → 28.1 %. Gain small → archive cap NOT main cause of low large-front coverage. Saved results = untuned.
+
+- NAMOA* prior use (web search 2026-12-19): drones → Hernandez-Hernandez et al. "Multi-Objective UAV routing", ICUAS 2014, doi:10.1109/ICUAS.2014.6842295 (uses NAMOA* directly; NOT cited in our reports yet → add); Zhang et al. CCC 2025, doi:10.23919/CCC64809.2025.11179664 (builds on it). Ships: doi:10.1109/ICTAI.2017.00110, doi:10.1109/JOE.2025.3604173. Robots: doi:10.1109/ISCAS.2016.7538930. Only abstracts read except robots. Never claim first NAMOA* for drones.
+
 ## Status (2026-12-15)
 
 - Phase 2 Review I report + PPT done (2026-12-18) → `Sem_8/Review_1/Report/BID_REPORT_28.tex` (~27 pp body) + `PPT/BID_PPT_28.tex` (21 slides; cut from 25: methodology dropped, M8–M10 in one slide, modules + status merged; refs = 2 slides, user wants this). Mail requirements: title, arch (P1/P2 highlighted, TikZ redraw of R2 `arch.puml`), extra lit table (Rodrigues M100, Stolaroff, Zhang energy models, Sirko Open Buildings, COP30/SRTM/AW3D30, Zitzler/Ishibuchi metrics, Saaty AHP, SORA, ArduPilot failsafes, Drone Rules), P2 modules M8–M10 impl + results, Gantt (overall + P2 weekly), paper plan (journals, team order: 1 RAIRO-OR, 2 Sadhana, 3 Defence Science Journal; submit target 31 Mar 2027). Methodology fig = R2 `methodology.png` reused. Rules kept: no region name in text (areas A–F, "campus"), no em dash. P2 Review I = 2026-12-22. M11 parts table in report (Plan D list). Open: new ref author lists / DOIs typed from memory → verify. UI (PR 14) + no-hardware validation (PR 15) merged to `main` 2026-12-19.
@@ -272,16 +290,15 @@ S1/S2/S3 (~50/200/500 nodes) × obstacle density 5/20/40% = 9 scenarios (`S1_50_
 
 ### Baselines
 
-- Single-objective A* (distance / energy / risk)
-- Weighted-sum A* per payload preset (same weights as Tier 2)
-- Compact MOPSO (`module3_baselines.py`), seeded, per-run rows + pooled row (`mopso_pooled`)
+- Now (2026-12-19): EMOA*, LTMOA*, T-MDA (exact); Tuned MOPSO, pymoo MOPSO-CD (seeded, per-run rows + `<mopso>_pooled` row)
+- Until 2026-12-19 (all results quoted in reports so far): single-objective A* ×3, weighted-sum A* per preset, compact MOPSO (`mopso_pooled`)
 
 ### Metrics (`module5_evaluation.py`)
 
 - Reference front = tolerance-aware (`weakly_dominates`, tol 1e-9) non-dominated union of all methods + runs, per case. Normalized objective space; HV ref point = nadir + 10%.
 - HV, HV ratio, IGD, IGD+ (Pareto-compliant), GD, additive ε (I_ε+), reference share, spread Δ, diversity extent, Zitzler coverage C.
 - Per-run MOPSO mean ± std (`evaluate_runs`, `summarize_runs`) scored vs same reference.
-- `front_robustness` (calm front under wind), `tier2_vs_weighted`, `amortization_rows` (Tier 1 once + Tier 2 per mission vs re-search), `area_profile`, `risk_component_shares`, grouped `monotonicity_violations`.
+- `front_robustness` (calm front under wind), `amortization_rows` (Tier 1 once + Tier 2 per mission vs re-search), `area_profile`, `risk_component_shares`, grouped `monotonicity_violations`.
 - Tier 2 evidence: selected objective ranks, point type, non-extreme picks, latency. Avoid fake "accuracy" labels.
 
 ### Figures

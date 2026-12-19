@@ -1,0 +1,14 @@
+# SUGGESTED STARTING VALUES, not yet agreed by team + guide. SSN campus, Chennai; avoid NFZ first, people second, water third.
+# Built from priority scores: obstacle=4, building=4, terrain=1, wind=2, gust=3, weather=2, population=6, nfz=9, water=5, comm=1.5, turbulence=1.5 (cell = score ratio, rounded).
+hazard,obstacle,building,terrain,wind,gust,weather,population,nfz,water,comm,turbulence
+obstacle,1,1,4,2,1,2,1/2,1/2,1,3,3
+building,1,1,4,2,1,2,1/2,1/2,1,3,3
+terrain,1/4,1/4,1,1/2,1/3,1/2,1/6,1/9,1/5,1/2,1/2
+wind,1/2,1/2,2,1,1/2,1,1/3,1/5,1/3,1,1
+gust,1,1,3,2,1,2,1/2,1/3,1/2,2,2
+weather,1/2,1/2,2,1,1/2,1,1/3,1/5,1/3,1,1
+population,2,2,6,3,2,3,1,1/2,1,4,4
+nfz,2,2,9,5,3,5,2,1,2,6,6
+water,1,1,5,3,2,3,1,1/2,1,3,3
+comm,1/3,1/3,2,1,1/2,1,1/4,1/6,1/3,1,1
+turbulence,1/3,1/3,2,1,1/2,1,1/4,1/6,1/3,1,1
