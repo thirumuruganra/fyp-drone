@@ -33,6 +33,7 @@
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{colortbl}
+\usepackage{multicol}
 \usepackage{hyperref}
 \graphicspath{{../Report/figures/}{../Report/}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -40,6 +41,7 @@
 % ---------- General settings ----------
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{caption}[numbered]
+\setbeamertemplate{bibliography item}[text]
 \setbeamertemplate{itemize item}{\color{AccentBlue}$\blacktriangleright$}
 \setbeamertemplate{itemize subitem}{\color{UniversityBlue}$\bullet$}
 \setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
@@ -133,125 +135,67 @@
   \resizebox{\textwidth}{!}{\input{../diagrams/arch_phases.tex}}
 \end{frame}
 
-% 5. Methodology
-\begin{frame}{Methodology (unchanged from Phase 1)}
-  \centering
-  \includegraphics[width=0.92\textwidth,height=0.78\textheight,keepaspectratio]{methodology.png}
-\end{frame}
-
-% 6. Modules
-\begin{frame}{Modules: Phase 1 and Phase 2}
-  \footnotesize
-  \begin{tabularx}{\textwidth}{c p{4.4cm} Y c}
+% 5. Modules and status
+\begin{frame}{Modules and Implementation Status}
+  \scriptsize\setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{3.2cm} Y >{\raggedright\arraybackslash}p{5.4cm}}
     \toprule
-    \textbf{No.} & \textbf{Module} & \textbf{Main function} & \textbf{Status}\\
+    \textbf{No.} & \textbf{Module} & \textbf{Main function} & \textbf{Status and evidence}\\
     \midrule
-    \pone M1 & \pone Airspace graph builder & \pone 3-D lattice, wind-aware costs, 11-term risk, weather gate & \pone Phase 1\\
-    \pone M2 & \pone Tier 1 \NAMOA{} + front store & \pone exact Pareto front, refresh on drift & \pone Phase 1\\
-    \pone M3 & \pone Baseline planners & \pone A* $\times$3, weighted-sum A*, MOPSO & \pone Phase 1\\
-    \pone M4 & \pone Tier 2 payload selector & \pone tags $\rightarrow$ weights $\rightarrow$ utility $\rightarrow$ argmax & \pone Phase 1\\
-    \pone M5 & \pone Evaluation metrics & \pone HV, IGD, IGD+, $I_{\varepsilon+}$, Tier 2 evidence & \pone Phase 1\\
-    \pone M6 & \pone Mission export & \pone \texttt{.waypoints}, \texttt{.plan} & \pone Phase 1\\
-    \pone M7 & \pone Gazebo + SITL simulation & \pone city world, scripted flight, scoring & \pone Phase 1\\
-    \ptwo M8 & \ptwo Full-scale benchmarking + sensitivity & \ptwo 6 real lattices, 72 cases, risk-weight sensitivity, AHP & \ptwo P2 done\\
-    \ptwo M9 & \ptwo Real-world validation (no hardware) & \ptwo SITL batch + faults, input data, energy model & \ptwo P2 done\\
-    \ptwo M10 & \ptwo Operator payload-selection UI & \ptwo presets, live Tier 2, explanation, QGC hand-off & \ptwo P2 done\\
-    \pplan M11 & \pplan UAV hardware platform & \pplan F450, Pixhawk, GPS, 433\,MHz radio, servo release & \pplan Planned\\
-    \pplan M12 & \pplan Field trials & \pplan campus flights, route error, landing, latency & \pplan Planned\\
+    \pone M1 & \pone Airspace graph builder & \pone 3-D lattice, wind-aware costs, risk & \pone Done\\
+    \pone M2 & \pone Tier 1 \NAMOA{} + store & \pone exact Pareto front, refresh on drift & \pone Done\\
+    \pone M3 & \pone Baseline planners & \pone A* $\times$3, weighted-sum A*, MOPSO & \pone Done\\
+    \pone M4 & \pone Tier 2 payload selector & \pone tags $\rightarrow$ weights $\rightarrow$ utility $\rightarrow$ argmax & \pone Done\\
+    \pone M5 & \pone Evaluation metrics & \pone HV, IGD, IGD+, $I_{\varepsilon+}$ & \pone Done\\
+    \pone M6 & \pone Mission export & \pone \texttt{.waypoints}, \texttt{.plan} & \pone Done\\
+    \pone M7 & \pone Gazebo + SITL sim & \pone city world, scripted flight, scoring & \pone Done\\
+    \ptwo M8 & \ptwo Full-scale benchmark & \ptwo real lattices, risk-weight sensitivity, AHP & \ptwo Done: 72 real cases, 2,160 MOPSO runs, 6,336 sensitivity combinations\\
+    \ptwo M9 & \ptwo No-hardware validation & \ptwo SITL batch + faults, input data, energy model & \ptwo Done: 16 + 64 SITL flights, 180k buildings, 1 year weather, 186 flight logs\\
+    \ptwo M10 & \ptwo Operator UI & \ptwo presets, live Tier 2, explanation, QGC hand-off & \ptwo Done: QGC plan, MAVLink upload with read-back\\
+    \pplan M11 & \pplan UAV hardware platform & \pplan F450, Pixhawk, M8N GPS, 4S LiPo, 433\,MHz radio, servo release & \pplan Planned: parts list ready; order + weight class by end of Dec 2026\\
+    \pplan M12 & \pplan Field trials & \pplan campus flights: route error, landing, latency; hover tests for battery scale & \pplan Planned: first flights before Review II, planner flights before Review III\\
     \bottomrule
   \end{tabularx}
+
+  \vspace{0.1cm}
+  Blue: Phase 1. Green: Phase 2, done. Orange: Phase 2, planned.
 \end{frame}
 
-% 7. M8
-\begin{frame}{Phase 2 Module M8: Full-scale Benchmarking and Sensitivity}
+% 6. M8, M9, M10
+\begin{frame}{Phase 2 Modules Completed: M8, M9, M10}
   \begin{columns}[T,onlytextwidth]
-    \column{0.5\textwidth}
-    \begin{block}{Purpose}
-      Phase 1 used synthetic graphs and a reduced MOPSO budget. M8 gives the evidence at
-      full scale on real map data.
-    \end{block}
-    \vspace{0.2cm}
-    \begin{block}{AHP tool}
-      $11\times11$ pairwise matrix $\rightarrow$ eigenvector weights + Saaty CR ($<0.1$);
-      matrix to be filled with the guide.
-    \end{block}
-    \column{0.46\textwidth}
-    \begin{itemize}\small
-      \item 6 real-region lattices: coastal, commercial, park with zones, grid, lake edge, IT parks
-      \item 3 winds $\times$ 3 trip lengths + box scaling = \textbf{72 cases}
-      \item MOPSO at full budget: 30 runs $\times$ 100 particles $\times$ 200 iterations
-      \item offline from cached OSM + DEM, resumable per case
-      \item sensitivity: each of 11 risk weights $\times0.5$, $\times1.5$, full \NAMOA{} re-search
-    \end{itemize}
-  \end{columns}
-\end{frame}
-
-% 8. M9
-\begin{frame}{Phase 2 Module M9: Real-world Validation Without Hardware}
-  \small
-  \begin{columns}[T,onlytextwidth]
-    \column{0.32\textwidth}
-    \begin{block}{(a) Flight stack}
+    \column{0.30\textwidth}
+    \begin{block}{M8 Benchmarking}
       \begin{itemize}\footnotesize
-        \item ArduPilot SITL batch: presets $\times$ winds $\times$ 3 pads
-        \item 64 fault-injection flights
-        \item wind-limit sweep, 12 directions
-        \item mission file round trip
-        \item tag-to-upload latency
+        \item 6 real-region lattices, 3 winds, 3 trip lengths + box scaling = \textbf{72 cases}
+        \item MOPSO at full budget: 30 runs $\times$ 100 particles $\times$ 200 iterations
+        \item each of 11 risk weights $\times0.5$, $\times1.5$, full \NAMOA{} re-search
+        \item AHP tool: $11\times11$ matrix $\rightarrow$ weights + CR; to be filled with the guide
       \end{itemize}
     \end{block}
-    \column{0.32\textwidth}
-    \begin{block}{(b) Input data}
+    \column{0.35\textwidth}
+    \begin{block}{M9 No-hardware validation}
       \begin{itemize}\footnotesize
-        \item OSM heights + completeness vs.\ Open Buildings
-        \item restricted zones round the airport
-        \item DEM vs.\ SRTM and AW3D30
-        \item 1 year forecast vs.\ airport METAR through the go/no-go gate
+        \item \textbf{Flight stack:} ArduPilot SITL, presets $\times$ winds $\times$ 3 pads, 64 fault flights, wind-limit sweep
+        \item \textbf{Input data:} OSM vs.\ Open Buildings, DEM vs.\ SRTM and AW3D30, 1 year forecast vs.\ airport METAR
+        \item \textbf{Energy model:} 209 measured DJI M100 flights, 70/30 hold-out by flight
       \end{itemize}
     \end{block}
-    \column{0.32\textwidth}
-    \begin{block}{(c) Energy model}
+    \column{0.28\textwidth}
+    \begin{block}{M10 Operator UI}
       \begin{itemize}\footnotesize
-        \item 209 measured delivery flights (DJI M100, 0--500\,g)
-        \item fit mass exponent, headwind, crosswind, tailwind
-        \item 70/30 hold-out by flight
-        \item effect of fitted constants on the 72 benchmark cases
+        \item NiceGUI, browser or desktop window
+        \item payload presets + 4 tag sliders, Tier~2 live on every change
+        \item map of all front routes, ``why this route'' card
+        \item save QGC plan or upload over MAVLink; HOLD disables sending
       \end{itemize}
     \end{block}
   \end{columns}
   \vspace{0.3cm}
-  \centering Each part is checked against something \textbf{independent of the planner}.
+  \centering\small M9 checks each part against something \textbf{independent of the planner}.
 \end{frame}
 
-% 9. M10, M11, M12
-\begin{frame}{Phase 2 Modules M10, M11, M12}
-  \begin{columns}[T,onlytextwidth]
-    \column{0.36\textwidth}
-    \begin{block}{M10 Operator UI (done)}
-      \footnotesize
-      NiceGUI, browser or desktop window. Payload presets + 4 tag sliders, Tier~2 live on
-      every change, map of all front routes, ``why this route'' card, \textbf{Save plan}
-      to QGroundControl or \textbf{Upload to drone} over MAVLink with read-back. HOLD
-      disables sending.
-    \end{block}
-    \column{0.30\textwidth}
-    \begin{block}{M11 Hardware (planned)}
-      \footnotesize
-      F450, 920\,KV motors, 30\,A ESC, Pixhawk, M8N GPS, 4S LiPo, 433\,MHz telemetry,
-      servo release. No companion computer: planner runs on the laptop.
-      Failsafes from M9 applied.
-    \end{block}
-    \column{0.30\textwidth}
-    \begin{block}{M12 Field trials (planned)}
-      \footnotesize
-      Campus region (about 1\,km, real OSM); Gazebo flight already lands 0.87\,m from the
-      pad. Fly 2--3 presets; score route error, landing offset, tag-to-upload latency;
-      hover tests set the battery scale.
-    \end{block}
-  \end{columns}
-\end{frame}
-
-% 10. Literature
+% 7. Literature
 \begin{frame}{Additional Literature for Phase 2}
   \scriptsize
   \begin{tabularx}{\textwidth}{p{3.2cm} Y p{3.3cm}}
@@ -269,7 +213,7 @@
   \end{tabularx}
 \end{frame}
 
-% 11. Algorithm
+% 8. Algorithm
 \begin{frame}{Core Algorithm: Tier 2 Payload-driven Selection}
   \begin{columns}[T,onlytextwidth]
     \column{0.55\textwidth}
@@ -296,24 +240,7 @@
   \end{columns}
 \end{frame}
 
-% 12. Status
-\begin{frame}{Implementation Status}
-  \small
-  \begin{tabularx}{\textwidth}{p{4.2cm}>{\centering\arraybackslash}p{2.0cm}X}
-    \toprule
-    \textbf{Modules} & \textbf{Status} & \textbf{Evidence / Remarks} \\
-    \midrule
-    M1--M7 (Phase 1) & Completed & built, tested, flown in Gazebo + SITL \\
-    M8 Benchmarking + sensitivity & Completed & 72 real cases, 2,160 MOPSO runs; 6,336 sensitivity combinations; AHP tool tested \\
-    M9 No-hardware validation & Completed & 16 + 64 SITL flights; 180k buildings, 1 year weather; 186 measured flights \\
-    M10 Operator UI & Completed & QGC plan + MAVLink upload with read-back; helper unit tests \\
-    M11 UAV hardware & Planned & parts list ready; order + weight class by end of Dec 2026 \\
-    M12 Field trials & Planned & first flights before Review II, planner flights before Review III \\
-    \bottomrule
-  \end{tabularx}
-\end{frame}
-
-% 13. Screenshots
+% 9. Screenshots
 \begin{frame}{Implementation Screenshots: Operator Interface (M10)}
   \begin{columns}[T,onlytextwidth]
     \column{0.49\textwidth}
@@ -332,7 +259,7 @@
   with no new search. ``Why this route'' explains the choice.
 \end{frame}
 
-% 14. Results M8 a
+% 10. Results M8 a
 \begin{frame}{Results: M8 Real-region Benchmark}
   \begin{columns}[T,onlytextwidth]
     \column{0.58\textwidth}
@@ -353,7 +280,7 @@
   \end{columns}
 \end{frame}
 
-% 15. Results M8 b
+% 11. Results M8 b
 \begin{frame}{Results: M8 Tier 2 Picks and Risk-weight Sensitivity}
   \begin{columns}[T,onlytextwidth]
     \column{0.52\textwidth}
@@ -386,7 +313,7 @@
   \end{columns}
 \end{frame}
 
-% 16. Results M9 SITL batch
+% 12. Results M9 SITL batch
 \begin{frame}{Results: M9 Flight-stack Validation in SITL}
   \begin{columns}[T,onlytextwidth]
     \column{0.62\textwidth}
@@ -417,7 +344,7 @@
   \end{columns}
 \end{frame}
 
-% 17. Results M9 faults
+% 13. Results M9 faults
 \begin{frame}{Results: M9 Fault Injection and Wind Limit}
   \begin{columns}[T,onlytextwidth]
     \column{0.6\textwidth}
@@ -451,7 +378,7 @@
   \end{columns}
 \end{frame}
 
-% 18. Results M9 data + energy
+% 14. Results M9 data + energy
 \begin{frame}{Results: M9 Input Data and Energy Model}
   \begin{columns}[T,onlytextwidth]
     \column{0.46\textwidth}
@@ -478,7 +405,7 @@
   \end{columns}
 \end{frame}
 
-% 19. Comparison
+% 15. Comparison
 \begin{frame}{Comparison With Existing Work}
   \scriptsize
   \begin{tabularx}{\textwidth}{p{2.2cm} Y Y Y Y}
@@ -494,19 +421,19 @@
   \end{tabularx}
 \end{frame}
 
-% 20. Timeline overall
+% 16. Timeline overall
 \begin{frame}{Project Timeline}
   \centering
   \resizebox{!}{0.8\textheight}{\input{../diagrams/gantt_overall.tex}}
 \end{frame}
 
-% 21. Timeline Phase 2
+% 17. Timeline Phase 2
 \begin{frame}{Phase 2 Timeline and Milestones}
   \centering
   \resizebox{!}{0.82\textheight}{\input{../diagrams/gantt_phase2.tex}}
 \end{frame}
 
-% 22. Publication
+% 18. Publication
 \begin{frame}{Publication Strategy}
   \begin{columns}[T,onlytextwidth]
     \column{0.45\textwidth}
@@ -516,13 +443,13 @@
       monotonicity, evidence on real maps, SITL vs.\ measured inputs, and real flights.
     \end{block}
     \vspace{0.2cm}
-    \begin{block}{Target venues}
+    \begin{block}{Target journals (in order)}
       \footnotesize
-      \begin{itemize}
-        \item Journal: \emph{Drones} (MDPI) or \emph{IEEE Access}
-        \item Conference: IEEE ICUAS or an IEEE conference in India
-        \item check CFP dates + APC funding in Jan
-      \end{itemize}
+      \begin{enumerate}
+        \item \emph{RAIRO -- Operations Research} (EDP Sciences)
+        \item \emph{S\={a}dhan\={a}} (Springer, Indian Academy of Sciences)
+        \item \emph{Defence Science Journal} (DRDO)
+      \end{enumerate}
     \end{block}
     \column{0.52\textwidth}
       \scriptsize
@@ -530,7 +457,7 @@
         \toprule
         \textbf{Target} & \textbf{Activity}\\
         \midrule
-        4--15 Jan 2027 & outline, venue, figure list\\
+        4--15 Jan 2027 & outline, journal template, figure list\\
         16 Jan--28 Feb & draft: method, benchmark, simulation\\
         1--20 Mar & add field-trial results\\
         21--28 Mar & guide review, plagiarism check\\
@@ -543,9 +470,11 @@
   \end{columns}
 \end{frame}
 
-% References
-\begin{frame}[allowframebreaks]{References}
-  \scriptsize
+% 19. References
+\begin{frame}{References}
+  \setlength{\multicolsep}{0pt}
+  \begin{multicols}{2}
+  \tiny
   \begin{thebibliography}{99}
     \bibitem{r1} K. Chokkalingam and R. Ganesan, ``Dynamic parameter adaptation in Pareto-optimal particle swarm optimization for efficient UAV path planning,'' \emph{RAIRO -- Operations Research}, vol.~60, no.~1, pp.~281--305, 2026.
     \bibitem{r3} Q. Ren, Y. Yao, G. Yang and X. Zhou, ``Multi-objective path planning for UAV in the urban environment based on CDNSGA-II,'' in \emph{Proc. IEEE SOSE}, 2019.
@@ -565,9 +494,10 @@
     \bibitem{apfailsafe} ArduPilot Development Team, ``Copter failsafes,'' \url{https://ardupilot.org/copter/docs/failsafe-landing-page.html}.
     \bibitem{dronerules} Ministry of Civil Aviation, Government of India, ``The Drone Rules, 2021,'' G.S.R. 589(E), 2021.
   \end{thebibliography}
+  \end{multicols}
 \end{frame}
 
-% Thank you
+% 20. Thank you
 \begin{frame}[plain]
   \centering
   \vfill

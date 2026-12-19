@@ -36,25 +36,27 @@
 
 % ============================================================
 \begin{reviewabstract}
-Delivery drones that carry medical and emergency payloads must trade route length,
-battery energy and flight risk against each other, and different payloads need different
-trade-offs. The proposed system separates the two decisions. Tier~1 runs the exact
-multi-objective search \NAMOA{} over a three-dimensional airspace lattice built from
-terrain, OpenStreetMap buildings and restricted zones, with wind-aware costs, and stores
-the Pareto front for the region. Tier~2 turns four payload tags (fragility, weight class,
-urgency, priority) into objective weights through a fixed formula and picks the
-best-scoring route on the stored front, with no weight re-tuning and no new search.
-Phase~1 built and tested this software and flew its routes in Gazebo and ArduPilot SITL.
-Phase~2 asks whether the planner would work in the real world and prepares the hardware.
-For this review three Phase~2 modules are complete. A full-scale benchmark on six
-real-region lattices (72 cases, 2,160 MOPSO runs) shows that \NAMOA{} is complete in
-every case and runs in a median of 0.14\,s, while 30 pooled MOPSO runs still miss
-17.5\% of its routes. A no-hardware validation flew 16 planner missions and 64 fault
-injection flights in SITL, checked the map, terrain and weather inputs against
-independent reference data, and tested the energy model on 186 measured delivery
-flights (hold-out error 2.9\%). An operator interface now lets a user choose a payload,
-see why a route was picked and send the mission to QGroundControl. The UAV hardware and
-the campus field trials are the remaining Phase~2 work.
+Unmanned Aerial Vehicle (UAV) systems for medical and emergency last-mile delivery must balance
+conflicting objectives: higher flight risk is carried by shorter routes, more battery is
+drained by low-risk corridors, and the fastest paths are rarely achieved by
+energy-efficient routing. No single fixed trade-off serves all payload types, yet the
+same objective weights are applied by existing planners to every mission regardless of
+the payload. The proposed work is a Payload-Aware Two-Tier UAV Route Planning system, wherein Pareto
+front construction is separated from route selection and an explicit algebraic bridge
+is added between Tier 1 routing objectives and Tier 2 payload metadata. In Tier 1, the
+NAMOA* multi-objective search is executed over a three-dimensional airspace lattice
+built from terrain elevation, OpenStreetMap buildings and restricted zones, with
+wind-dependent, direction-aware edge costs, producing a Pareto-optimal route set across
+distance, energy consumption, and flight risk. In Tier 2, four operator-assigned payload
+tags are read and objective weights derived: $w_\mathrm{risk}$ is scaled by fragility
+class, $w_\mathrm{distance}$ by delivery urgency, and $w_\mathrm{energy}$ by payload
+weight class, while mission priority amplifies the dominant weight. Every Pareto point is scored by these weights via a utility function, and
+the argmax is selected as the mission route. The principal contribution is a
+formula-driven mapping from metadata to routing weights, linking mission context
+directly to Pareto selection without expert intervention. Route choice is set by payload
+properties rather than context-blind diversity criteria. The Pareto front is stored and
+rebuilt only when the graph changes, its validity window expires or the weather drifts,
+serving all missions between updates.
 
 \keywords{UAV route planning; multi-objective optimisation; NAMOA*; Pareto front; payload-aware selection; SITL validation; last-mile delivery}
 \end{reviewabstract}
@@ -62,51 +64,39 @@ the campus field trials are the remaining Phase~2 work.
 % ============================================================
 \chapter{Problem Statement}\label{cha:problem}
 
-Existing UAV route planners either apply a fixed geometric selection rule over the Pareto
-front, independent of payload type, or fold all objectives into one hand-tuned weighted
-sum before path search begins, which fixes the trade-off regardless of the payload. When
-the payload changes, from fragile diagnostic samples that need low-risk routing to
-emergency medicine that needs the shortest path, an expert must re-tune the weights and
-re-run the search, because no mapping from payload description to routing trade-off
-exists. In field conditions that intervention is not possible.
+Existing UAV route planners either apply a fixed geometric selection rule over the
+Pareto front that ignores the payload, or fold the objectives into one hand-tuned
+weighted sum before the search begins, which fixes the trade-off regardless of what is
+being carried. When the payload changes, an expert has to re-tune the weights and run the search again,
+because no explicit mapping exists from a payload description to the trade-off it
+implies. In the field, that expert is not available.
 
-Formally, given (i)~an airspace graph $G = (V, E)$ with edge cost vectors
-$\mathbf{c}(e) = [d(e),\, \varepsilon(e),\, \rho(e)]$ for distance, energy and flight risk;
-(ii)~a Pareto front $\mathcal{P}$ of non-dominated routes pre-computed over $G$; and
-(iii)~a payload tuple $(F, W, U, P_\mathrm{lvl})$ with fragility $F \in \{1..5\}$,
-payload weight class $W \in \{1..3\}$, urgency $U \in \{1..3\}$ and priority
-$P_\mathrm{lvl} \in \{1..5\}$, the problem is to select the route $p^* \in \mathcal{P}$
-that best meets the requirements implied by the payload, without expert re-tuning and
-without re-running the search. Selection must be deterministic and finish within one
-second of tag entry. The edge costs depend on the weather snapshot $\omega$, so the
-front is valid only while the weather stays close to the snapshot it was built for, and
-no route is released when $\omega$ breaks the go/no-go limits.
+\section{Formal Statement}
 
-Phase~2 adds a practical question to this problem: \emph{will the selected route work on a
-real drone?} That breaks into four measurable parts. The flight stack must fly the
-planner's missions inside the clearance limits, also when faults occur. The inputs the
-planner trusts (building heights, restricted zones, terrain, weather forecast) must be
-accurate enough for those limits to hold. The energy model behind the battery check must
-predict real energy use. And an operator must be able to use the system without editing
-code. Table~\ref{tab:io} lists the inputs, outputs and success criteria.
+We are given:
+\begin{enumerate}
+  \item an airspace graph $G = (V, E)$ in which every edge carries a three-objective cost
+  vector $\mathbf{c}(e) = [d(e),\, \varepsilon(e),\, \rho(e)]$ for flight distance,
+  estimated energy and flight risk;
+  \item a Pareto front $\mathcal{P}$ of non-dominated routes computed in advance over
+  $G$; and
+  \item a payload metadata tuple $(F, W, U, P_\mathrm{lvl})$ holding fragility class
+  $F \in \{1,\ldots,5\}$, payload weight class $W \in \{1,2,3\}$, delivery urgency
+  $U \in \{1,2,3\}$ and priority level $P_\mathrm{lvl} \in \{1,\ldots,5\}$.
+\end{enumerate}
+The problem is to select the route $p^* \in \mathcal{P}$ that best meets the
+requirements implied by the payload metadata, without expert re-tuning and without
+running the multi-objective search again.
 
-\begin{table}[H]
-\centering\caption{Inputs, outputs and success criteria}\label{tab:io}\small
-\begin{tabularx}{\textwidth}{L{3.2cm} Y}
-\toprule
-\textbf{Item} & \textbf{Definition}\\
-\midrule
-Region input & Box around a depot: terrain (DEM), OSM buildings, restricted zones, water, land use\\
-Weather input & Open-Meteo snapshot: wind at 80\,m, gust, rain, visibility, weather code\\
-Mission input & Depot, destination, payload tuple $(F, W, U, P_\mathrm{lvl})$\\
-Output & Selected route with 3-D waypoints, or a HOLD advisory; QGroundControl \texttt{.plan} and \texttt{.waypoints} mission files\\
-Hard constraints & At least 60\,m above ground and 15\,m above roofs, at most 120\,m above ground, no restricted zone, route energy within 80\% of the battery\\
-Tier~1 criteria & Front never beaten by any baseline route; hypervolume and IGD at least as good as every baseline\\
-Tier~2 criteria & Under 1\,s per pick; no monotonicity violation over all 225 tag combinations; compromise picks for mixed payloads\\
-Validation criteria & Simulated flights complete with cross-track p95 under 5\,m, landing offset under 3\,m, no roof or zone violation; energy model error covered by the battery reserve\\
-\bottomrule
-\end{tabularx}
-\end{table}
+The inputs are values an operator can assign from domain knowledge (``this vial is
+fragile, $F = 5$; the delivery is not urgent, $U = 1$''). Selection must be
+deterministic and reproducible, and it must finish within one second of the tags being
+entered. Three further conditions follow from the gaps identified in
+Chapter~\ref{cha:lit}. The selected route must depend on $(F, W, U, P_\mathrm{lvl})$ and
+not on the geometry of the front alone. The front needs to be reusable during multiple
+missions before the next refresh instead of constructing it from scratch each time.
+Lastly, the conversion from $(F, W, U, P_\mathrm{lvl})$ to $p^*$ needs to be stated in
+terms of a mathematical formula; anything else is unacceptable.
 
 \section{Objectives}
 \begin{enumerate}[label=\arabic*.]
@@ -317,7 +307,7 @@ card explains the pick in one sentence with a distance against risk plot and the
 split, and the mission goes to QGroundControl either as a saved plan or as a direct
 MAVLink upload with read-back. A weather HOLD disables both buttons.
 
-\subsection{Phase~2 module M11: UAV hardware platform (planned)}
+\subsection{Phase~2 module M11: UAV hardware platform}
 
 \textbf{Purpose.} A drone on which the planner's missions can be flown and measured.
 
@@ -359,7 +349,7 @@ F450 propeller guards, set of 4 & 1 & Safety during first flights\\
 The servo arm and release hook will be made in the lab or 3D printed. The charger needs a
 separate 12\,V supply.
 
-\subsection{Phase~2 module M12: Field trials (planned)}
+\subsection{Phase~2 module M12: Field trials}
 
 \textbf{Purpose.} Confirm on a real drone what M9 showed in simulation.
 
@@ -554,7 +544,8 @@ All weights together & \multicolumn{2}{c}{84.5}\\
 \textbf{Nominal batch.} Four presets, three winds and three pads gave 34 cases, which
 collapse to 16 distinct routes. All 16 flights passed (Table~\ref{tab:e1}): no roof or
 restricted-zone violation, cross-track error under 0.6\,m at the 95th percentile and at
-most 1.8\,m, landing within 0.2\,m of the pad. Figure~\ref{fig:worst} shows the worst
+most 1.8\,m, landing within 0.2\,m of the pad. The pass limits were 5\,m for the
+95th-percentile cross-track error and 3\,m for the landing offset. Figure~\ref{fig:worst} shows the worst
 flight, which follows the planned route closely. Gazebo flights of the same missions gave
 the same cross-track error within 0.01\,m (RMSE 0.08 against 0.09\,m and 0.12 against
 0.12\,m), so the batch is not an artefact of the simpler built-in model. A Gazebo flight
@@ -728,7 +719,7 @@ risk, and the map fixes for the trial region. All four are covered by M11 and M1
 Figure~\ref{fig:gantt-all} shows the whole project by month. Phase~1 (July to November
 2026) built and tested the software; Phase~2 (December 2026 to April 2027) validates it and
 moves it to hardware. Figure~\ref{fig:gantt-p2} breaks Phase~2 into smaller milestones by
-week, and Table~\ref{tab:milestones} gives their status. The hardware steps H0 to H4
+week. The hardware steps H0 to H4
 follow the hardware plan: parts and paperwork first, then a bench setup without
 propellers, the telemetry link, first flights before Review~II and planner flights
 before Review~III.
@@ -744,29 +735,6 @@ before Review~III.
 \resizebox{\textwidth}{!}{\input{../diagrams/gantt_phase2.tex}}
 \caption{Phase~2 timeline with milestones (green: done, orange: planned).}\label{fig:gantt-p2}
 \end{figure}
-
-\begin{table}[H]
-\centering\caption{Phase~2 milestones}\label{tab:milestones}\small
-\begin{tabularx}{\textwidth}{L{1.3cm} Y L{2.4cm} L{1.8cm}}
-\toprule
-\textbf{Step} & \textbf{Milestone} & \textbf{Target} & \textbf{Status}\\
-\midrule
-M8 & Real-region benchmark at full MOPSO budget, evaluation report, sensitivity, AHP tool & Dec 2026 & Done\\
-M10 & Operator interface with QGroundControl hand-off & Dec 2026 & Done\\
-M9 & SITL batch and faults, input-data and energy-model checks & Dec 2026 & Done\\
--- & Phase 2 Review I & 22 Dec 2026 & --\\
-H0 & Parts ordered, weight class fixed, college letter and airspace zone checked & end of Dec 2026 & Pending\\
-H1 & Bench setup: firmware, calibration, failsafes from M9, mission import in QGC & early Jan 2027 & Planned\\
-H2 & Telemetry radio link, upload latency, servo payload drop & mid Jan 2027 & Planned\\
-H3 & First flights, autotune, hover tests with payload & before Review~II (21 Jan) & Planned\\
--- & AHP risk weights agreed with the guide & mid Jan 2027 & Planned\\
--- & Battery scale and gust limit from F450 data & early Feb 2027 & Planned\\
-H4 & Campus planner flights for 2--3 presets, logs scored & before Review~III (25 Feb) & Planned\\
--- & Paper submitted & end of Mar 2027 & Planned\\
--- & Final report and viva & Apr 2027 & Planned\\
-\bottomrule
-\end{tabularx}
-\end{table}
 
 The main schedule risk is the hardware: parts are not yet ordered. If the drone is late,
 the paper can still be written on the benchmark and simulation results, and the flight
@@ -789,18 +757,21 @@ discussion and limits; conclusion.
 
 \section{Target Venues}
 
-\begin{itemize}
-  \item \textbf{Primary, journal:} \emph{Drones} (MDPI), whose scope covers UAV path
-  planning and delivery, or \emph{IEEE Access} as a broad engineering journal. Both are open
-  access with an article processing charge, so funding will be checked with the
-  department first.
-  \item \textbf{Alternative, conference:} the IEEE International Conference on Unmanned
-  Aircraft Systems (ICUAS), or an IEEE conference in India, for a shorter version if the
-  flight results arrive late.
-\end{itemize}
+Three journals are targeted, in order of preference:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{RAIRO -- Operations Research} (EDP Sciences). It covers all aspects of
+  operations research, which fits the multi-objective search and the selection formula. It
+  also published the closest planner to this work \cite{r1}.
+  \item \textbf{S\={a}dhan\={a}} (Springer, for the Indian Academy of Sciences). It covers
+  all branches of engineering science, including computer science and aerospace, which fits
+  the complete system from planner to flight.
+  \item \textbf{Defence Science Journal} (DRDO). It covers aeronautics and computer science,
+  which fits the UAV and field-trial side. It is open access with no author charge.
+\end{enumerate}
 
-The final choice depends on the call-for-papers dates, which will be confirmed in January;
-the dates below are the team's own targets.
+The paper goes to one journal at a time, starting with the first; if it is not accepted, it
+is revised and sent to the next. Page limits and any publication charges will be confirmed
+in January. The dates below are the team's own targets.
 
 \section{Timeline}
 
@@ -810,12 +781,12 @@ the dates below are the team's own targets.
 \toprule
 \textbf{Target date} & \textbf{Activity}\\
 \midrule
-4--15 Jan 2027 & Outline, venue and template chosen, figure list fixed\\
+4--15 Jan 2027 & Outline and journal template ready, figure list fixed\\
 16 Jan -- 28 Feb 2027 & Draft of method, benchmark and simulation sections from existing results\\
 1--20 Mar 2027 & Field-trial results added after Review~III; abstract and discussion written\\
 21--28 Mar 2027 & Internal review by the guide; language and plagiarism check\\
 31 Mar 2027 & Submission\\
-Apr -- Jun 2027 & Peer review (typically one to three months); revision and response to reviewers within the venue's deadline\\
+Apr -- Jun 2027 & Peer review; revision and response to reviewers within the journal's deadline\\
 After acceptance & Camera-ready version; code and benchmark data released\\
 \bottomrule
 \end{tabularx}
@@ -823,7 +794,7 @@ After acceptance & Camera-ready version; code and benchmark data released\\
 
 Results in the paper come from the saved, seeded runs in the repository, so every figure
 and table can be regenerated by the reviewers' request. A preprint will be posted only if
-the chosen venue allows it.
+the journal allows it.
 
 % ============================================================
 \begin{thebibliography}{99}
