@@ -33,7 +33,6 @@
 \usepackage{amsmath}
 \usepackage{xcolor}
 \usepackage{colortbl}
-\usepackage{multicol}
 \usepackage{hyperref}
 \graphicspath{{../Report/figures/}{../Report/}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -41,7 +40,6 @@
 % ---------- General settings ----------
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{caption}[numbered]
-\setbeamertemplate{bibliography item}[text]
 \setbeamertemplate{itemize item}{\color{AccentBlue}$\blacktriangleright$}
 \setbeamertemplate{itemize subitem}{\color{UniversityBlue}$\bullet$}
 \setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
@@ -471,10 +469,8 @@
 \end{frame}
 
 % 19. References
-\begin{frame}{References}
-  \setlength{\multicolsep}{0pt}
-  \begin{multicols}{2}
-  \tiny
+\begin{frame}[allowframebreaks]{References}
+  \scriptsize
   \begin{thebibliography}{99}
     \bibitem{r1} K. Chokkalingam and R. Ganesan, ``Dynamic parameter adaptation in Pareto-optimal particle swarm optimization for efficient UAV path planning,'' \emph{RAIRO -- Operations Research}, vol.~60, no.~1, pp.~281--305, 2026.
     \bibitem{r3} Q. Ren, Y. Yao, G. Yang and X. Zhou, ``Multi-objective path planning for UAV in the urban environment based on CDNSGA-II,'' in \emph{Proc. IEEE SOSE}, 2019.
@@ -494,7 +490,6 @@
     \bibitem{apfailsafe} ArduPilot Development Team, ``Copter failsafes,'' \url{https://ardupilot.org/copter/docs/failsafe-landing-page.html}.
     \bibitem{dronerules} Ministry of Civil Aviation, Government of India, ``The Drone Rules, 2021,'' G.S.R. 589(E), 2021.
   \end{thebibliography}
-  \end{multicols}
 \end{frame}
 
 % 20. Thank you
