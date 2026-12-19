@@ -1,0 +1,7 @@
+{
+  "swarm_size": 100,
+  "iterations": 200,
+  "archive_size": 500,
+  "guide_prob": 1.0,
+  "accept_prob": 0.35
+}
