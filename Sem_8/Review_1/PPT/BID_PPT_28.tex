@@ -119,7 +119,7 @@
   \begin{enumerate}
     \item Pre-compute the exact Pareto front with deterministic graph search (\NAMOA{}).
     \item Map payload tags to selection weights with a fixed formula, no expert tuning.
-    \item Benchmark Tier~1 against A*, weighted-sum A* and MOPSO (HV, IGD, IGD+, $I_{\varepsilon+}$).
+    \item Benchmark Tier~1 against published exact planners and MOPSO (HV, IGD, IGD+, $I_{\varepsilon+}$).
     \item Measure how Tier~2 picks follow the tags, and how stable they are under risk-weight changes.
     \item \textbf{Phase 2:} validate flight stack, input data and energy model before hardware.
     \item \textbf{Phase 2:} give the operator an interface with ground-station hand-off.
@@ -142,12 +142,12 @@
     \midrule
     \pone M1 & \pone Airspace graph builder & \pone 3-D lattice, wind-aware costs, risk & \pone Done\\
     \pone M2 & \pone Tier 1 \NAMOA{} + store & \pone exact Pareto front, refresh on drift & \pone Done\\
-    \pone M3 & \pone Baseline planners & \pone A* $\times$3, weighted-sum A*, MOPSO & \pone Done\\
+    \pone M3 & \pone Baseline planners & \pone 3 exact planners, 2 MOPSOs & \pone Done, set renewed in Phase 2\\
     \pone M4 & \pone Tier 2 payload selector & \pone tags $\rightarrow$ weights $\rightarrow$ utility $\rightarrow$ argmax & \pone Done\\
     \pone M5 & \pone Evaluation metrics & \pone HV, IGD, IGD+, $I_{\varepsilon+}$ & \pone Done\\
     \pone M6 & \pone Mission export & \pone \texttt{.waypoints}, \texttt{.plan} & \pone Done\\
     \pone M7 & \pone Gazebo + SITL sim & \pone city world, scripted flight, scoring & \pone Done\\
-    \ptwo M8 & \ptwo Full-scale benchmark & \ptwo real lattices, risk-weight sensitivity, AHP & \ptwo Done: 72 real cases, 2,160 MOPSO runs, 6,336 sensitivity combinations\\
+    \ptwo M8 & \ptwo Full-scale benchmark & \ptwo real lattices, risk-weight sensitivity, AHP & \ptwo Done: 72 real cases, 6 planners, 6,336 sensitivity combinations\\
     \ptwo M9 & \ptwo No-hardware validation & \ptwo SITL batch + faults, input data, energy model & \ptwo Done: 16 + 64 SITL flights, 180k buildings, 1 year weather, 186 flight logs\\
     \ptwo M10 & \ptwo Operator UI & \ptwo presets, live Tier 2, explanation, QGC hand-off & \ptwo Done: QGC plan, MAVLink upload with read-back\\
     \pplan M11 & \pplan UAV hardware platform & \pplan F450, Pixhawk, M8N GPS, 4S LiPo, 433\,MHz radio, servo release & \pplan Planned: parts list ready; order + weight class by end of Dec 2026\\
@@ -166,7 +166,7 @@
     \begin{block}{M8 Benchmarking}
       \begin{itemize}\footnotesize
         \item 6 real-region lattices, 3 winds, 3 trip lengths + box scaling = \textbf{72 cases}
-        \item MOPSO at full budget: 30 runs $\times$ 100 particles $\times$ 200 iterations
+        \item vs.\ EMOA*, LTMOA*, T-MDA (exact) and 2 MOPSOs, 30 full runs each
         \item each of 11 risk weights $\times0.5$, $\times1.5$, full \NAMOA{} re-search
         \item AHP tool: $11\times11$ matrix $\rightarrow$ weights + CR; to be filled with the guide
       \end{itemize}
@@ -200,6 +200,8 @@
     \toprule
     \textbf{Work} & \textbf{Content} & \textbf{Use}\\
     \midrule
+    Hernandez-Hernandez et al.\ 2014 \cite{hernandez2014} & \NAMOA{} on a simulated UAV with danger zones; costs: distance, turns, time, fuel, deviation & closest to Tier~1: the search is \textbf{not} our novelty\\
+    EMOA* \cite{ren2022}, LTMOA* \cite{hernandez2023}, T-MDA \cite{maristany2023}; pymoo \cite{blank2020} & newer exact multi-objective planners; library MOPSO & baselines (M8)\\
     Rodrigues et al.\ 2021 \cite{rodrigues2021} & 209 DJI M100 delivery flights, payload, anemometer, battery logs & energy-model ground truth (M9)\\
     Stolaroff et al.\ 2018; Zhang et al.\ 2021 \cite{stolaroff2018,zhang2021} & multirotor energy physics; published models disagree widely & mass-scaling form; reason to test on data\\
     Sirko et al.\ 2023 \cite{sirko2023} & building presence and height from Sentinel-2 & check of OSM heights (M9)\\
@@ -264,14 +266,14 @@
       \centering
       \includegraphics[width=\linewidth]{fig_real_share_time.png}
 
-      \scriptsize Left: MOPSO coverage vs.\ front size. Right: \NAMOA{} time vs.\ one MOPSO run.
+      \scriptsize Left: share of the exact front found (hollow: one run, filled: 30 pooled). Right: run time.
     \column{0.39\textwidth}
-      \begin{block}{Key findings (72 cases)}
-        \small
+      \begin{block}{Key findings (54 main cases)}
+        \footnotesize
         \begin{itemize}
-          \item \NAMOA{} complete: \textbf{0} truncated, never beaten
-          \item Tier 1 median \textbf{0.14\,s}; MOPSO run \textbf{477.6\,s} ($\approx$3,389$\times$)
-          \item 30 pooled MOPSO runs find \textbf{82.5\%} of routes; \textbf{46\%} on fronts $>$100
+          \item \NAMOA{}, EMOA*, LTMOA*, T-MDA: \textbf{same front in all 72 cases}, 0 truncated
+          \item median time: \NAMOA{} \textbf{0.013\,s}, LTMOA* 0.006\,s (fastest); one MOPSO run 6.9\,s (tuned), 18.7\,s (pymoo)
+          \item one MOPSO run finds \textbf{70.8\%} / \textbf{71.6\%} of routes; on fronts $>$100 only \textbf{27.2\%} / \textbf{24.1\%}
           \item calm front under monsoon wind: only \textbf{47--50\%} still unbeaten $\rightarrow$ drift refresh needed
         \end{itemize}
       \end{block}
@@ -287,7 +289,7 @@
 
       \begin{itemize}\footnotesize
         \item \textbf{81.5\%} of 216 picks are compromise routes
-        \item pick: 0.033\,ms; 100 parcels: 0.138\,s vs.\ 0.54\,s (weighted A*), 47,759\,s (MOPSO)
+        \item pick: 0.033\,ms; 100 parcels: 0.016\,s vs.\ 0.59\,s (LTMOA* each time), $\approx$690\,s (tuned MOPSO)
       \end{itemize}
     \column{0.45\textwidth}
       \footnotesize
@@ -417,6 +419,11 @@
     Front reuse & re-run per mission & n/a & re-run per mission & stored, refresh on drift\\
     \bottomrule
   \end{tabularx}
+
+  \vspace{0.35cm}
+  \small \textbf{\NAMOA{} on UAVs is not new:} Hernandez-Hernandez et al.\ \cite{hernandez2014} used it in 2014 to build
+  a front around danger zones (its abstract mentions no payload, route pick or front reuse).
+  Our addition: \textbf{stored front + payload-tag selection}.
 \end{frame}
 
 % 16. Timeline overall
@@ -470,12 +477,17 @@
 
 % 19. References
 \begin{frame}[allowframebreaks]{References}
-  \scriptsize
-  \begin{thebibliography}{99}
+  \fontsize{6.4}{7.6}\selectfont
+  \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
     \bibitem{r1} K. Chokkalingam and R. Ganesan, ``Dynamic parameter adaptation in Pareto-optimal particle swarm optimization for efficient UAV path planning,'' \emph{RAIRO -- Operations Research}, vol.~60, no.~1, pp.~281--305, 2026.
     \bibitem{r3} Q. Ren, Y. Yao, G. Yang and X. Zhou, ``Multi-objective path planning for UAV in the urban environment based on CDNSGA-II,'' in \emph{Proc. IEEE SOSE}, 2019.
     \bibitem{r10} V. Tsoutsouras, J. Story and P. Stanley-Marbell, ``Payload-mass-aware trajectory planning on multi-user autonomous unmanned aerial vehicles,'' arXiv:2001.02531, 2020.
     \bibitem{r17} L. Mandow and J. L. P\'erez de la Cruz, ``Multiobjective A* search with consistent heuristics,'' \emph{J. ACM}, vol.~57, no.~5, 2010.
+    \bibitem{hernandez2014} L. Hernandez-Hernandez, A. Tsourdos, H.-S. Shin and A. Waldock, ``Multi-objective UAV routing,'' in \emph{Proc. ICUAS}, pp.~534--542, 2014.
+    \bibitem{ren2022} Z. Ren et al., ``Enhanced multi-objective A* using balanced binary search trees,'' in \emph{Proc. SoCS}, vol.~15, 2022.
+    \bibitem{hernandez2023} C. Hern\'andez et al., ``Multi-objective search via lazy and efficient dominance checks,'' in \emph{Proc. IJCAI}, 2023.
+    \bibitem{maristany2023} P. Maristany de las Casas et al., ``Targeted multiobjective Dijkstra algorithm,'' \emph{Networks}, vol.~82, no.~3, 2023.
+    \bibitem{blank2020} J. Blank and K. Deb, ``Pymoo: Multi-objective optimization in Python,'' \emph{IEEE Access}, vol.~8, 2020.
     \bibitem{rodrigues2021} T. A. Rodrigues et al., ``In-flight positional and energy use data set of a DJI Matrice 100 quadcopter for small package delivery,'' \emph{Scientific Data}, vol.~8, 2021.
     \bibitem{stolaroff2018} J. K. Stolaroff et al., ``Energy use and life cycle greenhouse gas emissions of drones for commercial package delivery,'' \emph{Nature Communications}, vol.~9, art.~409, 2018.
     \bibitem{zhang2021} J. Zhang, J. F. Campbell, D. C. Sweeney II and A. C. Hupman, ``Energy consumption models for delivery drones: A comparison and assessment,'' \emph{Transportation Research Part D}, vol.~90, 2021.

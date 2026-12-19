@@ -105,8 +105,9 @@ terms of a mathematical formula; anything else is unacceptable.
   over a delivery airspace graph, solved exactly by deterministic graph search.
   \item To design a payload metadata schema and a formula that turns fragility, weight
   class, urgency and priority into Pareto point selection weights with no expert tuning.
-  \item To benchmark Tier~1 against single-objective A*, weighted-sum A* and MOPSO on
-  synthetic and real-region lattices with hypervolume, IGD, IGD+ and additive $\varepsilon$.
+  \item To benchmark Tier~1 against published exact planners and particle swarm planners
+  (MOPSO) on synthetic and real-region lattices with hypervolume, IGD, IGD+ and additive
+  $\varepsilon$.
   \item To measure how Tier~2 picks follow the payload tags across mission types, and how
   stable the picks are when the uncalibrated risk weights change.
   \item To check, before any hardware flight, that the flight stack, the input data and
@@ -126,11 +127,20 @@ NSGA-II over an octree city model \cite{r3}, and payload-mass-aware trajectory p
 without a Pareto front \cite{r10}. None of them uses payload metadata to choose a point on
 the front, which is the gap the project addresses.
 
+The search itself is not new for drones. Hernandez-Hernandez et al.\ \cite{hernandez2014} applied
+\NAMOA{} to UAV routing in 2014: a simulated UAV in scenarios with danger zones, prohibited
+areas and speed restrictions, with distance, turning angle, time, fuel and deviation from the
+straight path as the costs. Their work is the closest match to our Tier~1 and confirms that
+\NAMOA{} suits the problem. This project therefore does not claim the search as a
+contribution. Its contribution starts where the front is ready: storing it for reuse, and
+choosing a route from it with a fixed formula over payload tags.
+
 Phase~2 needed a different kind of literature. The question moved from ``which planner''
 to ``how do we know the planner's numbers are right'': how drone energy depends on mass,
 speed and wind, where independent building and terrain data can be found to check the
 map, how front quality should be measured, and how a flight controller behaves when a
-fault occurs. Table~\ref{tab:lit} summarises the additional works and how each one is used.
+fault occurs. The benchmark also needed stronger baselines than Phase~1 had, so recent exact
+planners and a library swarm planner were added. Table~\ref{tab:lit} summarises the additional works and how each one is used.
 
 {\small
 \begin{longtable}{>{\centering\arraybackslash}p{0.7cm} L{2.9cm} L{5.2cm} L{4.7cm}}
@@ -145,16 +155,19 @@ fault occurs. Table~\ref{tab:lit} summarises the additional works and how each o
 \endhead
 \bottomrule
 \endlastfoot
-1 & Rodrigues et al.\ (2021) \cite{rodrigues2021} & Open data set of 209 package-delivery flights of a DJI Matrice~100: payload 0, 250 and 500\,g, cruise 4--12\,m/s, battery current and voltage, on-board anemometer. & Measured ground truth for the energy model: mass exponent, headwind and crosswind terms, hold-out error (M9).\\[3pt]
-2 & Stolaroff et al.\ (2018) \cite{stolaroff2018} & Physics-based energy model for multirotor delivery drones; power grows faster than linearly with total mass. & Source of the mass-scaling form tested in M9.\\[3pt]
-3 & Zhang et al.\ (2021) \cite{zhang2021} & Comparison of published delivery-drone energy models; predictions differ widely for the same mission. & Reason to validate the model against measured flights instead of trusting one formula.\\[3pt]
-4 & Sirko et al.\ (2023) \cite{sirko2023} & Building presence and height estimated from Sentinel-2 imagery at high resolution (Open Buildings 2.5D Temporal). & Independent reference for OSM building heights and completeness (M9).\\[3pt]
-5 & ESA (2021) \cite{cop30}; Farr et al.\ (2007) \cite{farr2007}; Tadono et al.\ (2014) \cite{tadono2014} & Three global 30\,m elevation models: Copernicus GLO-30, SRTM and ALOS AW3D30. & DEM cross-check of the planner's terrain (M9).\\[3pt]
-6 & Zitzler et al.\ (2003) \cite{zitzler2003}; Ishibuchi et al.\ (2015) \cite{ishibuchi2015} & Review of front quality indicators, including the additive $\varepsilon$ indicator; IGD+, a Pareto-compliant variant of IGD. & Metric set of the full-scale benchmark (M8).\\[3pt]
-7 & Saaty (1990) \cite{saaty1990} & Analytic Hierarchy Process: weights from a pairwise comparison matrix, with a consistency ratio. & AHP tool for setting the 11 risk weights with the guide (M8).\\[3pt]
-8 & JARUS (2019) \cite{sora} & SORA guidelines: ground risk grows with population density under the flight path. & Check of the population exposure classes in the risk model (M8).\\[3pt]
-9 & ArduPilot Dev Team \cite{apfailsafe, sitl} & Copter failsafe behaviour (RC, battery, GPS, geofence, SmartRTL) and the SITL simulator. & Fault injection and failsafe settings (M9).\\[3pt]
-10 & Ministry of Civil Aviation (2021) \cite{dronerules} & Drone Rules 2021: weight classes, airspace zones, R\&D use. & Weight budget and permissions for the hardware build (M11).\\
+1 & Hernandez-Hernandez et al.\ (2014) \cite{hernandez2014} & \NAMOA{} for routing a simulated UAV around danger zones and prohibited areas, with distance, turning angle, time, fuel and path deviation as costs. & Earlier use of our Tier~1 search on drones; sets the limit of what we claim as new.\\[3pt]
+2 & Ren et al.\ (2022) \cite{ren2022}; Hern\'andez et al.\ (2023) \cite{hernandez2023}; Maristany de las Casas et al.\ (2023) \cite{maristany2023} & Three newer exact multi-objective planners with faster dominance checks: EMOA*, LTMOA* and T-MDA. & Exact baselines: they check every \NAMOA{} front and its run time (M8).\\[3pt]
+3 & Raquel and Naval (2005) \cite{raquel2005}; Blank and Deb (2020) \cite{blank2020} & MOPSO with a crowding-distance archive, and pymoo, the open library that provides it. & A swarm baseline we did not write ourselves (M8).\\[3pt]
+4 & Rodrigues et al.\ (2021) \cite{rodrigues2021} & Open data set of 209 package-delivery flights of a DJI Matrice~100: payload 0, 250 and 500\,g, cruise 4--12\,m/s, battery current and voltage, on-board anemometer. & Measured ground truth for the energy model: mass exponent, headwind and crosswind terms, hold-out error (M9).\\[3pt]
+5 & Stolaroff et al.\ (2018) \cite{stolaroff2018} & Physics-based energy model for multirotor delivery drones; power grows faster than linearly with total mass. & Source of the mass-scaling form tested in M9.\\[3pt]
+6 & Zhang et al.\ (2021) \cite{zhang2021} & Comparison of published delivery-drone energy models; predictions differ widely for the same mission. & Reason to validate the model against measured flights instead of trusting one formula.\\[3pt]
+7 & Sirko et al.\ (2023) \cite{sirko2023} & Building presence and height estimated from Sentinel-2 imagery at high resolution (Open Buildings 2.5D Temporal). & Independent reference for OSM building heights and completeness (M9).\\[3pt]
+8 & ESA (2021) \cite{cop30}; Farr et al.\ (2007) \cite{farr2007}; Tadono et al.\ (2014) \cite{tadono2014} & Three global 30\,m elevation models: Copernicus GLO-30, SRTM and ALOS AW3D30. & DEM cross-check of the planner's terrain (M9).\\[3pt]
+9 & Zitzler et al.\ (2003) \cite{zitzler2003}; Ishibuchi et al.\ (2015) \cite{ishibuchi2015} & Review of front quality indicators, including the additive $\varepsilon$ indicator; IGD+, a Pareto-compliant variant of IGD. & Metric set of the full-scale benchmark (M8).\\[3pt]
+10 & Saaty (1990) \cite{saaty1990} & Analytic Hierarchy Process: weights from a pairwise comparison matrix, with a consistency ratio. & AHP tool for setting the 11 risk weights with the guide (M8).\\[3pt]
+11 & JARUS (2019) \cite{sora} & SORA guidelines: ground risk grows with population density under the flight path. & Check of the population exposure classes in the risk model (M8).\\[3pt]
+12 & ArduPilot Dev Team \cite{apfailsafe, sitl} & Copter failsafe behaviour (RC, battery, GPS, geofence, SmartRTL) and the SITL simulator. & Fault injection and failsafe settings (M9).\\[3pt]
+13 & Ministry of Civil Aviation (2021) \cite{dronerules} & Drone Rules 2021: weight classes, airspace zones, R\&D use. & Weight budget and permissions for the hardware build (M11).\\
 \end{longtable}
 }
 
@@ -223,13 +236,13 @@ detail after that.
 \midrule
 M1 & Airspace graph builder & 3-D lattice from DEM, OSM and weather; wind-aware edge costs, 11-term risk, go/no-go gate & 1 & Done\\
 M2 & Tier~1 \NAMOA{} + front store & Exact Pareto front; stored with graph hash and weather, refreshed on drift & 1 & Done\\
-M3 & Baseline planners & A* on each objective, weighted-sum A*, MOPSO & 1 & Done\\
+M3 & Baseline planners & EMOA*, LTMOA*, T-MDA (exact); two MOPSOs (set renewed in Phase~2) & 1, 2 & Done\\
 M4 & Tier~2 payload selector & Tags to weights, utility, argmax; battery check, HOLD & 1 & Done\\
 M5 & Evaluation metrics & HV, IGD, IGD+, GD, $I_{\varepsilon+}$, spread, Tier~2 evidence & 1 & Done\\
 M6 & Mission export & QGC WPL~110 and \texttt{.plan}, altitude above home & 1 & Done\\
 M7 & Gazebo + SITL simulation & City world from OSM and DEM, scripted flight, evaluation & 1 & Done\\
 \midrule
-M8 & Full-scale benchmarking and sensitivity & Six real-region lattices, full MOPSO budget, risk-weight sensitivity, AHP tool & 2 & Done\\
+M8 & Full-scale benchmarking and sensitivity & Six real-region lattices, six planners, risk-weight sensitivity, AHP tool & 2 & Done\\
 M9 & Real-world validation without hardware & SITL flight-stack batch and faults, input-data check, energy-model check & 2 & Done\\
 M10 & Operator payload-selection interface & Payload presets and tags, live Tier~2, explanation, QGC hand-off & 2 & Done\\
 M11 & UAV hardware platform & F450 quadcopter, Pixhawk, GPS, telemetry radio, servo release & 2 & Planned\\
@@ -250,12 +263,17 @@ weather gate marks the region NO-GO on storms, heavy rain, low visibility or hig
 
 \textbf{M2 Tier~1.} \NAMOA{} keeps a set of cost vectors per node, discards a partial path
 as soon as another label at the same node dominates it, and prunes against the current
-front with an admissible heuristic \cite{r17}. The result is the exact Pareto front. A store keeps
+front with an admissible heuristic \cite{r17}. In Phase~2 the straight-line heuristic was
+replaced by the cheapest remaining distance, energy and risk to the goal, from one backward
+search each. It returns the same routes about seven times faster. The result is the exact
+Pareto front. A store keeps
 the front with a hash of the graph, the weather snapshot and an expiry time, and rebuilds
 only when one of them changes beyond a threshold.
 
-\textbf{M3, M5 Baselines and metrics.} The baselines are A* on each single objective,
-weighted-sum A* with the same weights Tier~2 would use, and MOPSO \cite{r6}. The metrics compare
+\textbf{M3, M5 Baselines and metrics.} Phase~1 compared Tier~1 with A* on each objective,
+weighted-sum A* and a first MOPSO \cite{r6}. Those A* variants return one route each, so they
+say little about a whole front. In Phase~2 they were replaced by three exact multi-objective
+planners and two MOPSO versions, described under M8. The metrics compare
 every method against a reference front built from the union of all routes found.
 
 \textbf{M4 Tier~2.} The tags give raw scores $r = 2F$, $d = 3U$, $e = 2W$, which are
@@ -280,8 +298,9 @@ Tier~2 rest on the conditions the planner is meant for.
 dense commercial, park with restricted zones, planned grid, lake edge, sparse IT parks)
 are cached offline so every run is reproducible. Each area runs three winds (calm and two
 monsoon directions at 25\,km/h) and three trip lengths, plus a box-size scaling series:
-72 cases. MOPSO runs at its full budget, 30 runs of 100 particles for 200 iterations per
-case. M8 also tests how much the picks depend on the uncalibrated risk weights, and
+72 cases. \NAMOA{} is compared with three exact planners (EMOA*, LTMOA*, T-MDA) and two
+swarms (our own tuned MOPSO and the one in the pymoo library), each swarm with 30 runs of 100
+particles for 200 iterations per case. M8 also tests how much the picks depend on the uncalibrated risk weights, and
 provides an AHP tool that turns a pairwise comparison matrix into weights with a
 consistency check.
 
@@ -382,14 +401,22 @@ cannot pass as an empty map. OSM data comes from a regional PBF extract first an
 Overpass API only as a fallback. The main pass runs offline from these caches. Trip
 endpoints are drawn only on land (not in water polygons or the sea), with the same seeded
 pairs for every wind and method. Each case is saved as JSON so an interrupted run resumes
-where it stopped; the full run took about 14\,hours on 23 parallel workers.
+where it stopped; the full run took about 3\,hours 20\,minutes on 23 parallel workers.
+
+\textbf{Baselines} (\texttt{module3\_baselines.py}). EMOA*, LTMOA* and T-MDA were
+re-implemented in Python from their papers \cite{ren2022, hernandez2023, maristany2023} and use
+the same heuristic as \NAMOA{}, so the comparison is between algorithms and not between
+languages. The tuned MOPSO works directly on routes; its settings were chosen on trips and
+winds that are not in the benchmark. The second swarm is MOPSO-CD \cite{raquel2005} from pymoo
+\cite{blank2020} with the library's default coefficients. Running 23 swarm processes at once
+slows each one down, so all six planners were timed again on every case, one at a time on the
+same processor cores, and those are the times reported here.
 
 \textbf{Metrics.} For each case the reference front is the non-dominated union of all
 routes from all methods and runs, built with a small tolerance so that floating-point
 ties do not create false points. Every MOPSO run is scored on its own and pooled. Tier~2
-picks are classed as extreme (best on one objective) or compromise, compared with
-weighted-sum A* run with the same weights, and swept over all 225 tag combinations to
-check monotonicity.
+picks are classed as extreme (best on one objective) or compromise, and swept over all 225
+tag combinations to check monotonicity.
 
 \textbf{Risk-weight sensitivity} (\texttt{run\_weight\_sensitivity.py}). Each of the 11
 risk weights is scaled by 0.5 and by 1.5 in turn. The script first checks that the
@@ -467,47 +494,75 @@ have unit tests that need no GUI. The interface also has light and dark themes.
 \section{M8: Benchmark on Real-region Lattices}
 
 \NAMOA{} hit its search limit in none of the 72 cases, so every front it returned is
-complete, and no route found by any baseline dominated a \NAMOA{} route. Across the 54
-main cases the front held a median of 28 routes (2 to 286). Table~\ref{tab:area} gives the
-results per area.
+complete. EMOA*, LTMOA* and T-MDA returned exactly the same front in all 72, and no swarm
+route dominated a \NAMOA{} route. Across the 54 main cases the front held a median of
+28 routes (2 to 286). Table~\ref{tab:methods} compares the planners and
+Table~\ref{tab:area} splits the results by area.
+
+\NAMOA{} is the slowest of the four exact planners; LTMOA* is about 2.2 times faster. This
+does not limit the system, because \NAMOA{} still takes a median of only 0.013\,s per case (at
+most 0.88\,s), and any of the other three could replace it without changing the front that
+Tier~2 reads. The gap to the swarms is of another size: one run takes 6.9\,s (tuned) or
+18.7\,s (pymoo), roughly 530 and 1,400 times the \NAMOA{} time.
+
+\begin{table}[H]
+\centering\caption[All planners over the 54 main cases]{All planners over the 54 main cases. ``Found'' is the share of the exact front,
+averaged over cases; swarm times are for one run}\label{tab:methods}\small
+\begin{tabular}{l l r r r r}
+\toprule
+Planner & Kind & \makecell{Median\\time (s)} & \makecell{Longest\\time (s)} & \makecell{Found,\\one run (\%)} & \makecell{Found, 30 runs\\pooled (\%)}\\
+\midrule
+NAMOA* (ours) & exact & 0.013 & 0.88 & 100.0 & -- \\
+EMOA* & exact & 0.006 & 0.10 & 100.0 & -- \\
+LTMOA* & exact & 0.006 & 0.15 & 100.0 & -- \\
+T-MDA & exact & 0.007 & 0.36 & 100.0 & -- \\
+\midrule
+Tuned MOPSO & approximate & 6.9 & 17.8 & 70.8 & 83.8 \\
+pymoo MOPSO & approximate & 18.7 & 19.6 & 71.6 & 83.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[H]
 \centering\caption{Results by area (9 cases each: 3 winds $\times$ 3 trip lengths)}\label{tab:area}\small
-\resizebox{\textwidth}{!}{\begin{tabular}{l r r r r r r}
+\resizebox{\textwidth}{!}{\begin{tabular}{l r r r r r r r r r}
 \toprule
-Area & \makecell{Mean\\front} & \makecell{Largest\\front} & \makecell{MOPSO pooled\\share (\%)} & \makecell{Cases MOPSO\\found all} & \makecell{Median \NAMOA{}\\time (s)} & \makecell{Median MOPSO\\run (s)}\\
+& \multicolumn{2}{c}{Exact front} & \multicolumn{2}{c}{Tuned MOPSO found (\%)} & \multicolumn{2}{c}{pymoo MOPSO found (\%)} & \multicolumn{3}{c}{Median time (s)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
+Area & mean & largest & one run & pooled & one run & pooled & \NAMOA{} & Tuned & pymoo\\
 \midrule
-A coastal & 30.8 & 71 & 69.0 & 2 & 0.27 & 521.4 \\
-B commercial & 28.2 & 42 & 97.1 & 5 & 0.12 & 519.4 \\
-C park, zones & 86.7 & 286 & 80.3 & 3 & 0.02 & 447.9 \\
-D grid & 25.4 & 60 & 91.5 & 6 & 0.11 & 500.1 \\
-E lake edge & 26.2 & 67 & 84.9 & 3 & 0.20 & 438.2 \\
-F IT parks & 87.8 & 225 & 72.3 & 2 & 0.60 & 393.6 \\
+A coastal & 30.8 & 71 & 61.9 & 72.0 & 72.0 & 82.3 & 0.028 & 5.8 & 18.8 \\
+B commercial & 28.2 & 42 & 82.4 & 97.6 & 67.2 & 88.8 & 0.013 & 10.4 & 18.9 \\
+C park, zones & 86.7 & 286 & 69.6 & 84.2 & 72.7 & 80.1 & 0.006 & 4.2 & 18.2 \\
+D grid & 25.4 & 60 & 79.1 & 90.6 & 81.6 & 85.3 & 0.009 & 8.6 & 18.9 \\
+E lake edge & 26.2 & 67 & 72.9 & 84.6 & 77.7 & 90.4 & 0.011 & 9.1 & 18.4 \\
+F IT parks & 87.8 & 225 & 58.9 & 74.0 & 58.4 & 74.3 & 0.037 & 5.4 & 18.9 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Tier~1 took a median of 0.14\,s per case (at most 5.5\,s); one MOPSO run took a median of
-477.6\,s, about 3,389 times longer. Thirty pooled MOPSO runs still found only 82.5\% of the
-2,566 exact routes, and a single run 69.0\%. Figure~\ref{fig:sharetime} shows why the gap
-matters: MOPSO finds everything on small fronts but only 46.0\% when the front has more
-than 100 routes, which is exactly where a choice between many compromises exists.
+More time does not close the gap in quality either. One swarm run finds 70.8\% (tuned) or
+71.6\% (pymoo) of the exact front on average, and 30 runs pooled find 83.8\% or
+83.5\%. Figure~\ref{fig:sharetime} shows where the routes are lost: the swarms find nearly
+everything on small fronts, but when the front has more than 100 routes one run finds
+27.2\% or 24.1\% and even the pooled runs only 49.3\% or 43.4\%.
+These are exactly the cases where a choice between many compromises exists.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{fig_real_share_time.png}
-\caption[MOPSO coverage and run time against front size]{Left: share of the exact front
-found by 30 pooled MOPSO runs. Right: \NAMOA{} run time against one MOPSO run, both
-against the size of the exact front.}\label{fig:sharetime}
+\caption[Swarm coverage and run time against front size]{Left: share of the exact front
+found by each swarm (hollow: one run, filled: 30 runs pooled). Right: run time of all
+planners. Both against the size of the exact front.}\label{fig:sharetime}
 \end{figure}
 
 \textbf{Tier~2.} A pick takes a median of 0.033\,ms. Of 216 preset picks, 81.5\% were
-compromise routes rather than the shortest, cheapest or safest (Figure~\ref{fig:tier2}).
-In 67.6\% of picks Tier~2 returned the same route as weighted-sum A* with the same
-weights, without any new search, and every weighted-sum A* route lay on the \NAMOA{}
-front. The 225-tag sweep had no monotonicity violation. Serving
-100 parcels from one front took 0.138\,s, against 0.54\,s for re-running weighted-sum A*
-and about 47,800\,s for MOPSO.
+compromise routes rather than the shortest, cheapest or safest (Figure~\ref{fig:tier2}). The
+225-tag sweep had no monotonicity violation. Serving 100 parcels from one stored front takes
+0.016\,s in total, against 0.59\,s for re-running the fastest exact planner each time
+and about 690\,s for re-running the tuned swarm. Against a fast exact planner the time
+saved is therefore small at this map size; the stored front is more useful because the
+operator sees every option at once and a new payload needs no search at all.
 
 \begin{figure}[H]
 \centering
@@ -703,13 +758,21 @@ Front reuse & Re-run per mission & Not applicable & Re-run per mission & Stored,
 \end{tabularx}
 \end{table}
 
+None of the three uses a front planner that is guaranteed complete. The 2014 work of
+Hernandez-Hernandez et al.\ \cite{hernandez2014} does, with the same \NAMOA{} search on a simulated
+UAV. It is left out of the table because only its abstract was available to us. The abstract
+describes building the front; it does not mention payload, a rule for picking one route, or
+storing the front for later missions, which are the parts this project adds.
+
 \section{Discussion}
 
 The full-scale results confirm the two claims that motivate the two-tier split. An exact
-front is cheap to build on real map data (a median of 0.14\,s), and a population method
-with a far larger time budget still misses a large part of it exactly when the front is
-large. Once the front exists, a payload change costs a fraction of a millisecond, and most
-picks are compromise routes that a single-objective planner cannot return. The weight
+front is cheap to build on real map data (a median of 0.013\,s), and population methods
+with a far larger time budget still miss a large part of it exactly when the front is
+large. Four independent exact algorithms agree on every front, so the fronts can be trusted.
+They also show that \NAMOA{} is not the fastest choice; if much larger maps are needed,
+Tier~1 can move to LTMOA* or EMOA* without touching Tier~2. Once the front exists, a payload change costs a fraction of a millisecond, and most
+picks are compromise routes that a single-objective planner would not return. The weight
 sensitivity shows the limit of that claim: the risk weights are judgement, and three of
 them move about a quarter to two fifths of the picks, so the weights must be agreed with
 the guide through AHP before the picks are presented as final.
@@ -760,7 +823,8 @@ The paper will present the payload-aware two-tier planner as one contribution wi
 parts: (1)~the separation of an exact, stored Pareto front from a per-mission selection,
 (2)~the algebraic mapping from payload tags to objective weights, with its monotonicity
 property, and (3)~evidence on real map data, in simulation against measured inputs, and on
-a real drone. The planned structure is: introduction and gap; related work; problem
+a real drone. The \NAMOA{} search is presented as existing work, with its earlier use on UAVs
+cited \cite{hernandez2014}. The planned structure is: introduction and gap; related work; problem
 formulation; Tier~1 and the front store; Tier~2 and the weight formula; experimental
 setup (six real-region lattices, baselines, metrics); results (front quality, run time,
 Tier~2 picks, sensitivity); validation (SITL, input data, energy model, field flights);
@@ -824,6 +888,12 @@ the journal allows it.
 \bibitem{dronerules} Ministry of Civil Aviation, Government of India, ``The Drone Rules, 2021,'' Gazette of India, G.S.R. 589(E), Aug. 2021.
 \bibitem{r17} L. Mandow and J. L. P\'erez de la Cruz, ``Multiobjective A* search with consistent heuristics,'' \textit{Journal of the ACM}, vol.~57, no.~5, art.~27, 2010. DOI: \url{https://doi.org/10.1145/1754399.1754400}
 \bibitem{r6} C. A. Coello Coello, G. T. Pulido and M. S. Lechuga, ``Handling multiple objectives with particle swarm optimization,'' \textit{IEEE Trans. Evolutionary Computation}, vol.~8, no.~3, pp.~256--279, 2004. DOI: \url{https://doi.org/10.1109/TEVC.2004.826067}
+\bibitem{hernandez2014} L. Hernandez-Hernandez, A. Tsourdos, H.-S. Shin and A. Waldock, ``Multi-objective UAV routing,'' in \textit{Proc. Int. Conf. Unmanned Aircraft Systems (ICUAS)}, pp.~534--542, 2014. DOI: \url{https://doi.org/10.1109/ICUAS.2014.6842295}
+\bibitem{ren2022} Z. Ren, R. Zhan, S. Rathinam, M. Likhachev and H. Choset, ``Enhanced multi-objective A* using balanced binary search trees,'' in \textit{Proc. Int. Symp. Combinatorial Search (SoCS)}, vol.~15, no.~1, pp.~162--170, 2022. DOI: \url{https://doi.org/10.1609/socs.v15i1.21764}
+\bibitem{hernandez2023} C. Hern\'andez, W. Yeoh, J. A. Baier, A. Felner, O. Salzman, H. Zhang, S.-H. Chan and S. Koenig, ``Multi-objective search via lazy and efficient dominance checks,'' in \textit{Proc. Int. Joint Conf. Artificial Intelligence (IJCAI)}, pp.~7223--7230, 2023. DOI: \url{https://doi.org/10.24963/ijcai.2023/850}
+\bibitem{maristany2023} P. Maristany de las Casas, L. Kraus, A. Sede\~no-Noda and R. Bornd\"orfer, ``Targeted multiobjective Dijkstra algorithm,'' \textit{Networks}, vol.~82, no.~3, pp.~277--298, 2023. DOI: \url{https://doi.org/10.1002/net.22174}
+\bibitem{raquel2005} C. R. Raquel and P. C. Naval, ``An effective use of crowding distance in multiobjective particle swarm optimization,'' in \textit{Proc. Genetic and Evolutionary Computation Conf. (GECCO)}, pp.~257--264, 2005. DOI: \url{https://doi.org/10.1145/1068009.1068047}
+\bibitem{blank2020} J. Blank and K. Deb, ``Pymoo: Multi-objective optimization in Python,'' \textit{IEEE Access}, vol.~8, pp.~89497--89509, 2020. DOI: \url{https://doi.org/10.1109/ACCESS.2020.2990567}
 \end{thebibliography}
 
 \end{document}
