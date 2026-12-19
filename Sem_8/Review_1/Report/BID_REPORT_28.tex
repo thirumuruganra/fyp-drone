@@ -8,6 +8,7 @@
 \usepackage{makecell}
 \usepackage{longtable}
 \usepackage{xurl}
+\usepackage{needspace}
 \usetikzlibrary{arrows.meta}
 \setlength{\emergencystretch}{2em}
 \graphicspath{{figures/}}
@@ -202,6 +203,8 @@ Blue: Phase~1 (done). Green: Phase~2 (done for this review). Dashed orange: Phas
 (planned).}\label{fig:arch}
 \end{figure}
 
+% keep heading, intro and table on one page
+\needspace{0.9\textheight}
 \section{Modules}
 
 Table~\ref{tab:modules} lists all twelve modules. M1 to M7 were built in Phase~1 and are
@@ -610,6 +613,8 @@ with zero differences against the planner's mission on all four presets. From ta
 mission uploaded and read back over the SITL link took 355\,ms on average (p95 385\,ms, 20
 runs), of which Tier~2 is under 1\,ms; the radio link will add a few seconds.
 
+% keep heading, intro and table on one page
+\needspace{0.6\textheight}
 \section{M9: Input Data and Energy Model}
 
 Table~\ref{tab:f} summarises the input-data check.
@@ -673,6 +678,8 @@ The saved \texttt{.plan} file is the mission checked in the round-trip test abov
 fragile medical, light theme; the pick moves to a longer, safer route.}\label{fig:ui}
 \end{figure}
 
+% keep heading, intro line and table on one page
+\needspace{0.55\textheight}
 \section{Comparison With Existing Work}
 
 Table~\ref{tab:compare} compares the system with the works reviewed in Phase~1.
@@ -768,10 +775,6 @@ Three journals are targeted, in order of preference:
   \item \textbf{Defence Science Journal} (DRDO). It covers aeronautics and computer science,
   which fits the UAV and field-trial side. It is open access with no author charge.
 \end{enumerate}
-
-The paper goes to one journal at a time, starting with the first; if it is not accepted, it
-is revised and sent to the next. Page limits and any publication charges will be confirmed
-in January. The dates below are the team's own targets.
 
 \section{Timeline}
 
