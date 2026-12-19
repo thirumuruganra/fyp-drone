@@ -147,6 +147,8 @@ def prepare_args(region_id: str, custom: list | None = None) -> list:
         return ["--offline", "--region-id", region_id]
     if region_id == scfg.SIM_REGION_ID:
         return ["--strict", "--region-id", region_id]      # pads, box and centre from sim_config.py
+    if region_id in scfg.SIM_NAMED_REGIONS:
+        return ["--strict", "--region-id", region_id, *scfg.SIM_NAMED_REGIONS[region_id]]
     raise RuntimeError(f"Region '{region_id}' missing. Run prepare_sim_region.py for it first.")
 
 

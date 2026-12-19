@@ -941,7 +941,7 @@ def _layers_from_osm_file(path: str, lat: float, lon: float, dist_m: float,
     parts = []
     for layer in ("points", "lines", "multipolygons"):
         gdf = gpd.read_file(path, layer=layer, bbox=(w, s, e, n))
-        extra = [{k: v for k, v in _HSTORE.findall(t or "")} for t in gdf["other_tags"]]
+        extra = [{k: v for k, v in _HSTORE.findall(t if isinstance(t, str) else "")} for t in gdf["other_tags"]]  # no tags: None or NaN
         gdf = gdf.drop(columns="other_tags").join(pd.DataFrame(extra, index=gdf.index), rsuffix="_tag")
         parts.append(gdf)
     allf = pd.concat(parts, ignore_index=True)

@@ -27,6 +27,14 @@ SIM_DESTINATIONS = [
     (12.982188, 80.256170),     # ~450 m north-east of the depot
 ]
 
+# Other regions the launcher builds on first use (--region-id <id>): prepare_sim_region.py arguments.
+SIM_NAMED_REGIONS = {
+    # SSN College of Engineering, Kalavakkam: depot on the SNUC football field, pad near the CSE
+    # block on CSE Rd (~760 m east); both ≥ 12 m clear of live OSM footprints (Dec 2026 PBF).
+    "ssn_college": ["--center", "12.7515", "80.1936", "--box-m", "1500",
+                    "--depot", "12.75266", "80.18845", "--dest", "12.75104", "80.19542"],
+}
+
 # ── Terrain ──────────────────────────────────────────────────────────────────
 SIM_DEM_FETCH_M = 90.0          # DEM sampling step (Copernicus 90 m via Open-Meteo); finer adds nothing
 SIM_TERRAIN_RES_M = 10.0        # Gazebo terrain mesh resolution (bilinear from the DEM grid)

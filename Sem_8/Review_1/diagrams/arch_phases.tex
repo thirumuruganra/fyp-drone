@@ -1,0 +1,56 @@
+% Proposed system architecture, Phase 1 / Phase 2 highlighted.
+% Shared by Report/BID_REPORT_28.tex and PPT/BID_PPT_28.tex (\input, needs tikz + arrows.meta).
+% Layout follows Sem_7/Review_2/diagrams/arch.puml, recoloured by phase.
+\begin{tikzpicture}[
+  font=\sffamily,
+  >={Stealth[length=2.4mm]},
+  box/.style={rectangle, rounded corners=3pt, align=center, text width=3.9cm,
+              minimum height=2.5cm, inner sep=3pt, line width=0.9pt},
+  pone/.style={box, draw=blue!60!black, fill=blue!7},
+  ptwo/.style={box, draw=green!45!black, fill=green!12, line width=1.4pt},
+  pplan/.style={box, draw=orange!85!black, fill=orange!12, line width=1.4pt, dashed},
+  ttl/.style={font=\sffamily\bfseries\small},
+  txt/.style={font=\sffamily\scriptsize},
+  flow/.style={->, line width=0.9pt, draw=black!70},
+  lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1pt}
+]
+% ---------- row A: planning pipeline ----------
+\node[pone]  (env) at (0,9)    {\textbf{\small Environment Data}\\[2pt]{\scriptsize OSM buildings, restricted zones, water (PBF/Overpass)\\ DEM terrain (COP30)\\ Open-Meteo weather}};
+\node[pone]  (m1)  at (5.3,9)  {\textbf{\small M1 Airspace Graph}\\[2pt]{\scriptsize 3-D lattice, node + edge selection, wind-aware energy, 11-term risk, weather gate}};
+\node[pone]  (m2)  at (10.6,9)  {\textbf{\small M2 Tier 1: NAMOA*}\\[2pt]{\scriptsize exact Pareto front over [$d,\varepsilon,\rho$]; ParetoStore with drift refresh}};
+\node[pone]  (m4)  at (15.9,9) {\textbf{\small M4 Tier 2 Selector}\\[2pt]{\scriptsize F, W, U, P $\rightarrow$ weights $\rightarrow$ utility $\rightarrow$ argmax; battery check, HOLD}};
+\node[ptwo]  (m10) at (21.2,9) {\textbf{\small M10 Operator UI}\\[2pt]{\scriptsize payload presets + tag sliders, live Tier 2, route map, ``why this route'', QGC hand-off}};
+% ---------- row B: evaluation + mission ----------
+\node[pone]  (m3)  at (0,5.3)    {\textbf{\small M3 Baselines}\\[2pt]{\scriptsize A* $\times$3, weighted-sum A*, MOPSO}};
+\node[pone]  (m5)  at (5.3,5.3)  {\textbf{\small M5 Evaluation Metrics}\\[2pt]{\scriptsize HV, IGD, IGD+, $I_{\varepsilon+}$, spread, Tier 2 evidence}};
+\node[ptwo]  (m8)  at (10.6,5.3)  {\textbf{\small M8 Benchmarking}\\[2pt]{\scriptsize 6 real-region lattices, 72 cases, full MOPSO budget, risk-weight sensitivity, AHP tool}};
+\node[pone]  (m7)  at (15.9,5.3) {\textbf{\small M7 Gazebo + SITL}\\[2pt]{\scriptsize city world from OSM + DEM, ArduPilot SITL, pymavlink flight runner}};
+\node[pone]  (m6)  at (21.2,5.3) {\textbf{\small M6 Mission Export}\\[2pt]{\scriptsize QGC WPL 110 \texttt{.waypoints} and \texttt{.plan}, frame above home}};
+% ---------- row C: validation + hardware ----------
+\node[ptwo]  (m9)  at (10.6,1.6)  {\textbf{\small M9 Real-World\\Validation}\\[2pt]{\scriptsize SITL flight stack + faults, input data vs. reference data, energy model vs. flight logs}};
+\node[pplan] (m12) at (15.9,1.6) {\textbf{\small M12 Field Trials}\\[2pt]{\scriptsize campus flights of Tier 2 picks, route error, landing offset, latency}};
+\node[pplan] (m11) at (21.2,1.6) {\textbf{\small M11 UAV Hardware}\\[2pt]{\scriptsize F450, Pixhawk, GPS, 433 MHz telemetry, servo payload release}};
+% ---------- operator ----------
+\node[font=\sffamily\bfseries\small, draw=black!70, rounded corners=8pt, fill=white, inner sep=4pt] (op) at (21.2,11.6) {Operator};
+% ---------- flows ----------
+\draw[flow] (env) -- (m1);
+\draw[flow] (m1) -- node[lbl, above=2pt]{$G,\ \mathbf{c}(e)$} (m2);
+\draw[flow] (m2) -- node[lbl, above=2pt]{front} (m4);
+\draw[flow] ([yshift=4mm]m10.west) -- node[lbl, above=1pt]{tags} ([yshift=4mm]m4.east);
+\draw[flow] ([yshift=-4mm]m4.east) -- node[lbl, below=1pt]{route} ([yshift=-4mm]m10.west);
+\draw[flow] (op) -- (m10);
+\draw[flow] (m10) -- node[lbl, right=2pt, align=left]{mission} (m6);
+\draw[flow] (m6) -- node[lbl, above=2pt]{\texttt{.plan}} (m7);
+\draw[flow] (m6) -- node[lbl, right=2pt, align=left]{MAVLink\\radio} (m11);
+\draw[flow] (m11) -- (m12);
+\draw[flow] (m7) -- node[lbl, right=1pt, pos=0.45]{flight logs} (m9);
+\draw[flow] (m12) -- node[lbl, above=2pt]{logs} (m9);
+\draw[flow] (m1) -- (m3);
+\draw[flow] (m3) -- (m5);
+\draw[flow] (m5) -- (m8);
+\draw[flow, dashed] (m2.south west) -- (m5.north east);
+% ---------- legend ----------
+\node[pone, text width=2.9cm, minimum height=0.8cm] (l1) at (0.5,2.6) {\scriptsize\textbf{Phase 1}: done};
+\node[ptwo, text width=2.9cm, minimum height=0.8cm] (l2) at (0.5,1.5) {\scriptsize\textbf{Phase 2}: done};
+\node[pplan, text width=2.9cm, minimum height=0.8cm] (l3) at (0.5,0.4) {\scriptsize\textbf{Phase 2}: planned};
+\end{tikzpicture}

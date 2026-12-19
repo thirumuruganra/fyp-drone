@@ -1,0 +1,511 @@
+% Payload-Aware Two-Tier UAV Route Planning: Phase 2, Review I presentation
+% Compile with: latexmk -pdf BID_PPT_28.tex (then latexmk -c). Figures come from ../Report/figures.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ---------- Theme and colours (from the department template) ----------
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{UniversityBlue}{RGB}{16,62,110}
+\definecolor{AccentBlue}{RGB}{30,136,229}
+\definecolor{LightBlue}{RGB}{232,242,252}
+\definecolor{DarkGray}{RGB}{55,65,81}
+
+\setbeamercolor{structure}{fg=UniversityBlue}
+\setbeamercolor{palette primary}{bg=UniversityBlue,fg=white}
+\setbeamercolor{palette secondary}{bg=AccentBlue,fg=white}
+\setbeamercolor{frametitle}{bg=UniversityBlue,fg=white}
+\setbeamercolor{block title}{bg=UniversityBlue,fg=white}
+\setbeamercolor{block body}{bg=LightBlue,fg=black}
+\setbeamercolor{alerted text}{fg=AccentBlue}
+
+% ---------- Packages ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{pgfgantt}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{multicol}
+\usepackage{hyperref}
+\graphicspath{{../Report/figures/}{../Report/}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ---------- General settings ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{itemize item}{\color{AccentBlue}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{UniversityBlue}$\bullet$}
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+\newcommand{\NAMOA}{NAMOA*}
+\newcommand{\pone}{\cellcolor{blue!8}}
+\newcommand{\ptwo}{\cellcolor{green!14}}
+\newcommand{\pplan}{\cellcolor{orange!14}}
+
+% Footer: project title, institution and slide number
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.42\paperwidth,ht=2.7ex,dp=1.1ex,leftskip=.6em]{author in head/foot}%
+      \insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.46\paperwidth,ht=2.7ex,dp=1.1ex,center]{date in head/foot}%
+      Department of Computer Science and Engineering
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.12\paperwidth,ht=2.7ex,dp=1.1ex,center]{page number in head/foot}%
+      \insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+  \vskip0pt%
+}
+
+% ---------- Project details ----------
+\title[Payload-Aware Two-Tier UAV Route Planning]{Payload-Aware Two-Tier UAV Route Planning\\for Last-Mile Delivery}
+\subtitle{Phase 2 -- Review I}
+\author[Batch 28]{%
+  Thirumurugan RA (3122235001149)\\
+  Meghna Manimaran (3122235001079)\\
+  Shrika SP Thota (3122235001125)
+}
+\institute[SSN]{%
+  Guided by: Dr. N. Sujaudeen, Assistant Professor\\[2mm]
+  Department of Computer Science and Engineering\\
+  Sri Sivasubramaniya Nadar College of Engineering
+}
+\date{Academic Year 2026--2027}
+
+\begin{document}
+
+% 1. Title slide
+\begin{frame}[plain]
+  \titlepage
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south east,xshift=-0.5cm,yshift=0.4cm]
+    at (current page.south east){\includegraphics[width=1.6cm]{ssn-logo.png}};
+  \end{tikzpicture}
+\end{frame}
+
+% 2. Problem statement
+\begin{frame}{Problem Statement}
+  \begin{alertblock}{Problem}
+    Existing UAV planners fix the trade-off between \textbf{distance}, \textbf{energy} and
+    \textbf{flight risk} before the search. When the payload changes (fragile sample,
+    emergency medicine, heavy relief supplies) an expert must \textbf{re-tune weights and
+    re-run the planner}, which is not possible in the field.
+  \end{alertblock}
+  \vspace{0.25cm}
+  \begin{itemize}
+    \item Given an airspace graph with edge costs $[d,\varepsilon,\rho]$, a stored Pareto front
+      $\mathcal{P}$ and payload tags $(F, W, U, P)$: pick $p^*\in\mathcal{P}$ that fits the
+      payload, with \textbf{no re-tuning and no new search}, in under 1\,s.
+    \item \textbf{Phase 2 question:} will the selected route work on a real drone?
+      \begin{itemize}
+        \item does the flight stack fly it safely, also under faults?
+        \item are the map, terrain and weather inputs accurate enough?
+        \item does the energy model match real flights?
+        \item can an operator use it without code?
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% 3. Objectives
+\begin{frame}{Project Objectives}
+  \begin{enumerate}
+    \item Pre-compute the exact Pareto front with deterministic graph search (\NAMOA{}).
+    \item Map payload tags to selection weights with a fixed formula, no expert tuning.
+    \item Benchmark Tier~1 against A*, weighted-sum A* and MOPSO (HV, IGD, IGD+, $I_{\varepsilon+}$).
+    \item Measure how Tier~2 picks follow the tags, and how stable they are under risk-weight changes.
+    \item \textbf{Phase 2:} validate flight stack, input data and energy model before hardware.
+    \item \textbf{Phase 2:} give the operator an interface with ground-station hand-off.
+    \item \textbf{Phase 2:} build a Pixhawk quadcopter and fly the Tier~2 picks on campus.
+  \end{enumerate}
+\end{frame}
+
+% 4. Architecture
+\begin{frame}{Proposed System Architecture}
+  \centering
+  \resizebox{\textwidth}{!}{\input{../diagrams/arch_phases.tex}}
+\end{frame}
+
+% 5. Modules and status
+\begin{frame}{Modules and Implementation Status}
+  \scriptsize\setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{3.2cm} Y >{\raggedright\arraybackslash}p{5.4cm}}
+    \toprule
+    \textbf{No.} & \textbf{Module} & \textbf{Main function} & \textbf{Status and evidence}\\
+    \midrule
+    \pone M1 & \pone Airspace graph builder & \pone 3-D lattice, wind-aware costs, risk & \pone Done\\
+    \pone M2 & \pone Tier 1 \NAMOA{} + store & \pone exact Pareto front, refresh on drift & \pone Done\\
+    \pone M3 & \pone Baseline planners & \pone A* $\times$3, weighted-sum A*, MOPSO & \pone Done\\
+    \pone M4 & \pone Tier 2 payload selector & \pone tags $\rightarrow$ weights $\rightarrow$ utility $\rightarrow$ argmax & \pone Done\\
+    \pone M5 & \pone Evaluation metrics & \pone HV, IGD, IGD+, $I_{\varepsilon+}$ & \pone Done\\
+    \pone M6 & \pone Mission export & \pone \texttt{.waypoints}, \texttt{.plan} & \pone Done\\
+    \pone M7 & \pone Gazebo + SITL sim & \pone city world, scripted flight, scoring & \pone Done\\
+    \ptwo M8 & \ptwo Full-scale benchmark & \ptwo real lattices, risk-weight sensitivity, AHP & \ptwo Done: 72 real cases, 2,160 MOPSO runs, 6,336 sensitivity combinations\\
+    \ptwo M9 & \ptwo No-hardware validation & \ptwo SITL batch + faults, input data, energy model & \ptwo Done: 16 + 64 SITL flights, 180k buildings, 1 year weather, 186 flight logs\\
+    \ptwo M10 & \ptwo Operator UI & \ptwo presets, live Tier 2, explanation, QGC hand-off & \ptwo Done: QGC plan, MAVLink upload with read-back\\
+    \pplan M11 & \pplan UAV hardware platform & \pplan F450, Pixhawk, M8N GPS, 4S LiPo, 433\,MHz radio, servo release & \pplan Planned: parts list ready; order + weight class by end of Dec 2026\\
+    \pplan M12 & \pplan Field trials & \pplan campus flights: route error, landing, latency; hover tests for battery scale & \pplan Planned: first flights before Review II, planner flights before Review III\\
+    \bottomrule
+  \end{tabularx}
+
+  \vspace{0.1cm}
+  Blue: Phase 1. Green: Phase 2, done. Orange: Phase 2, planned.
+\end{frame}
+
+% 6. M8, M9, M10
+\begin{frame}{Phase 2 Modules Completed: M8, M9, M10}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.30\textwidth}
+    \begin{block}{M8 Benchmarking}
+      \begin{itemize}\footnotesize
+        \item 6 real-region lattices, 3 winds, 3 trip lengths + box scaling = \textbf{72 cases}
+        \item MOPSO at full budget: 30 runs $\times$ 100 particles $\times$ 200 iterations
+        \item each of 11 risk weights $\times0.5$, $\times1.5$, full \NAMOA{} re-search
+        \item AHP tool: $11\times11$ matrix $\rightarrow$ weights + CR; to be filled with the guide
+      \end{itemize}
+    \end{block}
+    \column{0.35\textwidth}
+    \begin{block}{M9 No-hardware validation}
+      \begin{itemize}\footnotesize
+        \item \textbf{Flight stack:} ArduPilot SITL, presets $\times$ winds $\times$ 3 pads, 64 fault flights, wind-limit sweep
+        \item \textbf{Input data:} OSM vs.\ Open Buildings, DEM vs.\ SRTM and AW3D30, 1 year forecast vs.\ airport METAR
+        \item \textbf{Energy model:} 209 measured DJI M100 flights, 70/30 hold-out by flight
+      \end{itemize}
+    \end{block}
+    \column{0.28\textwidth}
+    \begin{block}{M10 Operator UI}
+      \begin{itemize}\footnotesize
+        \item NiceGUI, browser or desktop window
+        \item payload presets + 4 tag sliders, Tier~2 live on every change
+        \item map of all front routes, ``why this route'' card
+        \item save QGC plan or upload over MAVLink; HOLD disables sending
+      \end{itemize}
+    \end{block}
+  \end{columns}
+  \vspace{0.3cm}
+  \centering\small M9 checks each part against something \textbf{independent of the planner}.
+\end{frame}
+
+% 7. Literature
+\begin{frame}{Additional Literature for Phase 2}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{p{3.2cm} Y p{3.3cm}}
+    \toprule
+    \textbf{Work} & \textbf{Content} & \textbf{Use}\\
+    \midrule
+    Rodrigues et al.\ 2021 \cite{rodrigues2021} & 209 DJI M100 delivery flights, payload, anemometer, battery logs & energy-model ground truth (M9)\\
+    Stolaroff et al.\ 2018; Zhang et al.\ 2021 \cite{stolaroff2018,zhang2021} & multirotor energy physics; published models disagree widely & mass-scaling form; reason to test on data\\
+    Sirko et al.\ 2023 \cite{sirko2023} & building presence and height from Sentinel-2 & check of OSM heights (M9)\\
+    ESA 2021; Farr 2007; Tadono 2014 \cite{cop30,farr2007,tadono2014} & COP30, SRTM, AW3D30 elevation models & DEM cross-check (M9)\\
+    Zitzler 2003; Ishibuchi 2015 \cite{zitzler2003,ishibuchi2015} & front indicators, $I_{\varepsilon+}$, IGD+ & benchmark metrics (M8)\\
+    Saaty 1990 \cite{saaty1990}; JARUS SORA \cite{sora} & AHP weights + consistency; ground risk vs.\ population & risk weights (M8)\\
+    ArduPilot docs \cite{apfailsafe}; Drone Rules 2021 \cite{dronerules} & failsafes, SmartRTL; weight classes, zones & fault tests (M9), build (M11)\\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+% 8. Algorithm
+\begin{frame}{Core Algorithm: Tier 2 Payload-driven Selection}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.55\textwidth}
+    \begin{block}{Algorithm: tags $\rightarrow$ route}
+      \begin{enumerate}\small
+        \item Validate $F\in[1,5]$, $W\in[1,3]$, $U\in[1,3]$, $P\in[1,5]$.
+        \item Raw scores $r=2F$, $d=3U$, $e=2W$; $w_k = \text{raw}_k / (r+d+e)$.
+        \item If $P\geq4$: $w_k \leftarrow w_k^{\gamma}/\sum_j w_j^{\gamma}$, $\gamma=1.07$.
+        \item Drop routes over the battery limit; HOLD on weather NO-GO.
+        \item Score $s(p)=\sum_k w_k\,(1-\tilde{o}_k(p))$ on the stored front.
+        \item Return $\arg\max_p s(p)$ and the mission file.
+      \end{enumerate}
+    \end{block}
+    \column{0.41\textwidth}
+    \begin{block}{Properties}
+      \small
+      \begin{itemize}
+        \item deterministic, 0.033\,ms median
+        \item picks any point, not only extremes
+        \item 0 monotonicity violations over 225 tags
+        \item front from \NAMOA{} \cite{r17}, reused until drift
+      \end{itemize}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% 9. Screenshots
+\begin{frame}{Implementation Screenshots: Operator Interface (M10)}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.49\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{dashboard_mixed_dark.jpg}
+
+      \footnotesize Mixed cargo: 2.46\,km, 23.0 of 59\,Wh, risk 5.03
+    \column{0.49\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{dashboard_fragile_light.jpg}
+
+      \footnotesize Fragile medical: pick moves to a longer, safer route (2.70\,km, risk 3.69)
+  \end{columns}
+  \vspace{0.3cm}
+  \small Same stored front of 23 routes; changing the payload changes the pick at once,
+  with no new search. ``Why this route'' explains the choice.
+\end{frame}
+
+% 10. Results M8 a
+\begin{frame}{Results: M8 Real-region Benchmark}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.58\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_real_share_time.png}
+
+      \scriptsize Left: MOPSO coverage vs.\ front size. Right: \NAMOA{} time vs.\ one MOPSO run.
+    \column{0.39\textwidth}
+      \begin{block}{Key findings (72 cases)}
+        \small
+        \begin{itemize}
+          \item \NAMOA{} complete: \textbf{0} truncated, never beaten
+          \item Tier 1 median \textbf{0.14\,s}; MOPSO run \textbf{477.6\,s} ($\approx$3,389$\times$)
+          \item 30 pooled MOPSO runs find \textbf{82.5\%} of routes; \textbf{46\%} on fronts $>$100
+          \item calm front under monsoon wind: only \textbf{47--50\%} still unbeaten $\rightarrow$ drift refresh needed
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% 11. Results M8 b
+\begin{frame}{Results: M8 Tier 2 Picks and Risk-weight Sensitivity}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.52\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{fig_tier2_picks.png}
+
+      \begin{itemize}\footnotesize
+        \item \textbf{81.5\%} of 216 picks are compromise routes
+        \item pick: 0.033\,ms; 100 parcels: 0.138\,s vs.\ 0.54\,s (weighted A*), 47,759\,s (MOPSO)
+      \end{itemize}
+    \column{0.45\textwidth}
+      \footnotesize
+      \centering Picks unchanged, full re-search (\%)\\[2pt]
+      \begin{tabular}{l r r}
+        \toprule
+        Risk weight & $\times0.5$ & $\times1.5$\\
+        \midrule
+        Population & 57.6 & 73.3\\
+        Restricted-zone buffer & 61.5 & 65.3\\
+        Building proximity & 75.7 & 73.3\\
+        Terrain & 86.5 & 86.8\\
+        Wind & 91.7 & 89.6\\
+        \midrule
+        All (6,336 combos) & \multicolumn{2}{c}{84.5}\\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.2cm}
+      \raggedright Population, zone buffer and building weights matter most $\rightarrow$ settle these first in AHP with the guide.
+  \end{columns}
+\end{frame}
+
+% 12. Results M9 SITL batch
+\begin{frame}{Results: M9 Flight-stack Validation in SITL}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.62\textwidth}
+      \scriptsize
+      \begin{tabular}{@{}l c c c c@{}}
+        \toprule
+        Wind & Pass & \makecell{xtrack RMSE\\mean (m)} & \makecell{xtrack\\max (m)} & \makecell{landing\\max (m)}\\
+        \midrule
+        Calm & 4/4 & 0.20 & 1.33 & 0.19\\
+        SW monsoon 25\,km/h & 6/6 & 0.24 & 1.80 & 0.19\\
+        NE monsoon 25\,km/h & 6/6 & 0.22 & 1.51 & 0.18\\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.3cm}
+      \begin{itemize}\footnotesize
+        \item 34 preset cases $\rightarrow$ 16 distinct routes, \textbf{16/16 passed}, 0 roof or zone violations
+        \item Gazebo vs.\ built-in model: RMSE 0.08 vs.\ 0.09\,m, 0.12 vs.\ 0.12\,m
+        \item campus Gazebo flight: lands \textbf{0.87\,m} from pad, roof clearance $\geq$51.6\,m
+        \item mission files read back with \textbf{0 differences}
+        \item tags $\rightarrow$ upload + read-back: \textbf{355\,ms} mean (p95 385\,ms)
+      \end{itemize}
+    \column{0.35\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{e1_worst_flight_map.png}
+
+      \scriptsize Worst flight (1.8\,m max)
+  \end{columns}
+\end{frame}
+
+% 13. Results M9 faults
+\begin{frame}{Results: M9 Fault Injection and Wind Limit}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.6\textwidth}
+      \scriptsize
+      \begin{tabular}{p{2.0cm} p{2.6cm} p{2.4cm}}
+        \toprule
+        Fault & ArduPilot defaults & Proposed settings\\
+        \midrule
+        RC loss & RTL, 8/8 & SmartRTL, 8/8\\
+        Low battery & \textcolor{red}{no action, 0/4} & RTL / SmartRTL, 8/8\\
+        Critical battery & \textcolor{red}{no action, 0/4} & LAND / SmartRTL, 8/8\\
+        GPS loss & \textcolor{red}{LAND in place, 2/4} & open risk\\
+        GPS glitch 55\,m & not detected & recorded\\
+        Weak motor & 4/4 & same\\
+        Geofence & RTL, 4/4 & SmartRTL, 4/4\\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.2cm}\footnotesize 64 flights. GPS loss in wind drifted onto a roof in 2 runs.
+    \column{0.37\textwidth}
+      \begin{block}{Wind limit (hover hold)}
+        \footnotesize
+        \begin{itemize}
+          \item 25\textdegree{} tilt at \textbf{10\,m/s (36\,km/h)}
+          \item 30\textdegree{} limit at 12\,m/s
+          \item position lost at 14\,m/s
+          \item comparable quads rated 10--12\,m/s
+          \item gust gate $\approx$0.7$\times$36 = \textbf{25\,km/h} (placeholder 45)
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% 14. Results M9 data + energy
+\begin{frame}{Results: M9 Input Data and Energy Model}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.46\textwidth}
+      \begin{block}{Input data}
+        \scriptsize
+        \begin{itemize}
+          \item 99.1\% of 180,119 OSM heights are type defaults; OSM $>$15\,m too low for 0.92\%
+          \item flight altitude below reference roof in 176 of 5,766 cells (3\%)
+          \item completeness 97--99\%, area F only 56\%
+          \item OSM zones cover 39\% of 5\,km round the airport
+          \item DEM: 95\% of nodes within 4.3--5.6\,m
+          \item forecast missed 200 of 533 NO-GO hours (mostly thunderstorms)
+        \end{itemize}
+      \end{block}
+    \column{0.51\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{energy_prediction.png}
+      \begin{itemize}\scriptsize
+        \item hold-out error \textbf{2.9\%} (7.1\% without mass + wind terms); worst 12\% $<$ 20\% reserve
+        \item mass exponent 1.41 (CI 1.31--1.51) vs.\ model 1.5
+        \item wind terms $\approx$3$\times$ too high (safe side)
+        \item absolute scale (Wh/km) needs F450 flights
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+% 15. Comparison
+\begin{frame}{Comparison With Existing Work}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{p{2.2cm} Y Y Y Y}
+    \toprule
+    \textbf{Property} & \textbf{Chokkalingam \& Ganesan \cite{r1}} & \textbf{Tsoutsouras et al.\ \cite{r10}} & \textbf{Ren et al.\ \cite{r3}} & \textbf{This work}\\
+    \midrule
+    Front & POPSO, stochastic & none & CDNSGA-II, stochastic & \NAMOA{}, exact\\
+    Final selection & weighted sum, tuned per mission & n/a & crowding distance & utility from payload tags\\
+    Payload in selection & no & mass in energy model & no & F, W, U, P\\
+    Wind in costs & speed only, uniform & none & none & head/crosswind per edge, gate\\
+    Front reuse & re-run per mission & n/a & re-run per mission & stored, refresh on drift\\
+    \bottomrule
+  \end{tabularx}
+\end{frame}
+
+% 16. Timeline overall
+\begin{frame}{Project Timeline}
+  \centering
+  \resizebox{!}{0.8\textheight}{\input{../diagrams/gantt_overall.tex}}
+\end{frame}
+
+% 17. Timeline Phase 2
+\begin{frame}{Phase 2 Timeline and Milestones}
+  \centering
+  \resizebox{!}{0.82\textheight}{\input{../diagrams/gantt_phase2.tex}}
+\end{frame}
+
+% 18. Publication
+\begin{frame}{Publication Strategy}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.45\textwidth}
+    \begin{block}{Contribution}
+      \footnotesize
+      Two-tier split (exact stored front + per-mission pick), payload-tag weight formula with
+      monotonicity, evidence on real maps, SITL vs.\ measured inputs, and real flights.
+    \end{block}
+    \vspace{0.2cm}
+    \begin{block}{Target journals (in order)}
+      \footnotesize
+      \begin{enumerate}
+        \item \emph{RAIRO -- Operations Research} (EDP Sciences)
+        \item \emph{S\={a}dhan\={a}} (Springer, Indian Academy of Sciences)
+        \item \emph{Defence Science Journal} (DRDO)
+      \end{enumerate}
+    \end{block}
+    \column{0.52\textwidth}
+      \scriptsize
+      \begin{tabular}{p{2.2cm} p{4.4cm}}
+        \toprule
+        \textbf{Target} & \textbf{Activity}\\
+        \midrule
+        4--15 Jan 2027 & outline, journal template, figure list\\
+        16 Jan--28 Feb & draft: method, benchmark, simulation\\
+        1--20 Mar & add field-trial results\\
+        21--28 Mar & guide review, plagiarism check\\
+        \textbf{31 Mar 2027} & \textbf{submission}\\
+        Apr--Jun 2027 & peer review, revision\\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.2cm}\footnotesize If hardware slips: submit on benchmark + SITL results, add flights in revision.
+  \end{columns}
+\end{frame}
+
+% 19. References
+\begin{frame}{References}
+  \setlength{\multicolsep}{0pt}
+  \begin{multicols}{2}
+  \tiny
+  \begin{thebibliography}{99}
+    \bibitem{r1} K. Chokkalingam and R. Ganesan, ``Dynamic parameter adaptation in Pareto-optimal particle swarm optimization for efficient UAV path planning,'' \emph{RAIRO -- Operations Research}, vol.~60, no.~1, pp.~281--305, 2026.
+    \bibitem{r3} Q. Ren, Y. Yao, G. Yang and X. Zhou, ``Multi-objective path planning for UAV in the urban environment based on CDNSGA-II,'' in \emph{Proc. IEEE SOSE}, 2019.
+    \bibitem{r10} V. Tsoutsouras, J. Story and P. Stanley-Marbell, ``Payload-mass-aware trajectory planning on multi-user autonomous unmanned aerial vehicles,'' arXiv:2001.02531, 2020.
+    \bibitem{r17} L. Mandow and J. L. P\'erez de la Cruz, ``Multiobjective A* search with consistent heuristics,'' \emph{J. ACM}, vol.~57, no.~5, 2010.
+    \bibitem{rodrigues2021} T. A. Rodrigues et al., ``In-flight positional and energy use data set of a DJI Matrice 100 quadcopter for small package delivery,'' \emph{Scientific Data}, vol.~8, 2021.
+    \bibitem{stolaroff2018} J. K. Stolaroff et al., ``Energy use and life cycle greenhouse gas emissions of drones for commercial package delivery,'' \emph{Nature Communications}, vol.~9, art.~409, 2018.
+    \bibitem{zhang2021} J. Zhang, J. F. Campbell, D. C. Sweeney II and A. C. Hupman, ``Energy consumption models for delivery drones: A comparison and assessment,'' \emph{Transportation Research Part D}, vol.~90, 2021.
+    \bibitem{sirko2023} W. Sirko et al., ``High-resolution building and road detection from Sentinel-2,'' arXiv:2310.11622, 2023.
+    \bibitem{cop30} European Space Agency, ``Copernicus DEM GLO-30,'' 2021.
+    \bibitem{farr2007} T. G. Farr et al., ``The Shuttle Radar Topography Mission,'' \emph{Reviews of Geophysics}, vol.~45, 2007.
+    \bibitem{tadono2014} T. Tadono et al., ``Precise global DEM generation by ALOS PRISM,'' \emph{ISPRS Annals}, vol.~II-4, pp.~71--76, 2014.
+    \bibitem{zitzler2003} E. Zitzler et al., ``Performance assessment of multiobjective optimizers: An analysis and review,'' \emph{IEEE Trans. Evol. Comput.}, vol.~7, no.~2, 2003.
+    \bibitem{ishibuchi2015} H. Ishibuchi et al., ``Modified distance calculation in generational distance and inverted generational distance,'' in \emph{EMO 2015}, LNCS 9019, 2015.
+    \bibitem{saaty1990} T. L. Saaty, ``How to make a decision: The analytic hierarchy process,'' \emph{European J. Operational Research}, vol.~48, no.~1, 1990.
+    \bibitem{sora} JARUS, ``Guidelines on Specific Operations Risk Assessment (SORA),'' Edition~2.0, 2019.
+    \bibitem{apfailsafe} ArduPilot Development Team, ``Copter failsafes,'' \url{https://ardupilot.org/copter/docs/failsafe-landing-page.html}.
+    \bibitem{dronerules} Ministry of Civil Aviation, Government of India, ``The Drone Rules, 2021,'' G.S.R. 589(E), 2021.
+  \end{thebibliography}
+  \end{multicols}
+\end{frame}
+
+% 20. Thank you
+\begin{frame}[plain]
+  \centering
+  \vfill
+  {\usebeamerfont{title}\color{UniversityBlue}\Huge Thank You}\par
+  \vspace{0.5cm}
+  {\Large Questions and Discussion}\par
+  \vspace{0.8cm}
+  \vfill
+\end{frame}
+
+\end{document}
