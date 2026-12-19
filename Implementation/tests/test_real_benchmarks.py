@@ -173,10 +173,10 @@ class SmokeRunTests(unittest.TestCase):
                          "real_terrain_maps.png", "real_fronts_2d.png", "real_fronts_3d.png"):
                 self.assertTrue((out / name).exists(), name)
             methods = {r["method"] for r in data["tables"]["metrics"]}
-            self.assertTrue({"namoa", "mopso_pooled", "astar_distance"} <= methods)
+            self.assertTrue(set(rrb.METHODS) == methods)
             self.assertEqual(data["key_numbers"]["monotonicity_violations"], 0)
             for row in data["tables"]["metrics"]:
-                if row["method"] == "namoa" and not row["truncated"]:
+                if row["method"] in rrb.EXACT and not row["truncated"]:
                     self.assertAlmostEqual(row["epsilon_add"], 0.0)
 
 

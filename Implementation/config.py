@@ -147,6 +147,10 @@ RISK_WEIGHTS = {
     "turbulence": 0.20,     # building density × wind
 }
 
+# ── MOPSO-style baseline, tuned (tune_mopso.py) ────────────────────────────
+MOPSO_GUIDE_PROB = 1.0            # always extend a pbest / archive route (was 0.70)
+MOPSO_ARCHIVE_SIZE = 500          # above the largest exact front seen, 328 (was 100)
+
 # ── Synthetic scenarios (seeded, deterministic) ────────────────────────────
 SYN_ORIGIN_LAT = 12.70
 SYN_ORIGIN_LON = 80.10

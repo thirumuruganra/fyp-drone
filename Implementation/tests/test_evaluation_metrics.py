@@ -9,7 +9,7 @@ import numpy as np
 IMPLEMENTATION_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(IMPLEMENTATION_DIR))
 
-from module3_baselines import is_valid_route, route_cost, single_objective_astar, weighted_sum_astar
+from module3_baselines import is_valid_route, pymoo_mopso, route_cost
 from module5_evaluation import (
     additive_epsilon,
     area_profile,
@@ -29,7 +29,6 @@ from module5_evaluation import (
     spread_delta,
     summarize_runs,
     tier2_sweep,
-    tier2_vs_weighted,
 )
 
 
@@ -51,6 +50,13 @@ class EvaluationMetricTests(unittest.TestCase):
         ref = build_reference_front({"namoa": exact, "mopso": noisy})
         self.assertEqual(len(ref), 1)
         self.assertAlmostEqual(igd(np.array([exact[0][0]]), ref), 0.0)
+
+    def test_single_route_front_ignores_float_noise(self):
+        exact = [([8.257399999999999, 8.44943, 0.38976], ["a"])]
+        found = [([8.2574, 8.44943, 0.38976], ["a"])]
+        row = evaluate_runs({"namoa": exact, "mopso": found}, {"mopso": [found]})[0]
+        self.assertEqual(row["reference_share"], 1.0)
+        self.assertAlmostEqual(row["hv_ratio"], 1.0)
 
     def test_hypervolume_single_point(self):
         points = np.array([[0.2, 0.3, 0.4]])
@@ -87,31 +93,21 @@ class BaselineBehaviorTests(unittest.TestCase):
         G.add_edge("b", "t", distance=2.0, energy=1.0, risk=1.0)
         return G
 
-    def test_single_objective_astar_distance(self):
-        G = self._graph()
-        result = single_objective_astar(G, "s", "t", "distance")
-        cost, path = result.routes[0]
-        self.assertEqual(path, ["s", "a", "t"])
-        self.assertEqual(cost, [2.0, 10.0, 10.0])
-        self.assertTrue(is_valid_route(G, path, "s", "t"))
-
     def test_route_cost_rejects_invalid_edge(self):
         G = self._graph()
         with self.assertRaises(ValueError):
             route_cost(G, ["s", "t"])
 
-    def test_weighted_sum_astar_returns_valid_route(self):
+    def test_pymoo_mopso_finds_both_routes_and_is_seeded(self):
         G = self._graph()
-        result = weighted_sum_astar(
-            G,
-            "s",
-            "t",
-            {"distance": 0.1, "energy": 0.8, "risk": 0.1},
-            scales=np.array([1.0, 1.0, 1.0]),
-        )
-        cost, path = result.routes[0]
-        self.assertTrue(is_valid_route(G, path, "s", "t"))
-        self.assertEqual(cost, route_cost(G, path))
+        a, b = (pymoo_mopso(G, "s", "t", seed=1, swarm_size=8, iterations=5, archive_size=30)
+                for _ in range(2))
+        self.assertEqual(sorted(p for _, p in a.routes), [["s", "a", "t"], ["s", "b", "t"]])
+        self.assertEqual(a.routes, b.routes)
+        self.assertEqual(a.metadata["evaluations"], 8 * (5 + 1))
+        for cost, path in a.routes:
+            self.assertTrue(is_valid_route(G, path, "s", "t"))
+            self.assertEqual(cost, route_cost(G, path))
 
 
 class Tier2EvidenceTests(unittest.TestCase):
@@ -242,19 +238,6 @@ class RobustnessAndProfileTests(unittest.TestCase):
         self.assertEqual(profile["n_buildings"], 3)
         self.assertAlmostEqual(profile["rho_mean"], 0.5)
         self.assertAlmostEqual(profile["bldg_h_max_m"], 10.0)
-
-    def test_tier2_vs_weighted_flags_identical_route(self):
-        front = [
-            ([1.0, 10.0, 10.0], [0, 1]),
-            ([10.0, 1.0, 10.0], [0, 2]),
-            ([10.0, 10.0, 1.0], [0, 3]),
-            ([4.0, 4.0, 4.0], [0, 4]),
-        ]
-        weighted = {name: [front[3]] for name in ("fragile_medical", "mixed_cargo")}
-        rows = tier2_vs_weighted(front, weighted)
-        self.assertEqual({r["preset"] for r in rows}, set(weighted))
-        self.assertTrue(all(r["weighted_on_front"] for r in rows))
-        self.assertTrue(all(r["same_path"] == (r["objective_gap"] == 0.0) for r in rows))
 
 
 if __name__ == "__main__":

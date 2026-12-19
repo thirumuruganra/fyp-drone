@@ -5,13 +5,13 @@ Outputs:
   outputs/benchmarks/benchmark_metrics.csv     one row per scenario x method
   outputs/benchmarks/mopso_runs.csv            MOPSO scored per run (same reference)
   outputs/benchmarks/mopso_run_summary.csv     MOPSO mean / std / min / max per scenario
-  outputs/benchmarks/coverage.csv              Zitzler C(A, B), NAMOA* vs MOPSO
+  outputs/benchmarks/coverage.csv              Zitzler C(A, B), NAMOA* vs both MOPSOs
   outputs/benchmarks/benchmark_metrics.json
   outputs/benchmarks/tier2_evidence.csv
-  outputs/benchmarks/tier2_vs_weighted.csv
   outputs/benchmarks/*.png
 
-The method suite (run_method_suite) is shared with run_real_benchmarks.py.
+Methods: NAMOA* (ours), EMOA*, LTMOA*, T-MDA (exact), Tuned MOPSO and pymoo's MOPSO-CD
+(approximate, repeated runs). The method suite (run_method_suite) is shared with run_real_benchmarks.py.
 """
 
 from __future__ import annotations
@@ -30,14 +30,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import config as cfg
 from module1_graph_builder import AirspaceGraphBuilder
 from module2_tier1_moastar import TierOneEngine
-from module3_baselines import (
-    mopso_baseline,
-    objective_scales_from_extremes,
-    single_objective_astar,
-    weighted_sum_astar,
-)
+from module3_baselines import emoa_star, ltmoa_star, mopso_baseline, pymoo_mopso, tmda
 from module4_tier2_payload import PAYLOAD_PRESETS, PRESET_COLOURS, TierTwoSelector
 from module5_evaluation import (
     coverage_rows,
@@ -48,7 +44,6 @@ from module5_evaluation import (
     summarize_runs,
     tier2_evidence,
     tier2_sweep,
-    tier2_vs_weighted,
     write_csv,
     write_json,
 )
@@ -66,10 +61,17 @@ SCENARIOS = [
     {"name": "S3_500_d40", "nodes": 500, "density": 0.40, "seed": 303, "max_explored": 260_000},
 ]
 
-MOPSO = "mopso_pooled"       # all MOPSO runs pooled into one archive (front-quality upper bound)
-FRONT_STYLES = {"namoa": ("o", "#1f77b4", 18), MOPSO: ("x", "#d62728", 22),
-                "astar_distance": ("^", "#2ca02c", 60), "astar_energy": ("v", "#9467bd", 60),
-                "astar_risk": ("D", "#ff7f0e", 50)}
+EXACT = ("namoa", "emoa", "ltmoa", "tmda")
+MOPSOS = ("tuned_mopso", "pymoo_mopso")
+POOLED = tuple(f"{m}_pooled" for m in MOPSOS)   # all runs of one MOPSO in one archive (upper bound)
+METHODS = EXACT + POOLED
+METHOD_LABELS = {"namoa": "NAMOA* (ours)", "emoa": "EMOA*", "ltmoa": "LTMOA*", "tmda": "T-MDA",
+                 "tuned_mopso": "Tuned MOPSO", "pymoo_mopso": "MOPSO (pymoo)",
+                 "tuned_mopso_pooled": "Tuned MOPSO, runs pooled",
+                 "pymoo_mopso_pooled": "MOPSO (pymoo), runs pooled"}
+# front scatter plots: the other exact planners give the NAMOA* points, so they are not drawn
+FRONT_STYLES = {"namoa": ("o", "#1f77b4", 18), "tuned_mopso_pooled": ("x", "#d62728", 22),
+                "pymoo_mopso_pooled": ("+", "#2ca02c", 30)}
 OBJECTIVE_LABELS = ["Distance (km)", "Energy (proxy)", "Risk exposure"]
 
 
@@ -89,28 +91,14 @@ def run_namoa(G, source, target, max_explored: int):
     return routes, time.perf_counter() - t0, engine.diagnostics()
 
 
-def weighted_preset_results(G, source, target, front) -> dict:
-    """Weighted-sum A* per payload preset, with the same (priority-sharpened) weights as Tier 2."""
-    scales = objective_scales_from_extremes(G, source, target)
-    selector = TierTwoSelector(front)
-    out = {}
-    for preset_name, tags in PAYLOAD_PRESETS.items():
-        wr, wd, we = selector._derive_amplified_weights(tags["F"], tags["W"], tags["U"], tags["P"])
-        out[preset_name] = weighted_sum_astar(
-            G, source, target, {"distance": wd, "energy": we, "risk": wr},
-            method_name=f"astar_weighted_{preset_name}", scales=scales)
-    return out
-
-
 def run_method_suite(G, source, target, *, max_explored: int, mopso_repetitions: int,
                      swarm_size: int, iterations: int, archive_size: int, seed: int,
                      workers: int = 1) -> dict:
     """
-    NAMOA*, A* per objective, weighted-sum A* per payload preset and repeated MOPSO
-    on one source/target pair.
+    NAMOA*, EMOA*, LTMOA*, T-MDA and repeated runs of both MOPSOs on one source/target pair.
 
-    Returns {"method_routes", "runtimes", "diagnostics", "mopso_runs",
-    "mopso_run_times", "weighted_by_preset"}.  method_routes[MOPSO] pools every run.
+    Returns {"method_routes", "runtimes", "diagnostics", "mopso_runs", "mopso_run_times"};
+    the last two map each MOPSO to its runs, method_routes["<mopso>_pooled"] pools them.
     workers > 1 runs the MOPSO repetitions in parallel processes (same seeds, same result).
     """
     method_routes: dict = {}
@@ -122,34 +110,30 @@ def run_method_suite(G, source, target, *, max_explored: int, mopso_repetitions:
     runtimes["namoa"] = namoa_runtime
     diagnostics["namoa"] = namoa_diag
 
-    for objective in ("distance", "energy", "risk"):
-        result = single_objective_astar(G, source, target, objective)
+    for planner in (emoa_star, ltmoa_star, tmda):
+        result = planner(G, source, target, max_explored=max_explored)
         method_routes[result.method] = result.routes
         runtimes[result.method] = result.runtime_s
-        diagnostics[result.method] = {"expanded": "", "truncated": False}
-
-    weighted_by_preset = {}
-    if namoa_routes:
-        for preset_name, result in weighted_preset_results(G, source, target, namoa_routes).items():
-            method_routes[result.method] = result.routes
-            runtimes[result.method] = result.runtime_s
-            diagnostics[result.method] = {"expanded": "", "truncated": False}
-            weighted_by_preset[preset_name] = result.routes
+        diagnostics[result.method] = result.metadata
 
     kwargs = dict(swarm_size=swarm_size, iterations=iterations, archive_size=archive_size)
-    if workers > 1 and mopso_repetitions > 1:
-        with ProcessPoolExecutor(max_workers=min(workers, mopso_repetitions)) as pool:
-            futures = [pool.submit(mopso_baseline, G, source, target, seed=seed + rep, **kwargs)
-                       for rep in range(mopso_repetitions)]
+    runners = {"tuned_mopso": (mopso_baseline, dict(kwargs, guide_prob=cfg.MOPSO_GUIDE_PROB)),
+               "pymoo_mopso": (pymoo_mopso, kwargs)}
+    jobs = [(m, seed + rep) for m in MOPSOS for rep in range(mopso_repetitions)]
+    if workers > 1 and len(jobs) > 1:
+        with ProcessPoolExecutor(max_workers=min(workers, len(jobs))) as pool:
+            futures = [pool.submit(runners[m][0], G, source, target, seed=sd, **runners[m][1])
+                       for m, sd in jobs]
             results = [f.result() for f in futures]
     else:
-        results = [mopso_baseline(G, source, target, seed=seed + rep, **kwargs)
-                   for rep in range(mopso_repetitions)]
-    mopso_runs = [r.routes for r in results]
-    mopso_times = [r.runtime_s for r in results]
-    method_routes[MOPSO] = [route for run in mopso_runs for route in run]
-    runtimes[MOPSO] = float(np.mean(mopso_times)) if mopso_times else 0.0
-    diagnostics[MOPSO] = {"expanded": "", "truncated": False}
+        results = [runners[m][0](G, source, target, seed=sd, **runners[m][1]) for m, sd in jobs]
+    mopso_runs, mopso_times = {}, {}
+    for m in MOPSOS:
+        mine = [r for r in results if r.method == m]
+        mopso_runs[m] = [r.routes for r in mine]
+        mopso_times[m] = [r.runtime_s for r in mine]
+        method_routes[f"{m}_pooled"] = [route for run in mopso_runs[m] for route in run]
+        runtimes[f"{m}_pooled"] = float(np.mean(mopso_times[m])) if mine else 0.0
 
     return {
         "method_routes": method_routes,
@@ -157,7 +141,6 @@ def run_method_suite(G, source, target, *, max_explored: int, mopso_repetitions:
         "diagnostics": diagnostics,
         "mopso_runs": mopso_runs,
         "mopso_run_times": mopso_times,
-        "weighted_by_preset": weighted_by_preset,
     }
 
 
@@ -169,19 +152,17 @@ def evaluate_suite(suite: dict, labels: dict) -> dict:
         diag = suite["diagnostics"].get(row["method"], {})
         row.update(labels, expanded=diag.get("expanded", ""), truncated=diag.get("truncated", False))
 
-    run_rows = evaluate_runs(method_routes, {"mopso": suite["mopso_runs"]},
-                             {"mopso": suite["mopso_run_times"]})
+    run_rows = evaluate_runs(method_routes, suite["mopso_runs"], suite["mopso_run_times"])
     for row in run_rows:
         row.update(labels)
     run_summary = summarize_runs(run_rows, ("method",) + tuple(labels))
-    coverage = [dict(r, **labels) for r in coverage_rows(method_routes, ("namoa", MOPSO))]
+    coverage = [dict(r, **labels) for r in coverage_rows(method_routes, ("namoa",) + POOLED)]
 
-    tier2_rows, sweep_rows, vs_weighted, shares = [], [], [], []
+    tier2_rows, sweep_rows, shares = [], [], []
     front = method_routes["namoa"]
     if front:
         tier2_rows = [dict(r, **labels) for r in tier2_evidence(front)]
         sweep_rows = [dict(r, **labels) for r in tier2_sweep(front)]
-        vs_weighted = [dict(r, **labels) for r in tier2_vs_weighted(front, suite["weighted_by_preset"])]
     return {
         "metrics": rows,
         "reference": ref_meta,
@@ -190,7 +171,6 @@ def evaluate_suite(suite: dict, labels: dict) -> dict:
         "coverage": coverage,
         "tier2": tier2_rows,
         "sweep": sweep_rows,
-        "tier2_vs_weighted": vs_weighted,
         "risk_shares": shares,
     }
 
@@ -207,11 +187,10 @@ def preset_share_routes(front, prefix: str) -> list:
 
 def plot_metric_bars(rows: list[dict], out_dir: Path, run_summary: list[dict] | None = None,
                      scenario_key: str = "scenario", prefix: str = "benchmark") -> None:
-    """Grouped bars per scenario x method; MOPSO per-run mean +- std drawn as its own bar."""
-    summary = {r[scenario_key]: r for r in (run_summary or [])}
-    methods = sorted({row["method"] for row in rows})
-    if summary:
-        methods.append("mopso_run_mean")
+    """Grouped bars per scenario x method; per-run mean +- std of each MOPSO drawn as its own bar."""
+    summary = {(r[scenario_key], r["method"]): r for r in (run_summary or [])}
+    present = {row["method"] for row in rows} | {method for _, method in summary}
+    methods = [m for m in METHODS + MOPSOS if m in present]
     scenarios = list(dict.fromkeys(row[scenario_key] for row in rows))
     metrics = [
         ("runtime_s", "Runtime (s)", "runtime"),
@@ -231,8 +210,8 @@ def plot_metric_bars(rows: list[dict], out_dir: Path, run_summary: list[dict] | 
         for idx, method in enumerate(methods):
             vals, errs = [], []
             for scenario in scenarios:
-                if method == "mopso_run_mean":
-                    s = summary.get(scenario, {})
+                if method in MOPSOS:
+                    s = summary.get((scenario, method), {})
                     vals.append(s.get(f"{metric}_mean", np.nan))
                     errs.append(s.get(f"{metric}_std", 0.0))
                     continue
@@ -240,8 +219,9 @@ def plot_metric_bars(rows: list[dict], out_dir: Path, run_summary: list[dict] | 
                               if row[scenario_key] == scenario and row["method"] == method), None)
                 vals.append(match[metric] if match else np.nan)
                 errs.append(0.0)
-            ax.bar(x + (idx - (len(methods) - 1) / 2) * width, vals, width, label=method,
-                   yerr=errs if method == "mopso_run_mean" else None, capsize=2)
+            ax.bar(x + (idx - (len(methods) - 1) / 2) * width, vals, width,
+                   label=METHOD_LABELS[method] + (", one run" if method in MOPSOS else ""),
+                   yerr=errs if method in MOPSOS else None, capsize=2)
         if metric == "runtime_s":
             ax.set_yscale("log")
         ax.set_title(title, fontweight="bold")
@@ -274,7 +254,7 @@ def plot_fronts_2d(fronts: dict, labels: list[str], out: Path) -> None:
                 arr = np.array(pts)
                 marker, colour, size = FRONT_STYLES[method]
                 ax.scatter(arr[:, i], arr[:, j], marker=marker, color=colour, s=size, alpha=0.7,
-                           label=method)
+                           label=METHOD_LABELS[method])
             ax.set_xlabel(OBJECTIVE_LABELS[i], fontsize=8)
             ax.set_ylabel(OBJECTIVE_LABELS[j], fontsize=8)
             ax.grid(True, linestyle="--", alpha=0.35)
@@ -287,7 +267,7 @@ def plot_fronts_2d(fronts: dict, labels: list[str], out: Path) -> None:
 
 
 def plot_fronts_3d(fronts: dict, labels: list[str], out: Path, title: str) -> None:
-    """3-D objective space per scenario/area: NAMOA* front vs MOPSO archive vs single-objective A*."""
+    """3-D objective space per scenario/area: NAMOA* front vs both MOPSO archives."""
     labels = [l for l in labels if l in fronts]
     if not labels:
         return
@@ -304,7 +284,7 @@ def plot_fronts_3d(fronts: dict, labels: list[str], out: Path, title: str) -> No
             arr = np.array(pts)
             marker, colour, size = FRONT_STYLES[method]
             ax.scatter(arr[:, 0], arr[:, 1], arr[:, 2], marker=marker, color=colour, s=size,
-                       alpha=0.75, depthshade=False, label=method)
+                       alpha=0.75, depthshade=False, label=METHOD_LABELS[method])
         ax.set_xlabel(OBJECTIVE_LABELS[0], fontsize=7, labelpad=2)
         ax.set_ylabel(OBJECTIVE_LABELS[1], fontsize=7, labelpad=2)
         ax.set_zlabel(OBJECTIVE_LABELS[2], fontsize=7, labelpad=6)
@@ -446,7 +426,7 @@ def run_benchmarks(args):
     out_dir.mkdir(parents=True, exist_ok=True)
 
     tables = {k: [] for k in ("metrics", "mopso_runs", "mopso_summary", "coverage", "tier2",
-                              "sweep", "tier2_vs_weighted", "risk_shares")}
+                              "sweep", "risk_shares")}
     metadata = {"scenarios": [], "configuration": vars(args)}
     fronts: dict = {}
     panels: list = []
@@ -495,7 +475,6 @@ def run_benchmarks(args):
     write_csv(out_dir / "coverage.csv", tables["coverage"])
     write_csv(out_dir / "tier2_evidence.csv", tables["tier2"])
     write_csv(out_dir / "tier2_sweep.csv", tables["sweep"])
-    write_csv(out_dir / "tier2_vs_weighted.csv", tables["tier2_vs_weighted"])
     write_csv(out_dir / "risk_component_shares.csv", tables["risk_shares"])
     write_csv(out_dir / "tier2_monotonicity_violations.csv", violations)
     sweep_rows = tables["sweep"]
@@ -505,7 +484,6 @@ def run_benchmarks(args):
         "mopso_run_summary": tables["mopso_summary"],
         "coverage": tables["coverage"],
         "tier2_evidence": tables["tier2"],
-        "tier2_vs_weighted": tables["tier2_vs_weighted"],
         "tier2_sweep_summary": {
             "rows": len(sweep_rows),
             "distinct_selected_points": len({(r["scenario"], r["selected_index"]) for r in sweep_rows}),
@@ -541,7 +519,7 @@ def parse_args(argv=None):
     parser.add_argument("--mopso-repetitions", type=int, default=30)
     parser.add_argument("--swarm-size", type=int, default=100)
     parser.add_argument("--iterations", type=int, default=200)
-    parser.add_argument("--archive-size", type=int, default=100)
+    parser.add_argument("--archive-size", type=int, default=cfg.MOPSO_ARCHIVE_SIZE)
     parser.add_argument("--output-dir", default="outputs/benchmarks")
     parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1),
                         help="parallel processes for the MOPSO repetitions (1 = serial)")

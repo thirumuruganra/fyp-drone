@@ -23,8 +23,8 @@ import time
 
 import numpy as np
 
-from module2_tier1_moastar import pareto_dominates, update_pareto_front, weakly_dominates
-from module3_baselines import route_cost
+from module2_tier1_moastar import pareto_dominates, update_pareto_front
+from module3_baselines import nondominated_routes, route_cost
 from module4_tier2_payload import PAYLOAD_PRESETS, TierTwoSelector
 
 
@@ -35,24 +35,6 @@ def ensure_finite(points: np.ndarray) -> np.ndarray:
     if not np.isfinite(arr).all():
         raise ValueError("Objective matrix contains NaN or Inf.")
     return arr
-
-
-def nondominated_routes(routes: list[tuple[list[float], list]],
-                        tol: float = 1e-9) -> list[tuple[list[float], list]]:
-    """
-    Non-dominated, de-duplicated routes.  Dominance is tested within `tol`, so a
-    route that ties another up to float noise (costs summed in another order,
-    e.g. MOPSO re-costing vs NAMOA labels) cannot survive next to a route that
-    beats it in the other objectives.
-    """
-    front: list[tuple[list[float], list]] = []
-    for costs, path in routes:
-        cost_vec = [float(x) for x in costs]
-        if any(weakly_dominates(g, cost_vec, tol) for g, _ in front):
-            continue                                   # dominated or duplicate
-        front = [(g, p) for g, p in front if not weakly_dominates(cost_vec, g, tol)]
-        front.append((cost_vec, list(path)))
-    return front
 
 
 def nondominated_points(points: np.ndarray) -> np.ndarray:
@@ -71,8 +53,9 @@ def normalization_bounds(reference_front: np.ndarray) -> tuple[np.ndarray, np.nd
     ref = ensure_finite(reference_front)
     ideal = ref.min(axis=0)
     nadir = ref.max(axis=0)
-    span = np.maximum(nadir - ideal, 1e-12)
-    return ideal, ideal + span
+    span = nadir - ideal
+    # one-route front (or a constant objective): a ~0 span would blow float noise up to a miss
+    return ideal, ideal + np.where(span > 1e-9, span, 1.0)
 
 
 def normalize(points: np.ndarray, ideal: np.ndarray, nadir: np.ndarray) -> np.ndarray:
@@ -399,50 +382,16 @@ def front_robustness(
     }
 
 
-def tier2_vs_weighted(
-    pareto_front: list[tuple[list[float], list]],
-    weighted_routes: dict[str, list[tuple[list[float], list]]],
-) -> list[dict]:
-    """
-    Tier 2 pick vs a weighted-sum A* re-search with the same preset weights.
-
-    weighted_routes maps preset name -> that preset's weighted-sum A* routes.
-    The gap is measured in the front's own normalized objective space.
-    """
-    selector = TierTwoSelector(pareto_front)
-    costs = selector.costs
-    ideal, nadir = normalization_bounds(costs)
-    rows = []
-    for name, tags in PAYLOAD_PRESETS.items():
-        routes = weighted_routes.get(name)
-        if not routes:
-            continue
-        selected, *_ = selector.select(tags["F"], tags["W"], tags["U"], tags["P"])
-        w_cost, w_path = routes[0]
-        t2_norm = normalize(np.array([selected[0]]), ideal, nadir)[0]
-        w_norm = normalize(np.array([w_cost]), ideal, nadir)[0]
-        rows.append({
-            "preset": name,
-            "same_path": list(selected[1]) == list(w_path),
-            "objective_gap": float(np.linalg.norm(t2_norm - w_norm)),
-            "weighted_on_front": bool(np.any(np.all(np.isclose(costs, w_cost, atol=1e-6), axis=1))),
-            "weighted_dominated_by_front": any(pareto_dominates(c.tolist(), list(w_cost)) for c in costs),
-        })
-    return rows
-
-
-def amortization_rows(t_tier1: float, t_tier2: float, t_weighted: float, t_mopso: float,
+def amortization_rows(t_tier1: float, t_tier2: float, t_per_mission: dict[str, float],
                       n_max: int = 100) -> list[dict]:
     """
     Cumulative planning time for n missions on one origin-destination pair:
-    two-tier = one Tier 1 front + n Tier 2 picks; weighted-sum A* and MOPSO
-    re-search once per mission.
+    two-tier = one Tier 1 front + n Tier 2 picks; every method in t_per_mission
+    (name -> seconds) searches again once per mission.
     """
     return [
-        {"missions": n,
-         "two_tier_s": t_tier1 + n * t_tier2,
-         "weighted_astar_s": n * t_weighted,
-         "mopso_s": n * t_mopso}
+        {"missions": n, "two_tier_s": t_tier1 + n * t_tier2,
+         **{f"{name}_s": n * t for name, t in t_per_mission.items()}}
         for n in range(1, n_max + 1)
     ]
 

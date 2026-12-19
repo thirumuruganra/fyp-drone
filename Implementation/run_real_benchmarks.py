@@ -1,8 +1,8 @@
 """
 run_real_benchmarks.py — Module 5 benchmark on lattices of real Chennai areas.
 ===============================================================================
-Same method suite as run_benchmarks.py (NAMOA*, A* per objective, weighted-sum A*
-per payload preset, repeated MOPSO), but every graph is a 200 m lattice built from
+Same method suite as run_benchmarks.py (NAMOA*, EMOA*, LTMOA*, T-MDA, repeated Tuned
+MOPSO and pymoo MOPSO-CD), but every graph is a 200 m lattice built from
 the cached OSM layers (buildings, restricted zones, water, land use) and DEM of one
 area in config.BENCHMARK_AREAS.
 
@@ -21,10 +21,9 @@ OUTPUT (outputs/benchmarks_real/):
   cases/<case>.json            one file per case (resume cache, git-ignored)
   real_metrics.csv             case x method front quality
   real_mopso_runs.csv          MOPSO per run, real_mopso_summary.csv mean / std
-  real_coverage.csv            Zitzler C(NAMOA*, MOPSO) and back
+  real_coverage.csv            Zitzler C(NAMOA*, each MOPSO) and back
   real_tier2_evidence.csv      presets, ranks, alignment vs other pickers
   real_tier2_sweep.csv         225 tags per case (path column dropped)
-  real_tier2_vs_weighted.csv   Tier 2 pick vs weighted-sum A* re-search
   real_monotonicity.csv        tag-monotonicity violations, per case
   real_robustness.csv          calm front under wind
   real_amortization.csv        cumulative planning time vs missions
@@ -67,30 +66,26 @@ from module5_evaluation import (
     amortization_rows,
     area_profile,
     front_robustness,
-    metric_row,
     monotonicity_violations,
-    reference_context,
     risk_component_shares,
     summarize_runs,
     tier2_evidence,
     tier2_sweep,
-    tier2_vs_weighted,
     write_csv,
     write_json,
 )
 from run_ablation import draw_edge_map
-from run_benchmarks import (MOPSO, draw_terrain_panel, evaluate_suite, finish_terrain_figure,
+from run_benchmarks import (EXACT, FRONT_STYLES, METHOD_LABELS, METHODS, MOPSOS, draw_terrain_panel, evaluate_suite, finish_terrain_figure,
                             plot_fronts_2d, plot_fronts_3d, plot_metric_bars, run_method_suite,
-                            terrain_figure, weighted_preset_results)
+                            terrain_figure)
 from run_demo_osm import load_environment
 
 SCALING_WIND = "sw_monsoon"
 # Tier 2 weight formula id stored per case; a cached case with another id gets its
 # Tier 2-dependent parts recomputed (refresh_tier2) instead of a full re-run.
 TIER2_FORMULA = f"priority_sharpen_gamma_{cfg.PRIORITY_SHARPEN_GAMMA}"
-TABLES = ("metrics", "mopso_runs", "coverage", "tier2", "sweep", "tier2_vs_weighted",
+TABLES = ("metrics", "mopso_runs", "coverage", "tier2", "sweep",
           "risk_shares", "timing")
-PLOT_METHODS = ("namoa", MOPSO, "astar_distance", "astar_energy", "astar_risk")
 PICKERS = ("payload_alignment", "knee_alignment", "crowding_alignment", "fixed_equal_alignment",
            "astar_shortest_alignment")
 
@@ -237,13 +232,11 @@ def run_case(G, area, box_m, wind, od, pair, args, cases_dir: Path) -> dict:
             if case.get("tier2_formula") == TIER2_FORMULA:
                 print(f"[Real] {key}: cached")
                 return case
-            if refresh_tier2(case, G):
-                write_json(path, case)
-                print(f"[Real] {key}: cached, Tier 2 tables refreshed ({TIER2_FORMULA})")
-                return case
-            print(f"[Real] {key}: new weighted routes change the reference front, re-running")
-        else:
-            print(f"[Real] {key}: cached with other settings or OD pair, re-running")
+            refresh_tier2(case, G)
+            write_json(path, case)
+            print(f"[Real] {key}: cached, Tier 2 tables refreshed ({TIER2_FORMULA})")
+            return case
+        print(f"[Real] {key}: cached with other settings or OD pair, re-running")
 
     source, target, od_m = pair
     print(f"\n[Real] {key} | {G.number_of_nodes()} nodes | {source} -> {target} ({od_m:.0f} m)")
@@ -264,15 +257,11 @@ def run_case(G, area, box_m, wind, od, pair, args, cases_dir: Path) -> dict:
         picks, result["risk_shares"] = _preset_picks(G, front, labels)
 
     runtimes = suite["runtimes"]
-    weighted = [t for m, t in runtimes.items() if m.startswith("astar_weighted_")]
     latencies = [r["selection_latency_ms"] for r in result["sweep"]]
     t_tier2 = float(np.median(latencies)) / 1000.0 if latencies else 0.0
-    t_mopso = float(np.mean(suite["mopso_run_times"])) if suite["mopso_run_times"] else 0.0
     timing = dict(labels, t_tier1_s=runtimes["namoa"], t_tier2_s=t_tier2,
-                  t_weighted_astar_s=float(np.mean(weighted)) if weighted else 0.0,
-                  t_mopso_run_s=t_mopso,
-                  breakeven_missions_vs_mopso=(runtimes["namoa"] / (t_mopso - t_tier2)
-                                               if t_mopso > t_tier2 else None),
+                  **{f"t_{m}_s": runtimes[m] for m in EXACT[1:]},
+                  **{f"t_{m}_run_s": runtimes[f"{m}_pooled"] for m in MOPSOS},
                   front_min_distance=min((g[0] for g, _ in front), default=None),
                   front_min_energy=min((g[1] for g, _ in front), default=None),
                   front_min_risk=min((g[2] for g, _ in front), default=None),
@@ -287,7 +276,7 @@ def run_case(G, area, box_m, wind, od, pair, args, cases_dir: Path) -> dict:
         "source": int(source), "target": int(target),
         "namoa_front": _jsonable_front(front),
         "fronts": {m: [list(map(float, g)) for g, _ in suite["method_routes"][m]]
-                   for m in PLOT_METHODS if m in suite["method_routes"]},
+                   for m in FRONT_STYLES},
         "picks": picks,
         "reference": result["reference"],
         "namoa_diagnostics": suite["diagnostics"]["namoa"],
@@ -297,7 +286,6 @@ def run_case(G, area, box_m, wind, od, pair, args, cases_dir: Path) -> dict:
             "coverage": result["coverage"],
             "tier2": result["tier2"],
             "sweep": result["sweep"],
-            "tier2_vs_weighted": result["tier2_vs_weighted"],
             "risk_shares": result["risk_shares"],
             "timing": [timing],
         },
@@ -317,60 +305,31 @@ def _preset_picks(G, front, labels: dict) -> tuple[dict, list]:
     return picks, [dict(r, **labels) for r in risk_component_shares(G, share_routes)]
 
 
-def refresh_tier2(case: dict, G) -> bool:
+def refresh_tier2(case: dict, G) -> None:
     """
     Recompute the Tier 2-dependent parts of a cached case from its stored NAMOA* front:
-    weighted-sum A* rows, Tier 2 evidence / sweep / vs-weighted, preset picks, risk
-    shares, Tier 2 timing.  NAMOA* and MOPSO results are kept (they do not depend on
-    Tier 2).  Returns False if the new weighted routes would change the reference
-    front — then every metric row would move and the caller re-runs the case.
+    Tier 2 evidence / sweep, preset picks, risk shares, Tier 2 timing.  Planner results
+    are kept (they do not depend on Tier 2).
     """
-    labels = case["labels"]
+    case["tier2_formula"] = TIER2_FORMULA
+    labels, tables = case["labels"], case["tables"]
     front = _front_from_json(case["namoa_front"])
     if not front:
-        case["tier2_formula"] = TIER2_FORMULA
-        return True
-    weighted = weighted_preset_results(G, case["source"], case["target"], front)
-    routes = {m: [(g, []) for g in pts] for m, pts in case["fronts"].items()}
-    routes.update({r.method: r.routes for r in weighted.values()})
-    ctx = reference_context(routes)
-    ref = case["reference"]
-    if (len(ctx["reference_front"]) != ref["reference_front_size"]
-            or not np.allclose(ctx["ideal"], ref["ideal"]) or not np.allclose(ctx["nadir"], ref["nadir"])):
-        return False
-
-    tables = case["tables"]
-    new_rows = {}
-    for r in weighted.values():
-        row = {"method": r.method, "runtime_s": float(r.runtime_s)}
-        row.update(metric_row(r.routes, ctx))
-        row.update(labels, expanded="", truncated=False)
-        new_rows[r.method] = row
-    tables["metrics"] = [new_rows.pop(r["method"], r) for r in tables["metrics"]] + list(new_rows.values())
-
+        return
     tables["tier2"] = [dict(r, **labels) for r in tier2_evidence(front)]
     tables["sweep"] = [dict(r, **labels) for r in tier2_sweep(front)]
     for row in tables["sweep"]:
         row.pop("path", None)
-    tables["tier2_vs_weighted"] = [dict(r, **labels) for r in
-                                   tier2_vs_weighted(front, {p: r.routes for p, r in weighted.items()})]
     case["picks"], tables["risk_shares"] = _preset_picks(G, front, labels)
-
-    timing = tables["timing"][0]
-    t_tier2 = float(np.median([r["selection_latency_ms"] for r in tables["sweep"]])) / 1000.0
-    t_mopso = timing["t_mopso_run_s"]
-    timing.update(t_tier2_s=t_tier2,
-                  t_weighted_astar_s=float(np.mean([r.runtime_s for r in weighted.values()])),
-                  breakeven_missions_vs_mopso=(timing["t_tier1_s"] / (t_mopso - t_tier2)
-                                               if t_mopso > t_tier2 else None))
-    case["tier2_formula"] = TIER2_FORMULA
-    return True
+    tables["timing"][0]["t_tier2_s"] = float(
+        np.median([r["selection_latency_ms"] for r in tables["sweep"]])) / 1000.0
 
 
 def suite_settings(args) -> dict:
     return {"mopso_repetitions": args.mopso_repetitions, "swarm_size": args.swarm_size,
             "iterations": args.iterations, "archive_size": args.archive_size,
-            "max_explored": args.max_explored, "seed": args.seed, "spacing_m": args.spacing_m}
+            "max_explored": args.max_explored, "seed": args.seed, "spacing_m": args.spacing_m,
+            "guide_prob": cfg.MOPSO_GUIDE_PROB, "methods": list(METHODS)}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -474,26 +433,34 @@ def key_numbers(tables: dict, robustness: list, violations: list) -> dict:
     namoa_ge_runs = sum(
         1 for case, rows in runs.items() if case in by_case and "namoa" in by_case[case]
         and all(by_case[case]["namoa"]["hypervolume"] >= r["hypervolume"] - 1e-12 for r in rows))
+    exact_agree = sum(1 for rows in by_case.values()
+                      if len({rows[m]["front_size"] for m in EXACT}) == 1
+                      and all(rows[m]["reference_share"] == rows["namoa"]["reference_share"]
+                              for m in EXACT))
+    main_runs = {m: [r for r in tables["mopso_runs"] if r["method"] == m and r["od"] != "far"]
+                 for m in MOPSOS}
     tier2 = tables["tier2"]
     timing = tables["timing"]
     return {
         "cases": len(by_case),
         "cases_with_runs": len(runs),
         "namoa_truncated_cases": sum(1 for t in timing if t["truncated"]),
+        "exact_planners_agree_cases": exact_agree,
         "namoa_hv_ge_every_mopso_run": namoa_ge_runs,
         "namoa_hv_ratio_mean": _mean(r["hv_ratio"] for r in main if r["method"] == "namoa"),
-        "mopso_pooled_hv_ratio_mean": _mean(r["hv_ratio"] for r in main if r["method"] == MOPSO),
-        "mopso_run_hv_ratio_mean": _mean(r["hv_ratio"] for r in tables["mopso_runs"] if r["od"] != "far"),
-        "mopso_run_igd_plus_mean": _mean(r["igd_plus"] for r in tables["mopso_runs"] if r["od"] != "far"),
+        **{f"{m}_pooled_hv_ratio_mean": _mean(r["hv_ratio"] for r in main
+                                              if r["method"] == f"{m}_pooled") for m in MOPSOS},
+        **{f"{m}_run_{k}_mean": _mean(r[k] for r in main_runs[m])
+           for m in MOPSOS for k in ("hv_ratio", "igd_plus", "reference_share")},
+        **{f"{m}_runtime_s_median": _median(r["runtime_s"] for r in main if r["method"] == m)
+           for m in EXACT},
+        **{f"{m}_run_runtime_s_median": _median(r["runtime_s"] for r in main_runs[m]) for m in MOPSOS},
         "namoa_front_size_median": _median(r["front_size"] for r in main if r["method"] == "namoa"),
         "tier2_non_extreme_share": _mean(r["point_type"] == "non-extreme" for r in tier2),
         "tier2_distinct_routes_mean": _mean(r["unique_routes_across_presets"] for r in tier2),
         "tier2_latency_ms_median": _median(r["selection_latency_ms"] for r in tables["sweep"]),
-        "tier2_same_as_weighted_share": _mean(r["same_path"] for r in tables["tier2_vs_weighted"]),
         "monotonicity_violations": len(violations),
         "robustness_still_nondominated_mean": _mean(r["still_nondominated"] for r in robustness),
-        "breakeven_missions_vs_mopso_median": _median(
-            t["breakeven_missions_vs_mopso"] for t in timing if t["breakeven_missions_vs_mopso"] is not None),
     }
 
 
@@ -539,8 +506,8 @@ def run_real_benchmarks(args):
     main_timing = [t for t in tables["timing"] if t["od"] != "far"]
     amortization = amortization_rows(
         _median(t["t_tier1_s"] for t in main_timing), _median(t["t_tier2_s"] for t in main_timing),
-        _median(t["t_weighted_astar_s"] for t in main_timing),
-        _median(t["t_mopso_run_s"] for t in main_timing), n_max=args.amortization_missions)
+        {m: _median(t[f"t_{m}_run_s"] for t in main_timing) for m in MOPSOS},
+        n_max=args.amortization_missions)
 
     write_csv(out_dir / "real_metrics.csv", tables["metrics"])
     write_csv(out_dir / "real_mopso_runs.csv", tables["mopso_runs"])
@@ -548,7 +515,6 @@ def run_real_benchmarks(args):
     write_csv(out_dir / "real_coverage.csv", tables["coverage"])
     write_csv(out_dir / "real_tier2_evidence.csv", tables["tier2"])
     write_csv(out_dir / "real_tier2_sweep.csv", tables["sweep"])
-    write_csv(out_dir / "real_tier2_vs_weighted.csv", tables["tier2_vs_weighted"])
     write_csv(out_dir / "real_risk_shares.csv", tables["risk_shares"])
     write_csv(out_dir / "real_timing.csv", tables["timing"])
     write_csv(out_dir / "real_monotonicity.csv", violations)
@@ -628,17 +594,17 @@ def make_plots(data: dict, out_dir: Path, maps) -> None:
 
 
 def plot_area_metrics(rows, run_rows, out_dir: Path) -> None:
-    """Grouped bars per area (mean over OD pairs and winds); MOPSO per-run mean +- std."""
+    """Grouped bars per area (mean over OD pairs and winds); per-run mean +- std of each MOPSO."""
     agg = []
     for area in dict.fromkeys(r["area"] for r in rows):
-        for method in PLOT_METHODS:
+        for method in METHODS:
             sel = [r for r in rows if r["area"] == area and r["method"] == method]
             if sel:
                 agg.append({"area": area, "method": method,
                             **{m: _mean(r[m] for r in sel) for m in
                                ("runtime_s", "front_size", "hypervolume", "igd", "igd_plus",
                                 "epsilon_add", "spread_delta")}})
-    summary = summarize_runs(run_rows, ("area",))
+    summary = summarize_runs(run_rows, ("area", "method"))
     plot_metric_bars(agg, out_dir, summary, scenario_key="area", prefix="real")
 
 
@@ -647,15 +613,12 @@ def plot_scaling(metrics, run_rows, out: Path) -> None:
     if not far:
         return
     fig, ax = plt.subplots(figsize=(8, 5.5))
-    styles = {"namoa": ("o", "#1f77b4"), "astar_distance": ("^", "#2ca02c"),
-              "mopso_run": ("s", "#d62728")}
+    styles = {"namoa": ("o", "#1f77b4"), "emoa": ("^", "#9467bd"), "ltmoa": ("v", "#ff7f0e"),
+              "tmda": ("D", "#8c564b"), "tuned_mopso": ("s", "#d62728"), "pymoo_mopso": ("P", "#2ca02c")}
     for method, (marker, colour) in styles.items():
-        if method == "mopso_run":
-            pts = [(r["nodes"], r["runtime_s"]) for r in run_rows if r["od"] == "far"]
-            label = "MOPSO (one run)"
-        else:
-            pts = [(r["nodes"], r["runtime_s"]) for r in far if r["method"] == method]
-            label = method
+        rows = run_rows if method in MOPSOS else far
+        pts = [(r["nodes"], r["runtime_s"]) for r in rows if r["od"] == "far" and r["method"] == method]
+        label = METHOD_LABELS[method] + (" (one run)" if method in MOPSOS else "")
         if pts:
             x, y = zip(*pts)
             ax.scatter(x, y, marker=marker, color=colour, alpha=0.7, label=label, edgecolors="k",
@@ -782,8 +745,8 @@ def plot_amortization(rows, out: Path) -> None:
     n = [r["missions"] for r in rows]
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.plot(n, [r["two_tier_s"] for r in rows], label="Two-tier (Tier 1 once + Tier 2 per mission)")
-    ax.plot(n, [r["weighted_astar_s"] for r in rows], label="Weighted-sum A* per mission")
-    ax.plot(n, [r["mopso_s"] for r in rows], label="MOPSO per mission (one run)")
+    for m in MOPSOS:
+        ax.plot(n, [r[f"{m}_s"] for r in rows], label=f"{METHOD_LABELS[m]} per mission (one run)")
     ax.set_yscale("log")
     ax.set_xlabel("Missions on one origin-destination pair")
     ax.set_ylabel("Cumulative planning time (s)")
@@ -935,8 +898,8 @@ def parse_args(argv=None):
     p.add_argument("--mopso-repetitions", type=int, default=10)
     p.add_argument("--swarm-size", type=int, default=50)
     p.add_argument("--iterations", type=int, default=100)
-    p.add_argument("--archive-size", type=int, default=100)
-    p.add_argument("--report-scale", action="store_true", help="MOPSO 30 runs x 100 particles x 200 iterations")
+    p.add_argument("--archive-size", type=int, default=cfg.MOPSO_ARCHIVE_SIZE)
+    p.add_argument("--report-scale", action="store_true", help="each MOPSO 30 runs x 100 particles x 200 iterations")
     p.add_argument("--smoke", action="store_true", help="one area, 2 km box, two winds, tiny MOPSO")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1),

@@ -13,9 +13,9 @@ Implements Algorithm 1 (Section 3.2.5) as NAMOA* with label dominance:
   • Node-level dominance — a new label at v is dropped if any label already at v
     is ≤ it in every objective (equal vectors count as dominated: no duplicates);
     labels it dominates are marked dead and skipped when popped.
-  • Heuristic — h(v, t) = [h, h, 0] with h the great-circle distance to the
-    target.  Admissible: distance ≥ d_h and energy ≥ distance ≥ d_h on every edge,
-    and risk ≥ 0.  A label is pruned when the front weakly dominates g + h(v, t).
+  • Heuristic — h(v) = cheapest remaining distance, energy and risk from v to the
+    target, one backward Dijkstra per objective (ideal point).  Exact per objective,
+    so consistent.  A label is pruned when the front weakly dominates g + h(v).
   • Diagnostics — `truncated` (the max_explored cap was hit with live labels
     left, so the front may be incomplete), `expanded`, `generated`, `runtime_s`.
 
@@ -38,8 +38,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from collections import defaultdict
-
-from module1_graph_builder import haversine_km
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -70,14 +68,16 @@ def update_pareto_front(pareto_front: list, g_new: list, path_new: list) -> bool
     return True
 
 
-def heuristic_vector(G: nx.DiGraph, u, t) -> tuple:
-    """Admissible lower bound [h, h, 0] on the remaining [distance, energy, risk]; h = great-circle km."""
-    try:
-        d = haversine_km(G.nodes[u]["y"], G.nodes[u]["x"],
-                         G.nodes[t]["y"], G.nodes[t]["x"])
-        return (d, d, 0.0)
-    except (KeyError, TypeError):
-        return (0.0, 0.0, 0.0)
+def ideal_heuristic(G: nx.DiGraph, source, target) -> dict:
+    """node -> cheapest remaining (distance, energy, risk), one backward Dijkstra per objective."""
+    if source not in G or target not in G:
+        raise ValueError(f"Source {source} or target {target} not in graph.")
+    R = G.reverse(copy=False)
+    d, e, r = (nx.single_source_dijkstra_path_length(R, target, weight=k)
+               for k in ("distance", "energy", "risk"))
+    if source not in d:
+        raise ValueError(f"No path from {source} to {target}.")
+    return {v: (d[v], e[v], r[v]) for v in d}          # nodes that cannot reach the target are absent
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -185,12 +185,8 @@ class TierOneEngine:
         self.pareto_front = []
         self.truncated, self.expanded, self.generated = False, 0, 1
 
-        if s not in G or t not in G:
-            raise ValueError(f"Source {s} or target {t} not in graph.")
-        if not nx.has_path(G, s, t):
-            raise ValueError(f"No path from {s} to {t}.")
-
         t0 = time.perf_counter()
+        h = {v: np.array(x) for v, x in ideal_heuristic(G, s, t).items()}
         if s == t:                                            # trivial route
             self.pareto_front = [([0.0, 0.0, 0.0], [s])]
             self.runtime_s = time.perf_counter() - t0
@@ -200,12 +196,6 @@ class TierOneEngine:
         lab_node, lab_g, lab_parent, lab_dead = [s], [(0.0, 0.0, 0.0)], [-1], [False]
         at_node = defaultdict(list)               # node → ids of live non-dominated labels
         at_node[s].append(0)
-        h_cache: dict = {}
-
-        def h(v):
-            if v not in h_cache:
-                h_cache[v] = np.array(heuristic_vector(G, v, t))
-            return h_cache[v]
 
         front_ids: list = []                      # label ids of the current front
         front_arr = np.empty((0, 3))
@@ -217,7 +207,7 @@ class TierOneEngine:
             return float(np.linalg.norm(gh))
 
         seq = 0
-        open_set = [(f_scalar(h(s)), seq, 0)]
+        open_set = [(f_scalar(h[s]), seq, 0)]
 
         print(f"[Module 2] NAMOA* | source={s}, target={t} | "
               f"graph={G.number_of_nodes()} nodes, {G.number_of_edges()} edges")
@@ -226,7 +216,7 @@ class TierOneEngine:
             if self.expanded >= self.max_explored:
                 # Truncated only if some live label could still improve the front.
                 self.truncated = any(
-                    not lab_dead[lid] and not front_dominates(np.array(lab_g[lid]) + h(lab_node[lid]))
+                    not lab_dead[lid] and not front_dominates(np.array(lab_g[lid]) + h[lab_node[lid]])
                     for _, _, lid in open_set)
                 break
 
@@ -234,18 +224,20 @@ class TierOneEngine:
             if lab_dead[lid]:
                 continue
             u, g = lab_node[lid], lab_g[lid]
-            if front_dominates(np.array(g) + h(u)):          # prune on g + h
+            if front_dominates(np.array(g) + h[u]):          # prune on g + h
                 continue
             self.expanded += 1
 
             for v in G.successors(u):
+                if v not in h:                                # cannot reach the target
+                    continue
                 edge = G[u][v]
                 g_new = (g[0] + edge["distance"], g[1] + edge["energy"], g[2] + edge["risk"])
 
                 # Node-level dominance (equal vectors count as dominated).
                 if any(all(a <= b + tol for a, b in zip(lab_g[o], g_new)) for o in at_node[v]):
                     continue
-                gh_new = np.array(g_new) + h(v)
+                gh_new = np.array(g_new) + h[v]
                 if front_dominates(gh_new):
                     continue
 

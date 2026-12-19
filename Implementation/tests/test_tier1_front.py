@@ -13,7 +13,8 @@ import networkx as nx
 
 from env_data import WeatherSnapshot
 from module1_graph_builder import AirspaceGraphBuilder, LatticeAirspaceBuilder, haversine_km
-from module2_tier1_moastar import (TierOneEngine, heuristic_vector, pareto_dominates,
+from module3_baselines import emoa_star, is_valid_route, ltmoa_star, route_cost, tmda
+from module2_tier1_moastar import (TierOneEngine, ideal_heuristic, pareto_dominates,
                                    thin_front, weakly_dominates)
 
 
@@ -103,6 +104,25 @@ class ExactnessTests(unittest.TestCase):
         self.assertGreaterEqual(max(sizes), 5)               # the comparison is not vacuous
         self.assertGreaterEqual(sum(n > 1 for n in sizes), 10)
 
+    def test_published_exact_planners_match_brute_force(self):
+        for planner in (emoa_star, ltmoa_star, tmda):
+            for seed in range(12):
+                for zero_risk in (False, True):
+                    G = random_graph(seed, extra_edges=45, zero_risk=zero_risk)
+                    result = planner(G, 0, 11)
+                    got = {tuple(round(x, 9) for x in g) for g, _ in result.routes}
+                    self.assertEqual(got, brute_force_front(G, 0, 11), f"{result.method} seed={seed}")
+                    self.assertFalse(result.metadata["truncated"])
+                    for g, path in result.routes:
+                        self.assertTrue(is_valid_route(G, path, 0, 11))
+                        for a, b in zip(g, route_cost(G, path)):
+                            self.assertAlmostEqual(a, b, places=5)
+            self.assertTrue(planner(G, 0, 11, max_explored=1).metadata["truncated"])
+            self.assertEqual(planner(G, 3, 3).routes, [([0.0, 0.0, 0.0], [3])])
+            G.add_node("island", x=80.0, y=13.0)
+            with self.assertRaises(ValueError):
+                planner(G, 0, "island")
+
     def test_front_routes_are_mutually_non_dominated_and_unique(self):
         for seed in range(5):
             front = quiet_run(random_graph(seed, extra_edges=45), 0, 11).pareto_front
@@ -140,27 +160,26 @@ class ExactnessTests(unittest.TestCase):
 
 
 class HeuristicTests(unittest.TestCase):
-    def test_vector_is_admissible_in_every_objective(self):
+    def test_ideal_heuristic_is_consistent_and_exact_per_objective(self):
+        """The dominance checks of EMOA*, LTMOA* and T-MDA are only valid with a consistent h."""
         for seed in range(5):
             G = random_graph(seed)
-            t = 11
-            for k, idx in (("distance", 0), ("energy", 1), ("risk", 2)):
-                best = nx.single_source_dijkstra_path_length(G.reverse(), t, weight=k)
-                for u, true_cost in best.items():
-                    self.assertLessEqual(heuristic_vector(G, u, t)[idx], true_cost + 1e-9, (seed, k, u))
+            h = ideal_heuristic(G, 0, 11)
+            self.assertEqual(h[11], (0.0, 0.0, 0.0))
+            for idx, k in enumerate(("distance", "energy", "risk")):
+                self.assertAlmostEqual(h[0][idx], nx.dijkstra_path_length(G, 0, 11, weight=k))
+                for u, v, d in G.edges(data=True):
+                    self.assertLessEqual(h[u][idx], d[k] + h[v][idx] + 1e-12, (seed, k, u, v))
 
-    def test_vector_form_is_h_h_zero(self):
+    def test_nodes_that_cannot_reach_the_target_are_skipped(self):
         G = random_graph(0)
-        h = heuristic_vector(G, 0, 5)
-        self.assertEqual((h[0], h[2]), (h[1], 0.0))
-        self.assertGreater(h[0], 0.0)
-        self.assertEqual(heuristic_vector(G, 5, 5), (0.0, 0.0, 0.0))
+        before = quiet_run(G, 0, 11).pareto_front
+        G.add_edge(0, "dead_end", distance=0.1, energy=0.1, risk=0.0)
+        self.assertNotIn("dead_end", ideal_heuristic(G, 0, 11))
+        self.assertEqual(quiet_run(G, 0, 11).pareto_front, before)
 
-    def test_heuristic_uses_great_circle_not_degree_scaling(self):
-        G = nx.DiGraph()
-        G.add_node("a", x=80.0, y=13.0)
-        G.add_node("b", x=80.1, y=13.0)                          # 0.1° east at 13°N
-        self.assertAlmostEqual(heuristic_vector(G, "a", "b")[0], 10.84, delta=0.05)  # not 11.1
+    def test_haversine_uses_great_circle_not_degree_scaling(self):
+        self.assertAlmostEqual(haversine_km(13.0, 80.0, 13.0, 80.1), 10.84, delta=0.05)  # not 11.1
 
 
 class DiagnosticsTests(unittest.TestCase):
