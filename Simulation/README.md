@@ -283,7 +283,7 @@ All three runs used `thiru_demo` with real OSM and DEM data and `--preset fragil
 
 ## Earlier verification (2026-10-06, cloud sandbox without Gazebo)
 
-- All of `Simulation/tests` passes offline, and so does `Implementation/tests` except for the existing Tkinter import in `test_dashboard_helpers` (no Tk in the sandbox).
+- All of `Simulation/tests` and `Implementation/tests` pass offline.
 - `sitl_mission_runner.py` was flown against a **real ArduCopter SITL** (4.8.0-dev, built-in `quad` physics, `--speedup 5`), with home at the depot pad, using fixture-bundle missions:
   - preflight, upload, read-back, GUIDED → arm → AUTO, landing and disarm all worked;
   - cross-track RMSE was 0.11–0.13 m, and the landing offset from the pad was 0.01–0.02 m.

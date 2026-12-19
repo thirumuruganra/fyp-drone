@@ -1,31 +1,56 @@
 """
-Minimal operator dashboard for Phase 7.
+Operator dashboard (NiceGUI, opens in the browser or its own window).
 
-Tkinter chosen per D5 suggested default: no new web dependency, one desktop file.
-Loads stored Tier 1 artifacts, selects a Tier 2 route from F/W/U/P tags, shows a
-route map, and exports a QGC WPL mission file.
+    python dashboard.py                       # http://localhost:8080
+    python dashboard.py --native              # desktop window (needs pywebview)
+    python dashboard.py --link udpin:0.0.0.0:14551
+
+Loads the stored Tier 1 pair (graph + Pareto front, written by run_demo_osm.py /
+run_demo_syn.py), lets the operator pick a payload type or set the four tags,
+re-runs Tier 2 live, shows every Pareto route on a map, and hands the mission to
+QGroundControl two ways:
+
+  * Save to QGroundControl: `.plan` into QGC's Missions folder (Plan -> Open).
+  * Upload to drone: MAVLink upload + read-back over a pymavlink link string.
+    SITL: tcp:127.0.0.1:5762 (spare SITL port, QGC keeps UDP 14550).
+    Radio: MAVProxy shares the COM port:
+      mavproxy.py --master=COM5,57600 --out=udp:127.0.0.1:14550 --out=udp:127.0.0.1:14551
+    then QGC connects on 14550 and the dashboard on udpin:0.0.0.0:14551.
+
+Mission = Simulation/sim_mission_export.build_sim_mission (TAKEOFF -> speed ->
+route -> over destination -> LAND), the sequence flown in Gazebo. Arming and
+mode changes stay in QGroundControl.
 """
 
 from __future__ import annotations
 
+import argparse
+from dataclasses import asdict
+from datetime import datetime
+import json
+import os
 from pathlib import Path
-import tkinter as tk
-from tkinter import filedialog, messagebox, ttk
+import re
+import sys
+import time
 
-from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-from matplotlib.figure import Figure
-import networkx as nx
-
-from mission_export import export_qgc_wpl
+import config
+from mission_export import serialize_qgc_wpl, waypoints_from_selection
 from module1_graph_builder import AirspaceGraphBuilder
 from module2_tier1_moastar import TierOneEngine
-from module4_tier2_payload import SelectionResult, TierTwoSelector, validate_payload_tags
+from module4_tier2_payload import (PAYLOAD_PRESETS, SelectionResult, TierTwoSelector,
+                                   route_energy_wh, validate_payload_tags)
 
 
 BASE_DIR = Path(__file__).resolve().parent
+SIM_DIR = BASE_DIR.parent / "Simulation"
 DEFAULT_GRAPH_PATH = BASE_DIR / "pareto_front_storage" / "airspace_graph.pkl"
 DEFAULT_FRONT_PATH = BASE_DIR / "pareto_front_storage" / "pareto_front.pkl"
-DEFAULT_EXPORT_PATH = BASE_DIR / "outputs" / "missions" / "selected_route.waypoints"
+LOCAL_MISSIONS_DIR = BASE_DIR / "outputs" / "missions"
+DEFAULT_LINK = "tcp:127.0.0.1:5762"
+TAGS = {"F": ("Fragility", 1, 5), "W": ("Payload weight class", 1, 3),
+        "U": ("Urgency", 1, 3), "P": ("Priority", 1, 5)}
+CUSTOM = "custom"
 
 
 def load_dashboard_artifacts(
@@ -37,164 +62,470 @@ def load_dashboard_artifacts(
     return graph, front
 
 
-def select_payload_route(
-    G,
-    pareto_front,
-    F: int,
-    W: int,
-    U: int,
-    P: int,
-    *,
-    write_outputs: bool = True,
-) -> SelectionResult:
+def select_payload_route(G, pareto_front, F: int, W: int, U: int, P: int, *,
+                         write_outputs: bool = True) -> SelectionResult:
     validate_payload_tags(F, W, U, P)
     selector = TierTwoSelector(pareto_front, no_go_reasons=G.graph.get("no_go_reasons"))
-    return selector.select_detailed(
-        F,
-        W,
-        U,
-        P,
-        graph=G,
-        output_name="dashboard",
-        write_outputs=write_outputs,
-    )
+    return selector.select_detailed(F, W, U, P, graph=G, output_name="dashboard", write_outputs=write_outputs)
 
 
 def route_node_ids(result: SelectionResult) -> list:
     return [wp["node"] for wp in result.path if wp.get("node") is not None]
 
 
-def build_route_figure(G: nx.DiGraph, result: SelectionResult | None = None) -> Figure:
-    fig = Figure(figsize=(6.5, 5.0), dpi=100)
-    ax = fig.add_subplot(111)
-    ax.set_title("Selected UAV Route")
-    ax.axis("off")
-    pos = {n: (data.get("x", data.get("lon", 0.0)), data.get("y", data.get("lat", 0.0))) for n, data in G.nodes(data=True)}
-    nx.draw_networkx_edges(G, pos, ax=ax, edge_color="#D0D0D0", arrows=False, width=0.6, alpha=0.7)
-    nx.draw_networkx_nodes(G, pos, ax=ax, node_size=12, node_color="#AAB7C4", alpha=0.9)
-    if result and not result.hold_advisory:
-        nodes = route_node_ids(result)
-        if len(nodes) > 1:
-            nx.draw_networkx_edges(
-                G,
-                pos,
-                edgelist=list(zip(nodes[:-1], nodes[1:])),
-                ax=ax,
-                edge_color="#E67E22",
-                arrows=True,
-                arrowsize=12,
-                width=2.8,
-            )
-            nx.draw_networkx_nodes(G, pos, nodelist=[nodes[0]], ax=ax, node_color="#27AE60", node_size=80)
-            nx.draw_networkx_nodes(G, pos, nodelist=[nodes[-1]], ax=ax, node_color="#C0392B", node_size=80)
-    fig.tight_layout()
-    return fig
+# ── QGroundControl hand-off ─────────────────────────────────────────────────
+
+def _sim_modules():
+    """Simulation/ mission builder + pymavlink runner (imported lazily: pymavlink optional)."""
+    if str(SIM_DIR) not in sys.path:
+        sys.path.insert(0, str(SIM_DIR))
+    import sim_mission_export
+    import sitl_mission_runner
+    return sim_mission_export, sitl_mission_runner
 
 
-class DashboardApp:
-    def __init__(self, root: tk.Tk):
-        self.root = root
-        self.root.title("FYP B28 Payload Route Dashboard")
-        self.G = None
-        self.front = None
-        self.result: SelectionResult | None = None
-        self.canvas: FigureCanvasTkAgg | None = None
+def qgc_missions_dir(appdata: str | None = None) -> Path:
+    """QGC's own Missions folder (savePath from its Windows .ini), else outputs/missions."""
+    root = Path(appdata or os.environ.get("APPDATA") or BASE_DIR) / "QGroundControl"
+    for ini in sorted(root.glob("*.ini")):
+        m = re.search(r"^savePath=(.+)$", ini.read_text(encoding="utf-8", errors="ignore"), re.M)
+        if m:
+            return Path(m.group(1).strip()) / "Missions"
+    return LOCAL_MISSIONS_DIR
 
-        self.status_var = tk.StringVar(value="Load graph/front, enter tags, select route.")
-        self.tag_vars = {
-            "F": tk.IntVar(value=3),
-            "W": tk.IntVar(value=1),
-            "U": tk.IntVar(value=2),
-            "P": tk.IntVar(value=3),
-        }
 
-        self._build_ui()
-        self._load_default_artifacts()
+def mission_items(result: SelectionResult) -> tuple:
+    """(MissionItem list, home AMSL) — depot pad = first route node, destination pad = last."""
+    sme, _ = _sim_modules()
+    pts = sme.route_points(waypoints_from_selection(result))   # raises on HOLD / missing altitudes
+    h_home = pts[0]["alt_amsl_m"] - pts[0]["agl_m"]
+    return sme.build_sim_mission(result.path, pts[0], pts[-1], h_home), h_home
 
-    def _build_ui(self) -> None:
-        frame = ttk.Frame(self.root, padding=10)
-        frame.grid(row=0, column=0, sticky="nsew")
-        self.root.columnconfigure(0, weight=1)
-        self.root.rowconfigure(0, weight=1)
 
-        controls = ttk.Frame(frame)
-        controls.grid(row=0, column=0, sticky="ew")
+def save_qgc_plan(result: SelectionResult, name: str = CUSTOM, *, qgc_dir: str | Path | None = None,
+                  local_dir: str | Path = LOCAL_MISSIONS_DIR) -> Path:
+    """`.plan` into QGC's Missions folder; `.waypoints` + selection JSON into outputs/missions."""
+    sme, _ = _sim_modules()
+    items, h_home = mission_items(result)
+    stem = f"b28_{name}_{datetime.now():%Y%m%d_%H%M%S}"
+    qgc_dir, local_dir = Path(qgc_dir or qgc_missions_dir()), Path(local_dir)
+    qgc_dir.mkdir(parents=True, exist_ok=True)
+    local_dir.mkdir(parents=True, exist_ok=True)
+    plan = qgc_dir / f"{stem}.plan"
+    plan.write_text(json.dumps(sme.to_qgc_plan(items, h_home), indent=2), encoding="utf-8")
+    (local_dir / f"{stem}.waypoints").write_text(serialize_qgc_wpl(items), encoding="utf-8")
+    (local_dir / f"{stem}.json").write_text(json.dumps(asdict(result), indent=2, default=str), encoding="utf-8")
+    return plan
 
-        ranges = {"F": (1, 5), "W": (1, 3), "U": (1, 3), "P": (1, 5)}
-        for col, (name, (lo, hi)) in enumerate(ranges.items()):
-            ttk.Label(controls, text=name).grid(row=0, column=col * 2, sticky="w")
-            ttk.Spinbox(controls, from_=lo, to=hi, textvariable=self.tag_vars[name], width=4).grid(
-                row=0, column=col * 2 + 1, padx=(2, 10)
-            )
 
-        ttk.Button(controls, text="Select Route", command=self.select_route).grid(row=0, column=8, padx=4)
-        ttk.Button(controls, text="Export Mission", command=self.export_mission).grid(row=0, column=9, padx=4)
+def upload_mission(items: list, url: str, link_factory=None) -> list:
+    """Upload over MAVLink and read back; returns read-back differences (empty = identical)."""
+    _, runner = _sim_modules()
+    link = (link_factory or runner.SitlLink)(url, timeout=10.0)
+    try:
+        link.upload(items)
+        return runner.verify_readback(items, link.download())
+    finally:
+        link.m.close()
 
-        self.plot_holder = ttk.Frame(frame)
-        self.plot_holder.grid(row=1, column=0, sticky="nsew", pady=10)
-        frame.rowconfigure(1, weight=1)
-        frame.columnconfigure(0, weight=1)
 
-        ttk.Label(frame, textvariable=self.status_var, foreground="#2C3E50").grid(row=2, column=0, sticky="ew")
+# ── UI ──────────────────────────────────────────────────────────────────────
 
-    def _load_default_artifacts(self) -> None:
-        try:
-            self.G, self.front = load_dashboard_artifacts()
-            self.status_var.set(f"Loaded graph {self.G.number_of_nodes()} nodes, front {len(self.front)} routes.")
-            self._draw(build_route_figure(self.G))
-        except Exception as exc:
-            self.status_var.set(f"Artifact load failed: {exc}")
+# What each preset favours, in the operator's words (tile subtitle).
+PRESET_HINTS = {"fragile_medical": "Gentlest, lowest-risk air", "emergency_medicine": "Fastest arrival",
+                "disaster_relief": "Heavy load, saves battery", "mixed_cargo": "Balanced trade-off"}
+TAG_NAMES = {"F": "Fragility", "W": "Weight class", "U": "Urgency", "P": "Priority"}
+FAVOURS = {"distance": "a short flight", "energy": "saving battery", "risk": "safe air"}
+MIX = (("distance", "Shorter", "c-dist"), ("energy", "Battery", "c-batt"), ("risk", "Safer", "c-safe"))
 
-    def _draw(self, fig: Figure) -> None:
-        if self.canvas is not None:
-            self.canvas.get_tk_widget().destroy()
-        self.canvas = FigureCanvasTkAgg(fig, master=self.plot_holder)
-        self.canvas.draw()
-        self.canvas.get_tk_widget().pack(fill=tk.BOTH, expand=True)
 
-    def select_route(self) -> None:
-        if self.G is None or self.front is None:
-            messagebox.showerror("Artifacts missing", "Graph/front artifacts are not loaded.")
-            return
-        try:
-            tags = {name: var.get() for name, var in self.tag_vars.items()}
-            self.result = select_payload_route(self.G, self.front, tags["F"], tags["W"], tags["U"], tags["P"])
-            if self.result.hold_advisory:
-                self.status_var.set(self.result.hold_advisory)
+def route_story(front, cost, weights) -> str:
+    """One plain sentence: what this payload favours and how the pick sits among the other routes."""
+    shorter = sum(g[0] < cost[0] - 1e-9 for g, _ in front)
+    safer = sum(g[2] < cost[2] - 1e-9 for g, _ in front)
+    part = lambda k, word: f"none is {word}" if k == 0 else f"{k} {'is' if k == 1 else 'are'} {word}"   # noqa: E731
+    lean = max(FAVOURS, key=lambda k: weights[k])
+    return (f"This payload favours {FAVOURS[lean]} ({weights[lean] * 100:.0f}%). Of {len(front)} routes, "
+            f"{part(shorter, 'shorter')} and {part(safer, 'safer')}, but none scores higher for it.")
+
+
+def tradeoff_svg(front, selected) -> str:
+    """Distance (x) vs risk (y) for every route on the front; the pick in magenta, drawn last."""
+    W, H, L, R, T, B = 300, 132, 30, 7, 24, 20
+    ds, rs = [g[0] for g, _ in front], [g[2] for g, _ in front]
+    sx = lambda v: L + (v - min(ds)) / ((max(ds) - min(ds)) or 1) * (W - L - R)   # noqa: E731
+    sy = lambda v: H - B - (v - min(rs)) / ((max(rs) - min(rs)) or 1) * (H - B - T)   # noqa: E731
+    dots = "".join(
+        f"<circle class='{'pick' if i == selected else 'dot'}' cx='{sx(g[0]):.1f}' cy='{sy(g[2]):.1f}' "
+        f"r='{7 if i == selected else 5}'><title>{g[0]:.2f} km, risk {g[2]:.2f}</title></circle>"
+        for i, (g, _) in sorted(enumerate(front), key=lambda e: e[0] == selected))
+    return (f"<svg class='plot' viewBox='0 0 {W} {H}' role='img' aria-label='Distance against risk for all routes'>"
+            f"<line class='axis' x1='{L}' y1='{H - B}' x2='{W - R}' y2='{H - B}'/>"
+            f"<line class='axis' x1='{L}' y1='{T}' x2='{L}' y2='{H - B}'/>"
+            f"<text x='{L - 5}' y='{T + 4}' text-anchor='end'>{max(rs):.1f}</text>"
+            f"<text x='{L - 5}' y='{H - B}' text-anchor='end'>{min(rs):.1f}</text>"
+            f"<text x='0' y='12'>Risk</text>"
+            f"<text x='{L}' y='{H - 4}'>{min(ds):.2f}</text>"
+            f"<text x='{(L + W - R) / 2}' y='{H - 4}' text-anchor='middle'>Distance, km</text>"
+            f"<text x='{W - R}' y='{H - 4}' text-anchor='end'>{max(ds):.2f}</text>{dots}</svg>")
+
+
+CSS = """
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Saira+Semi+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Calm instrument over a tinted chart. Every neutral leans to hue 245; magenta = active route (avionics convention);
+   one colour per objective: distance blue, battery ochre, safety green. */
+:root { --paper:oklch(.965 .008 245); --card:oklch(.995 .003 245); --ink:oklch(.26 .03 245); --muted:oklch(.5 .025 245);
+        --line:oklch(.9 .012 245); --alt:oklch(.58 .035 245); --magenta:oklch(.55 .22 350); --on-primary:oklch(.99 .003 245);
+        --amber:oklch(.56 .13 65); --amber-bg:oklch(.94 .04 75); --go:oklch(.5 .11 160); --go-bg:oklch(.94 .035 160);
+        --c-dist:oklch(.48 .12 255); --c-batt:oklch(.74 .14 80); --c-safe:oklch(.62 .12 165);
+        --shadow:0 1px 2px oklch(.3 .03 245 / .08), 0 14px 36px -10px oklch(.3 .03 245 / .22);
+        --tiles:grayscale(1) sepia(.25) hue-rotate(165deg) saturate(1.4) contrast(.78) brightness(1.07);
+        --r:8px; }
+body { --q-primary:oklch(.26 .03 245) !important; }   /* NiceGUI writes Quasar colours inline on <body> */
+.body--dark { --q-primary:oklch(.86 .02 245) !important; --q-dark:oklch(.235 .02 245) !important;
+              --q-dark-page:oklch(.19 .018 245) !important; }
+.body--dark { --paper:oklch(.19 .018 245); --card:oklch(.235 .02 245); --ink:oklch(.93 .01 245); --muted:oklch(.7 .02 245);
+              --line:oklch(.33 .02 245); --alt:oklch(.6 .03 245); --magenta:oklch(.7 .19 350); --on-primary:oklch(.19 .018 245);
+              --amber:oklch(.8 .13 75); --amber-bg:oklch(.32 .05 75); --go:oklch(.8 .12 160); --go-bg:oklch(.31 .05 160);
+              --c-dist:oklch(.72 .1 250); --c-batt:oklch(.8 .13 80); --c-safe:oklch(.74 .11 165);
+              --shadow:0 1px 2px oklch(0 0 0 / .3), 0 14px 36px -10px oklch(0 0 0 / .55);
+              --tiles:grayscale(1) invert(1) sepia(.2) hue-rotate(170deg) saturate(1.3) brightness(.78) contrast(1.02); }
+body { background:var(--paper); color:var(--ink); font-family:'Barlow',system-ui,'Segoe UI',sans-serif; font-size:14px;
+       line-height:1.45; -webkit-font-smoothing:antialiased; }
+.body--dark { line-height:1.52; }   /* light type on dark reads thinner */
+.nicegui-content { padding:0; gap:0; }
+@media (min-width:901px) { html, body { overflow:hidden; } }
+.app { position:relative; width:100%; height:100vh; overflow:hidden; }
+.map-wrap { position:absolute; inset:0; }
+.map-wrap .nicegui-leaflet { width:100%; height:100%; }
+.sheet { position:absolute; z-index:1000; background:var(--card); border:1px solid var(--line); border-radius:14px;
+         box-shadow:var(--shadow); }
+.panel { top:16px; left:16px; bottom:16px; width:384px; padding:20px 22px; display:flex; flex-direction:column; gap:20px;
+         overflow-y:auto; scrollbar-width:none; }
+.why { right:16px; bottom:28px; width:344px; padding:16px 18px 10px; display:flex; flex-direction:column; gap:10px; }
+.panel::-webkit-scrollbar, .compare::-webkit-scrollbar { display:none; }   /* fits the screen; still scrolls on very short ones */
+.leaflet-tile-pane { filter:var(--tiles); }
+.leaflet-container { background:var(--paper); font-family:inherit; }
+.map-wrap .leaflet-top.leaflet-left { left:auto; right:16px; top:16px; }   /* zoom clear of the panel */
+.map-wrap .leaflet-top.leaflet-left .leaflet-control { margin:0; }
+.leaflet-bar { border-radius:var(--r) !important; overflow:hidden; border:1px solid var(--line) !important; box-shadow:var(--shadow) !important; }
+.leaflet-bar a { background:var(--card); color:var(--ink); border-color:var(--line); border-radius:0 !important; }
+.leaflet-control-attribution { background:color-mix(in oklch, var(--paper) 80%, transparent) !important; color:var(--muted); }
+.leaflet-container .leaflet-control-attribution a { color:var(--muted); }
+path.alt-route { stroke:var(--alt); }
+path.route-casing { stroke:var(--card); }
+path.route-line { stroke:var(--magenta); }
+path.pin-depot { stroke:var(--card); fill:var(--ink); }
+path.pin-drop { stroke:var(--card); fill:var(--magenta); }
+.leaflet-tooltip.pin { background:var(--ink); color:var(--card); border:0; border-radius:4px; box-shadow:none;
+                       font:500 12px 'Barlow',sans-serif; padding:2px 7px; }
+.leaflet-tooltip.pin::before { display:none; }
+.title, .readout b, .step-num { font-family:'Saira Semi Condensed','Barlow',sans-serif; font-variant-numeric:tabular-nums; }
+.title { font-size:20px; font-weight:600; letter-spacing:.01em; line-height:1.2; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.theme-btn { color:var(--muted); }
+.sub, .muted, .status { font-size:12px; color:var(--muted); }
+.warn { font-size:14px; color:var(--amber); }
+.pill { font-size:12px; font-weight:500; padding:3px 10px; border-radius:999px; white-space:nowrap;
+        display:inline-flex; align-items:center; gap:6px; }
+.pill::before { content:''; width:7px; height:7px; border-radius:50%; background:currentColor; }
+.pill.go { color:var(--go); background:var(--go-bg); }
+.pill.hold { color:var(--amber); background:var(--amber-bg); }
+.step { display:flex; flex-direction:column; gap:10px; }
+.step-head { display:flex; align-items:center; gap:10px; font-size:16px; font-weight:600; }
+.step-head .muted { margin-left:auto; font-weight:400; }
+.step-num { width:22px; height:22px; border-radius:50%; border:1.5px solid var(--ink); font-size:13px; font-weight:600;
+            display:inline-flex; align-items:center; justify-content:center; }
+.tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.tile { all:unset; box-sizing:border-box; cursor:pointer; padding:8px 12px; border-radius:var(--r);
+        background:var(--paper); color:var(--ink); border:1px solid var(--line); display:flex; flex-direction:column; gap:2px;
+        transition:border-color .15s cubic-bezier(.22,1,.36,1); }
+.tile:hover { border-color:var(--muted); }
+.tile:focus-visible { outline:2px solid var(--magenta); outline-offset:2px; }
+.tile.on { border-color:var(--magenta); box-shadow:inset 0 0 0 1px var(--magenta);
+           background:color-mix(in oklch, var(--magenta) 6%, var(--card)); }
+.tile b { font-size:14px; font-weight:600; }
+.tile span { font-size:12px; color:var(--muted); }
+.tag-row { display:grid; grid-template-columns:88px 1fr 32px; align-items:center; gap:12px; height:24px; }
+.tag-val { text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+.readouts { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.readout b { display:block; font-size:28px; font-weight:500; line-height:1.05; }
+.readout em { font:normal 400 13px 'Barlow',sans-serif; color:var(--muted); margin-left:3px; }
+.readout span { font-size:12px; color:var(--muted); }
+.story { font-size:14px; line-height:1.45; }
+.plot { display:block; width:100%; height:auto; overflow:visible; }
+.plot .dot { fill:var(--alt); fill-opacity:.45; stroke:var(--alt); stroke-width:1; }
+.plot .pick { fill:var(--magenta); stroke:var(--card); stroke-width:2; }
+.plot .axis { stroke:var(--line); stroke-width:1; }
+.plot text { fill:var(--muted); font:12px 'Barlow',sans-serif; }
+.mix { display:flex; height:8px; gap:2px; border-radius:4px; overflow:hidden; }
+.mix-legend { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:6px; }
+.mix-legend i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px; }
+.c-dist { background:var(--c-dist); } .c-batt { background:var(--c-batt); } .c-safe { background:var(--c-safe); }
+.pair { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+@media (max-width:420px) { .pair { grid-template-columns:1fr; } }   /* too narrow for two equal buttons: stack them */
+.pair .q-btn__content { flex-wrap:nowrap; white-space:nowrap; }
+.compare { background:var(--card) !important; color:var(--ink); border-radius:14px; max-height:82vh; overflow:auto;
+           scrollbar-width:none; min-width:360px; }
+.q-btn.bg-primary .q-btn__content { color:var(--on-primary); }   /* Quasar's layered .text-white !important beats ours on .q-btn */
+.q-btn.q-btn { text-transform:none; font-family:inherit; font-weight:500; letter-spacing:0; border-radius:var(--r); }
+.q-field--outlined .q-field__control { border-radius:var(--r); }
+.q-table, .q-table__card { font-family:inherit; background:transparent; color:var(--ink); }
+@media (max-width:900px) {
+  .app { height:auto; overflow:visible; display:flex; flex-direction:column; gap:12px; padding-bottom:12px; }
+  .map-wrap { position:relative; height:55vh; }
+  .sheet { position:static; width:auto; margin:0 12px; }
+  .panel { overflow:visible; }
+}
+@media (prefers-reduced-motion:reduce) { .tile { transition:none; } }
+</style>
+"""
+
+
+def build_page(G, front, link_default: str) -> None:
+    from nicegui import run, ui
+
+    ui.add_head_html(CSS)
+    reasons = G.graph.get("no_go_reasons") or []
+    usable_wh = config.BATTERY_WH * (1.0 - config.BATTERY_RESERVE)
+    latlon = lambda path: [[G.nodes[n]["lat"], G.nodes[n]["lon"]] for n in path]   # noqa: E731
+    n_routes = len(front)
+    state = {"preset": "mixed_cargo", "result": None, "t_tags": time.perf_counter(), "layers": [], "syncing": False}
+
+    with ui.element("div").classes("app"):
+        # map: full bleed; the two sheets float over it
+        with ui.element("div").classes("map-wrap"):
+            m = ui.leaflet(center=tuple(latlon(front[0][1])[0]), zoom=14, options={"zoomSnap": 0.25})
+            m.layers.clear()                                  # drop default OSM tiles before first render
+            m.tile_layer(url_template="https://tile.openstreetmap.org/{z}/{x}/{y}.png",   # tinted in CSS
+                         options={"attribution": '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>',
+                                  "maxZoom": 19})
+            for _, path in front:
+                m.generic_layer(name="polyline", args=[latlon(path), {"className": "alt-route", "weight": 1.5, "opacity": 0.7}])
+            route0 = latlon(front[0][1])
+            pins = [m.generic_layer(name="circleMarker", args=[pt, {"radius": 7, "weight": 2, "fillOpacity": 1, "className": cls}])
+                    for pt, cls in ((route0[0], "pin-depot"), (route0[-1], "pin-drop"))]
+            pts = [pt for _, path in front for pt in latlon(path)]
+            bounds = [[min(p[0] for p in pts), min(p[1] for p in pts)], [max(p[0] for p in pts), max(p[1] for p in pts)]]
+
+            async def on_map_init() -> None:
+                m.run_map_method("invalidateSize")
+                wide = await ui.run_javascript("window.innerWidth > 900")
+                pad = {"paddingTopLeft": [430, 60], "paddingBottomRight": [220, 60]} if wide else {"paddingTopLeft": [30, 30], "paddingBottomRight": [80, 30]}
+                m.run_map_method("fitBounds", bounds, pad)    # keep the routes clear of both sheets
+                for layer, text in zip(pins, ("Depot", "Drop-off")):
+                    m.run_layer_method(layer.id, "bindTooltip", text,
+                                       {"permanent": True, "direction": "right", "offset": [8, 0], "className": "pin"})
+            m.on("init", on_map_init)
+
+        with ui.element("div").classes("sheet panel"):
+            # title + weather
+            with ui.element("div").classes("step").style("gap:6px"):
+                with ui.element("div").classes("top"):
+                    ui.label("Delivery route planner").classes("title")
+                    theme = ui.button(icon="brightness_auto", on_click=lambda: cycle_theme()) \
+                        .props('flat dense title="Theme: follows your system" aria-label="Theme: follows your system"') \
+                        .classes("theme-btn")
+                with ui.element("div").classes("top"):
+                    w = G.graph.get("weather")
+                    ui.label(f"Wind {w.get('wind_speed_kmh', 0):.0f} km/h, gusts {w.get('gust_kmh', 0):.0f} km/h"
+                             if isinstance(w, dict) else "No weather snapshot").classes("sub")
+                    ui.label("Hold" if reasons else "Clear to fly").classes(f"pill {'hold' if reasons else 'go'}")
+            if reasons:
+                ui.label("Weather hold: " + "; ".join(reasons)).classes("warn")
+
+            # 1 payload
+            with ui.element("div").classes("step"):
+                with ui.element("div").classes("step-head"):
+                    ui.label("1").classes("step-num")
+                    ui.label("What are you sending?")
+                    custom_tag = ui.label("Custom").classes("muted")
+                tiles = {}
+                with ui.element("div").classes("tiles"):
+                    for key, p in PAYLOAD_PRESETS.items():
+                        with ui.element("button").classes("tile") as t:
+                            name = p["label"].replace("\n", " ")
+                            ui.html(f"<b>{name[0] + name[1:].lower()}</b>", sanitize=False)
+                            ui.html(f"<span>{PRESET_HINTS[key]}</span>", sanitize=False)
+                        t.on("click", lambda _e, k=key: pick(k))
+                        tiles[key] = t
+                sliders = {}
+                for k, (_, lo, hi) in TAGS.items():
+                    with ui.element("div").classes("tag-row"):
+                        ui.label(TAG_NAMES[k])
+                        sliders[k] = ui.slider(min=lo, max=hi, step=1,
+                                               value=PAYLOAD_PRESETS[state["preset"]][k]).props("markers snap dense")
+                        ui.label().classes("tag-val").bind_text_from(sliders[k], "value", lambda v, h=hi: f"{int(v)}/{h}")
+
+            # 2 route
+            with ui.element("div").classes("step"):
+                with ui.element("div").classes("step-head"):
+                    ui.label("2").classes("step-num")
+                    ui.label("Chosen route")
+                route_box = ui.element("div").classes("step")
+
+            # 3 send
+            with ui.element("div").classes("step"):
+                with ui.element("div").classes("step-head"):
+                    ui.label("3").classes("step-num")
+                    ui.label("Send to QGroundControl")
+                mission_note = ui.label().classes("warn")
+                link = ui.input("Drone connection", value=link_default).props("dense outlined").classes("w-full")
+                with ui.element("div").classes("pair"):
+                    save_btn = ui.button("Save plan", icon="save_alt").props("unelevated") \
+                        .tooltip(f"Saves a .plan file to {qgc_missions_dir()}")
+                    up_btn = ui.button("Upload to drone", icon="upload").props("outline")
+                status = ui.label("Arm and start the flight from QGroundControl.").classes("status")   # results replace the hint
+
+        # why this route
+        with ui.element("div").classes("sheet why"):
+            ui.label("Why this route").classes("step-head")
+            why_box = ui.element("div").classes("step")
+            with ui.dialog() as compare, ui.card().classes("compare"):
+                ui.label(f"All {n_routes} candidate routes").classes("step-head")
+                table = ui.table(columns=[
+                    {"name": c, "label": lbl, "field": c, "align": "left"} for c, lbl in (
+                        ("pick", ""), ("dist", "km"), ("wh", "Wh"), ("risk", "Risk"), ("score", "Score"))
+                ], rows=[], row_key="id", pagination=0).classes("w-full").props("dense flat hide-bottom")
+                ui.button("Close", on_click=compare.close).props("flat").classes("self-end")
+            ui.button(f"Compare all {n_routes} routes", icon="table_rows", on_click=compare.open) \
+                .props("flat dense").classes("self-start")
+
+    dark = ui.dark_mode(None)                          # None = follow the OS setting
+    THEMES = ((None, "brightness_auto", "follows your system"), (True, "dark_mode", "dark"), (False, "light_mode", "light"))
+
+    def cycle_theme() -> None:
+        i = next(k for k, (v, _, _) in enumerate(THEMES) if v is dark.value)
+        value, icon, name = THEMES[(i + 1) % len(THEMES)]
+        dark.value = value
+        theme.props(f'icon={icon} title="Theme: {name}" aria-label="Theme: {name}"')
+
+    def refresh() -> None:
+        t = {k: int(s.value) for k, s in sliders.items()}
+        r = state["result"] = select_payload_route(G, front, t["F"], t["W"], t["U"], t["P"], write_outputs=False)
+        state["t_tags"] = time.perf_counter()
+        for key, tile in tiles.items():
+            tile.classes(add="on") if key == state["preset"] else tile.classes(remove="on")
+        custom_tag.set_visibility(state["preset"] == CUSTOM)
+        route_box.clear()
+        why_box.clear()
+        with route_box:
+            if r.hold_advisory:
+                ui.label(r.hold_advisory).classes("warn")
+            if r.cost_vector:
+                with ui.element("div").classes("readouts"):
+                    for value, unit, note in (
+                            (f"{r.cost_vector[0]:.2f}", "km", "Flight distance"),
+                            (f"{route_energy_wh(r.cost_vector[1], t['W']):.1f}", "Wh", f"of {usable_wh:.0f} Wh usable"),
+                            (f"{r.cost_vector[2]:.2f}", "", "Risk exposure")):
+                        ui.html(f"<b>{value}<em>{unit}</em></b><span>{note}</span>", sanitize=False).classes("readout")
+        with why_box:
+            if r.cost_vector:
+                ui.label(route_story(front, r.cost_vector, r.weights)).classes("story")
             else:
-                self.status_var.set(
-                    f"Selected route {self.result.selected_index}; "
-                    f"cost={self.result.cost_vector}; feasible={self.result.feasible_count}"
-                )
-            self._draw(build_route_figure(self.G, self.result))
-        except Exception as exc:
-            self.result = None
-            self.status_var.set(f"Selection failed: {exc}")
-            messagebox.showerror("Selection failed", str(exc))
-
-    def export_mission(self) -> None:
-        if self.result is None:
-            messagebox.showerror("No route", "Select a route before exporting.")
-            return
+                ui.label("No route while the weather hold is on.").classes("story")
+            ui.html(tradeoff_svg(front, r.selected_index), sanitize=False)
+            ui.html("<div class='muted' style='margin-bottom:6px'>How this payload weighs it</div><div class='mix'>" + "".join(
+                f"<div class='{c}' style='flex:{r.weights[k]:.4f}'></div>" for k, _, c in MIX) + "</div>"
+                "<div class='mix-legend'>" + "".join(
+                f"<span><i class='{c}'></i>{name} {r.weights[k] * 100:.0f}%</span>" for k, name, c in MIX)
+                + "</div>", sanitize=False)
+        table.rows = [{"pick": "●" if i == r.selected_index else "", "id": i, "dist": f"{g[0]:.2f}",
+                       "wh": f"{route_energy_wh(g[1], t['W']):.1f}", "risk": f"{g[2]:.2f}",
+                       "score": f"{r.normalised_scores[i]:.3f}"} for i, (g, _) in enumerate(front)]
+        table.update()
+        for layer in state["layers"]:
+            m.remove_layer(layer)
+        state["layers"] = []
+        if r.selected_index is not None:
+            line = latlon(route_node_ids(r))
+            state["layers"] = [m.generic_layer(name="polyline", args=[line, {"className": "route-casing", "weight": 9, "opacity": 0.9}]),
+                               m.generic_layer(name="polyline", args=[line, {"className": "route-line", "weight": 5}])]
+            for pin in pins:                                   # keep pins above the route
+                m.run_layer_method(pin.id, "bringToFront")
         try:
-            path = filedialog.asksaveasfilename(
-                initialfile=DEFAULT_EXPORT_PATH.name,
-                defaultextension=".waypoints",
-                filetypes=[("QGC waypoint files", "*.waypoints"), ("All files", "*.*")],
-            )
-            if not path:
-                return
-            out = export_qgc_wpl(self.result, path)
-            self.status_var.set(f"Mission exported: {out}")
+            mission_items(r)
+            mission_note.text = ""
+            save_btn.enable()
+            up_btn.enable()
+        except Exception as exc:               # HOLD, no altitudes (synthetic graph), pymavlink missing
+            mission_note.text = f"Can't build a mission: {exc}"
+            save_btn.disable()
+            up_btn.disable()
+
+    def pick(key: str) -> None:
+        state["preset"] = key
+        state["syncing"] = True                         # slider events mid-update must not flip to Custom
+        for k, s in sliders.items():
+            s.set_value(PAYLOAD_PRESETS[key][k])
+        state["syncing"] = False
+        refresh()
+
+    def on_slider(_e) -> None:
+        if state["syncing"]:
+            return
+        if state["preset"] != CUSTOM and any(int(s.value) != PAYLOAD_PRESETS[state["preset"]][k]
+                                             for k, s in sliders.items()):
+            state["preset"] = CUSTOM
+        refresh()
+
+    def on_save() -> None:
+        try:
+            plan = save_qgc_plan(state["result"], state["preset"])
+            status.text = f"Saved {plan.name}"
+            ui.notify(f"Saved {plan.name} to QGroundControl", type="positive")
         except Exception as exc:
-            self.status_var.set(f"Export failed: {exc}")
-            messagebox.showerror("Export failed", str(exc))
+            status.text = f"Not saved: {exc}"
+            ui.notify(f"Not saved: {exc}", type="negative")
+
+    async def on_upload() -> None:
+        up_btn.disable()
+        try:
+            items, _ = mission_items(state["result"])
+            status.text = f"Connecting to {link.value}…"
+            diffs = await run.io_bound(upload_mission, items, link.value)
+            dt = time.perf_counter() - state["t_tags"]
+            if diffs:
+                status.text = "Uploaded, but the drone reports a different mission: " + "; ".join(diffs)
+                ui.notify("Uploaded, read-back differs", type="warning")
+            else:
+                status.text = f"Uploaded {len(items)} items and verified, {dt:.1f} s after the payload was set."
+                ui.notify("Uploaded to drone. QGroundControl shows it in Plan view.", type="positive")
+        except Exception as exc:
+            status.text = f"Upload failed: {exc}. Check the drone is on and the connection string is right."
+            ui.notify("Upload failed", type="negative")
+        finally:
+            up_btn.enable()
+
+    for s in sliders.values():
+        s.on_value_change(on_slider)
+    save_btn.on_click(on_save)
+    up_btn.on_click(on_upload)
+    refresh()
 
 
-def main() -> int:
-    root = tk.Tk()
-    DashboardApp(root)
-    root.mainloop()
+def main(argv=None) -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--graph", default=str(DEFAULT_GRAPH_PATH))
+    p.add_argument("--front", default=str(DEFAULT_FRONT_PATH))
+    p.add_argument("--link", default=DEFAULT_LINK, help="pymavlink connection string for Upload")
+    p.add_argument("--port", type=int, default=None, help="default 8080; --native picks a free port")
+    p.add_argument("--no-browser", action="store_true")
+    p.add_argument("--native", action="store_true", help="open in a desktop window instead of the browser")
+    args = p.parse_args(argv)
+
+    from nicegui import ui
+
+    G, front = load_dashboard_artifacts(args.graph, args.front)
+
+    @ui.page("/")
+    def index():
+        build_page(G, front, args.link)
+
+    ui.run(title="Delivery route planner", port=args.port, reload=False, show=not args.no_browser,
+           native=args.native, window_size=(1280, 820) if args.native else None)
     return 0
 
 

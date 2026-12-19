@@ -7,8 +7,9 @@ Status: not run. Phase 7 adds mission-file export and dashboard path only.
 ## Planned validation
 
 1. Generate mission:
-   `python dashboard.py`, select tags, export `.waypoints`.
-2. Open `.waypoints` in QGroundControl or Mission Planner.
+   `python dashboard.py`, pick payload type, **Save to QGroundControl** (`.plan` in QGC Missions folder,
+   `.waypoints` in `outputs/missions/`) or **Upload to drone** (SITL `tcp:127.0.0.1:5762`).
+2. Open the `.plan` in QGroundControl (Plan → Open) or the `.waypoints` in Mission Planner.
 3. Confirm:
    - header `QGC WPL 110`
    - relative-altitude waypoint frame
