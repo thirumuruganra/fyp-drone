@@ -1,9 +1,9 @@
 """
 Figures, tables and number macros for the Evaluation & Benchmarking Report.
 
-Reads the full-budget benchmark outputs (Implementation/outputs/benchmarks_full,
-benchmarks_real_full: MOPSO 30 x 100 x 200, OSM Dec 2026) and the S3 recheck
-(Evaluation_Report/data). Writes figures/*.png, tables/*.tex and
+Reads the full-budget benchmark outputs (Implementation/outputs/benchmarks_full_v3,
+benchmarks_real_full_v3: both MOPSOs 30 x 100 x 200, OSM Dec 2026), the run times of all
+planners (data/planner_times.csv, from time_planners_alone.py) and the S3 recheck (data/). Writes figures/*.png, tables/*.tex and
 tables/numbers.tex, so every number in the report comes straight from the data.
 
     python Sem_8/Evaluation_Report/scripts/make_figures.py
@@ -12,6 +12,7 @@ tables/numbers.tex, so every number in the report comes straight from the data.
 import argparse
 import csv
 import json
+import math
 import shutil
 import statistics as st
 import sys
@@ -26,8 +27,8 @@ from PIL import Image, ImageDraw, ImageFont
 REPO = Path(__file__).resolve().parents[3]
 REPORT = Path(__file__).resolve().parents[1]
 _ap = argparse.ArgumentParser(description="Evaluation report figures, tables, number macros")
-_ap.add_argument("--syn", type=Path, default=REPO / "Implementation/outputs/benchmarks_full")
-_ap.add_argument("--real", type=Path, default=REPO / "Implementation/outputs/benchmarks_real_full")
+_ap.add_argument("--syn", type=Path, default=REPO / "Implementation/outputs/benchmarks_full_v3")
+_ap.add_argument("--real", type=Path, default=REPO / "Implementation/outputs/benchmarks_real_full_v3")
 _ap.add_argument("--out", type=Path, default=REPORT, help="writes <out>/figures and <out>/tables")
 _args = _ap.parse_args()
 SYN, REAL = _args.syn, _args.real
@@ -48,8 +49,9 @@ AREAS = {
 }
 WINDS = {"calm": "Calm", "sw_monsoon": "SW monsoon", "ne_monsoon": "NE monsoon"}
 BANDS = {"short": "Short (1.5--2.5 km)", "medium": "Medium (3--4 km)", "long": "Long ($\\geq$5 km)"}
-C_NAMOA, C_MOPSO, C_ASTAR, C_WS, C_MUTED = "#1f5fa8", "#d1495b", "#7a7a7a", "#e09f3e", "#c9c9c9"
-WIND_C = {"calm": "#1f5fa8", "sw_monsoon": "#d1495b", "ne_monsoon": "#2a9d8f"}
+C_NAMOA, C_MOPSO, C_PYMOO, C_EXACT, C_PICK, C_MUTED = "#1f5fa8", "#d1495b", "#2a9d8f", "#7a7a7a", "#e09f3e", "#c9c9c9"
+EXACT = {"namoa": "NAMOA* (ours)", "emoa": "EMOA*", "ltmoa": "LTMOA*", "tmda": "T-MDA"}
+MOPSOS = {"tuned_mopso": ("Tuned MOPSO", C_MOPSO), "pymoo_mopso": ("pymoo MOPSO", C_PYMOO)}
 
 plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.alpha": 0.3, "savefig.dpi": 200,
@@ -76,91 +78,112 @@ def fmt(v, d=2):
 
 
 # ── data ────────────────────────────────────────────────────────────────────
-syn = rows(SYN / "benchmark_metrics.csv")
-syn_runs = {r["scenario"]: r for r in rows(SYN / "mopso_run_summary.csv")}
+syn = {(r["scenario"], r["method"]): r for r in rows(SYN / "benchmark_metrics.csv")}
+syn_runs = {(r["scenario"], r["method"]): r for r in rows(SYN / "mopso_run_summary.csv")}
 real = rows(REAL / "real_metrics.csv")
+real_m = {(r["case"], r["method"]): r for r in real}
 timing = rows(REAL / "real_timing.csv")
-real_runs = {r["case"]: r for r in rows(REAL / "real_mopso_summary.csv")}
+real_runs = {(r["case"], r["method"]): r for r in rows(REAL / "real_mopso_summary.csv")}
 tier2 = rows(REAL / "real_tier2_evidence.csv")
-t2w = rows(REAL / "real_tier2_vs_weighted.csv")
+sweep = rows(REAL / "real_tier2_sweep.csv")
 robust = rows(REAL / "real_robustness.csv")
-amort = rows(REAL / "real_amortization.csv")
 profiles = {r["area"]: r for r in rows(REAL / "area_profiles.csv")}
-settings = json.loads((REAL / "real_benchmark.json").read_text())["settings"]
+bench = json.loads((REAL / "real_benchmark.json").read_text())
+settings = bench["settings"]
 syn_cfg = json.loads((SYN / "benchmark_metrics.json").read_text())["metadata"]["configuration"]
 s3 = json.loads((REPORT / "data/s3_recheck.json").read_text())["rows"]
+# the benchmark logs MOPSO times with 23 processes at once; here every planner ran alone on the same cores
+alone = {r.pop("case"): {k[:-2]: float(v) for k, v in r.items()} for r in rows(REPORT / "data/planner_times.csv")}
+missing = {c for c, _ in real_m} | {c for c, _ in syn}
+assert not missing - alone.keys(), f"planner_times.csv lacks {missing - alone.keys()}: run time_planners_alone.py --resume"
 
-namoa_real = [r for r in real if r["method"] == "namoa" and is_main(r)]
-pooled_real = {r["case"]: r for r in real if r["method"] == "mopso_pooled"}
-tm = {r["case"]: r for r in timing}
+
+def exact_agree(table, case):
+    """All four exact planners returned the same complete front, and no MOPSO route beat it."""
+    rs = [table[case, m] for m in EXACT]
+    return len({r["front_size"] for r in rs}) == 1 and all(float(r["reference_share"]) == 1 for r in rs)
+
+
 cases = []
-for r in namoa_real:
-    share = float(pooled_real[r["case"]]["reference_share"])
-    t = tm[r["case"]]
-    cases.append({"case": r["case"], "area": r["area"], "wind": r["wind"], "od": r["od"],
-                  "nodes": int(r["nodes"]), "front": int(r["front_size"]), "share": share,
-                  "found": round(share * int(r["front_size"])),
-                  "run_share": float(real_runs[r["case"]]["reference_share_mean"]),
-                  "t1": float(t["t_tier1_s"]), "t2": float(t["t_tier2_s"]),
-                  "tws": float(t["t_weighted_astar_s"]), "tmo": float(t["t_mopso_run_s"]),
-                  "expanded": int(r["expanded"]), "truncated": r["truncated"] == "True"})
+for r in real:
+    if r["method"] != "namoa" or not is_main(r):
+        continue
+    k = r["case"]
+    cases.append({"case": k, "area": r["area"], "wind": r["wind"], "od": r["od"],
+                  "nodes": int(r["nodes"]), "front": int(r["front_size"]),
+                  "pooled": {m: float(real_m[k, f"{m}_pooled"]["reference_share"]) for m in MOPSOS},
+                  "run": {m: float(real_runs[k, m]["reference_share_mean"]) for m in MOPSOS},
+                  "hv": {m: float(real_runs[k, m]["hv_ratio_mean"]) for m in MOPSOS},
+                  "t": alone[k],
+                  "expanded": int(r["expanded"])})
 
 # ── number macros ───────────────────────────────────────────────────────────
 N = {}
 fronts = [c["front"] for c in cases]
 N["NumCases"] = len(cases)
-N["NumTruncated"] = sum(c["truncated"] for c in cases)
+N["NumAll"] = len(timing)
+N["NumTruncated"] = sum(r["truncated"] == "True" for r in timing)
+N["ExactAgree"] = sum(exact_agree(real_m, r["case"]) for r in timing)
 N["FrontMedian"] = f"{st.median(fronts):g}"
 N["FrontMax"] = max(fronts)
 N["FrontMin"] = min(fronts)
 N["NamoaRoutes"] = f"{sum(fronts):,}"
-N["PooledFound"] = f"{sum(c['found'] for c in cases):,}"
-N["PooledSharePct"] = fmt(100 * st.mean(c["share"] for c in cases), 1)
-N["RunSharePct"] = fmt(100 * st.mean(c["run_share"] for c in cases), 1)
-N["FullFrontCases"] = sum(c["share"] >= 0.9999 for c in cases)
-N["FullFrontMaxSize"] = max(c["front"] for c in cases if c["share"] >= 0.9999)
-N["TOneMedian"] = fmt(st.median(c["t1"] for c in cases), 2)
-N["TOneMax"] = fmt(max(c["t1"] for c in cases), 1)
-N["TOneMin"] = fmt(min(c["t1"] for c in cases), 3)
-N["MopsoRunMedian"] = fmt(st.median(c["tmo"] for c in cases), 1)
-N["Speedup"] = f"{round(st.median(c['tmo'] / c['t1'] for c in cases))}"
+mean_pct = lambda key, m, sel=cases: fmt(100 * st.mean(c[key][m] for c in sel), 1)
+med_t = lambda m, sel=cases: st.median(c["t"][m] for c in sel)
+for m, p in (("tuned_mopso", "Tuned"), ("pymoo_mopso", "Pymoo")):
+    N[f"{p}RunPct"], N[f"{p}PooledPct"] = mean_pct("run", m), mean_pct("pooled", m)
+    N[f"{p}FoundAll"] = sum(c["pooled"][m] >= 0.9999 for c in cases)
+    N[f"{p}HvPct"] = fmt(100 * st.mean(c["hv"][m] for c in cases), 1)
+    N[f"{p}RunSec"] = fmt(med_t(m), 1)
+    N[f"{p}Speedup"] = f"{float(f'{med_t(m) / med_t('namoa'):.2g}'):,.0f}"
+N["FullFrontMaxSize"] = max(c["front"] for c in cases for m in MOPSOS if c["pooled"][m] >= 0.9999)
+N["TOneMedian"] = fmt(med_t("namoa"), 3)
+N["TOneMax"] = fmt(max(c["t"]["namoa"] for c in cases), 2)
+N["TOneMin"] = fmt(min(c["t"]["namoa"] for c in cases), 3)
+for m, p in (("emoa", "Emoa"), ("ltmoa", "Ltmoa"), ("tmda", "Tmda")):
+    N[f"{p}Median"] = fmt(med_t(m), 3)
+    N[f"{p}Max"] = fmt(max(c["t"][m] for c in cases), 2)
+N["NamoaSlower"] = fmt(med_t("namoa") / med_t("ltmoa"), 1)
 t2_main = [r for r in tier2 if is_main(r)]
-N["TTwoMedianMs"] = fmt(st.median(float(r["selection_latency_ms"]) for r in t2_main), 3)
+t2_s = st.median(float(r["selection_latency_ms"]) for r in t2_main) / 1000
+N["TTwoMedianMs"] = fmt(1000 * t2_s, 3)
 N["NonExtremePct"] = fmt(100 * sum(r["point_type"] == "non-extreme" for r in t2_main) / len(t2_main), 1)
 N["NumPicks"] = len(t2_main)
-w_main = [r for r in t2w if is_main(r)]
-N["SameAsWeightedPct"] = fmt(100 * sum(r["same_path"] == "True" for r in w_main) / len(w_main), 1)
-N["WeightedOnFrontPct"] = fmt(100 * sum(r["weighted_on_front"] == "True" for r in w_main) / len(w_main), 1)
+N["NumSweep"] = f"{len(sweep):,}"
+N["Monotonicity"] = bench["key_numbers"]["monotonicity_violations"]
 for lo, hi, key in [(1, 10, "A"), (11, 30, "B"), (31, 100, "C"), (101, 10**6, "D")]:
     sel = [c for c in cases if lo <= c["front"] <= hi]
-    N[f"Band{key}Share"] = fmt(100 * st.mean(c["share"] for c in sel), 1)
     N[f"Band{key}N"] = len(sel)
-    N[f"Band{key}TOne"] = fmt(st.median(c["t1"] for c in sel), 2)
-slow = max(cases, key=lambda c: c["t1"])
+    N[f"Band{key}TOne"] = fmt(med_t("namoa", sel), 3)
+    for m, p in (("tuned_mopso", "Tuned"), ("pymoo_mopso", "Pymoo")):
+        N[f"Band{key}{p}Run"], N[f"Band{key}{p}Pool"] = mean_pct("run", m, sel), mean_pct("pooled", m, sel)
+slow = max(cases, key=lambda c: c["t"]["namoa"])
 N["SlowArea"] = AREAS[slow["area"]][0]
 N["SlowFront"] = slow["front"]
 N["SlowExpanded"] = f"{slow['expanded']:,}"
 # synthetic
-syn_n = [r for r in syn if r["method"] == "namoa"]
-syn_p = {r["scenario"]: r for r in syn if r["method"] == "mopso_pooled"}
-N["SynMatched"] = sum(float(syn_p[r["scenario"]]["reference_share"]) >= 0.9999 for r in syn_n)
+syn_n = [r for (_, m), r in syn.items() if m == "namoa"]
+syn_share = lambda s, m: float((syn_runs[s, m]["reference_share_mean"] if m in MOPSOS else syn[s, m]["reference_share"]))
 N["SynScenarios"] = len(syn_n)
-N["SynNamoaMax"] = fmt(max(float(r["runtime_s"]) for r in syn_n), 2)
-N["SynRunMin"] = f"{min(float(v['runtime_s_mean']) for v in syn_runs.values()):.0f}"
-N["SynRunMax"] = f"{max(float(v['runtime_s_mean']) for v in syn_runs.values()):.0f}"
+N["SynAgree"] = sum(exact_agree(syn, r["scenario"]) for r in syn_n)
+N["SynFrontMax"] = max(int(r["front_size"]) for r in syn_n)
+N["SynNamoaMax"] = fmt(max(alone[r["scenario"]]["namoa"] for r in syn_n), 3)
+for m, p in (("tuned_mopso", "Tuned"), ("pymoo_mopso", "Pymoo")):
+    ts = [alone[r["scenario"]][m] for r in syn_n]
+    N[f"Syn{p}Min"], N[f"Syn{p}Max"] = fmt(min(ts), 1), fmt(max(ts), 1)
+    N[f"Syn{p}RunPct"] = fmt(100 * st.mean(syn_share(r["scenario"], m) for r in syn_n), 1)
+    N[f"Syn{p}Matched"] = sum(syn_share(r["scenario"], f"{m}_pooled") >= 0.9999 for r in syn_n)
 N["SynReps"], N["SynSwarm"], N["SynIters"] = syn_cfg["mopso_repetitions"], syn_cfg["swarm_size"], syn_cfg["iterations"]
 N["RealReps"], N["RealSwarm"], N["RealIters"] = settings["mopso_repetitions"], settings["swarm_size"], settings["iterations"]
 N["MaxExplored"] = f"{settings['max_explored']:,}"
-# amortization
-am = [{k: float(v) for k, v in r.items()} for r in amort]
-t2_step = am[1]["two_tier_s"] - am[0]["two_tier_s"]
-N["AmTOne"] = fmt(am[0]["two_tier_s"] - t2_step, 3)
-N["AmTTwoMs"] = fmt(1000 * t2_step, 3)
-N["AmHundred"] = fmt(am[-1]["two_tier_s"], 3)
-N["AmWsHundred"] = fmt(am[-1]["weighted_astar_s"], 2)
-N["AmMoHundred"] = f"{am[-1]['mopso_s']:,.0f}"
-N["AmBreakeven"] = int(next(r["missions"] for r in am if r["weighted_astar_s"] >= r["two_tier_s"]))
-N["AmWsOneMs"] = fmt(1000 * am[0]["weighted_astar_s"], 1)
+N["ArchiveSize"] = settings["archive_size"]
+# cost over many missions: Tier 1 once + Tier 2 per mission, against re-running a planner per mission
+t1_s = med_t("namoa")
+AM = {"two": lambda n: t1_s + n * t2_s, **{m: (lambda n, m=m: n * med_t(m)) for m in ("namoa", "ltmoa", *MOPSOS)}}
+N["AmHundred"] = fmt(AM["two"](100), 3)
+N["AmNamoaHundred"], N["AmLtmoaHundred"] = fmt(AM["namoa"](100), 1), fmt(AM["ltmoa"](100), 2)
+N["AmTunedHundred"], N["AmPymooHundred"] = (f"{float(f'{AM[m](100):.2g}'):,.0f}" for m in MOPSOS)
+N["AmBreakeven"] = math.ceil(t1_s / (med_t("ltmoa") - t2_s))
 # S3 recheck
 N["SThreeNamoa"] = s3[0]["routes"]
 N["SThreeNamoaSec"] = s3[0]["seconds"]
@@ -189,14 +212,20 @@ def write_table(name, lines):
 
 lines = []
 for r in syn_n:
-    s, p = r["scenario"], syn_p[r["scenario"]]
-    run = syn_runs[s]
-    size, nodes, dens = s.split("_")[0], r["nodes"], float(r["density"])
-    found = round(float(p["reference_share"]) * int(r["front_size"]))
-    run_found = float(run["reference_share_mean"]) * int(r["front_size"])
-    lines.append(f"{size} & {nodes} & {dens:.2f} & {r['front_size']} & {float(r['runtime_s']):.3f} & "
-                 f"{found} & {run_found:.1f} & {float(run['runtime_s_mean']):.0f} & {float(run['hv_ratio_mean']):.4f} \\\\")
+    s = r["scenario"]
+    lines.append(f"{s.split('_')[0]} & {r['nodes']} & {float(r['density']):.2f} & {r['front_size']} & {alone[s]['namoa']:.4f} & "
+                 + " & ".join(f"{100 * syn_share(s, m):.1f} & {100 * syn_share(s, f'{m}_pooled'):.0f} & {alone[s][m]:.1f}"
+                              for m in MOPSOS) + " \\\\")
 write_table("tab_syn.tex", lines)
+
+lines = []
+for m, label in EXACT.items():
+    lines.append(f"{label} & exact & {med_t(m):.3f} & {max(c['t'][m] for c in cases):.2f} & 100.0 & -- & 100.0 \\\\")
+lines.append("\\midrule")
+for m, (label, _) in MOPSOS.items():
+    lines.append(f"{label} & approximate & {med_t(m):.1f} & {max(c['t'][m] for c in cases):.1f} & {mean_pct('run', m)} & "
+                 f"{mean_pct('pooled', m)} & {100 * st.mean(c['hv'][m] for c in cases):.1f} \\\\")
+write_table("tab_methods.tex", lines)
 
 lines = []
 for area, (letter, desc) in AREAS.items():
@@ -211,8 +240,8 @@ lines = []
 for area, (letter, _) in AREAS.items():
     sel = [c for c in cases if c["area"] == area]
     lines.append(f"{letter} & {st.mean(c['front'] for c in sel):.1f} & {max(c['front'] for c in sel)} & "
-                 f"{100 * st.mean(c['share'] for c in sel):.1f} & {sum(c['share'] >= 0.9999 for c in sel)} & "
-                 f"{st.median(c['t1'] for c in sel):.2f} & {st.median(c['tmo'] for c in sel):.1f} \\\\")
+                 + " & ".join(f"{mean_pct('run', m, sel)} & {mean_pct('pooled', m, sel)}" for m in MOPSOS)
+                 + f" & {med_t('namoa', sel):.3f} & " + " & ".join(f"{med_t(m, sel):.1f}" for m in MOPSOS) + " \\\\")
 write_table("tab_real_area.tex", lines)
 
 lines = []
@@ -220,8 +249,8 @@ for w, wl in WINDS.items():
     for b, bl in BANDS.items():
         sel = [c for c in cases if c["wind"] == w and c["od"] == b]
         lines.append(f"{wl} & {bl} & {st.mean(c['front'] for c in sel):.1f} & "
-                     f"{100 * st.mean(c['share'] for c in sel):.1f} & {st.median(c['t1'] for c in sel):.2f} & "
-                     f"{st.median(c['tmo'] for c in sel):.1f} \\\\")
+                     + " & ".join(f"{mean_pct('run', m, sel)} & {mean_pct('pooled', m, sel)}" for m in MOPSOS)
+                     + f" & {med_t('namoa', sel):.3f} \\\\")
 write_table("tab_real_wind.tex", lines)
 
 lines = []
@@ -235,11 +264,9 @@ dummy = TierTwoSelector([([1.0, 1.0, 1.0], [0]), ([2.0, 0.5, 0.5], [0])])
 for name, p in PAYLOAD_PRESETS.items():
     wr, wd, we = dummy._derive_amplified_weights(p["F"], p["W"], p["U"], p["P"])
     sel = [r for r in t2_main if r["preset"] == name]
-    same = [r for r in w_main if r["preset"] == name]
     lines.append(f"{name.replace('_', ' ').title()} & {p['F']} & {p['W']} & {p['U']} & {p['P']} & "
                  f"{wd:.2f} & {we:.2f} & {wr:.2f} & "
-                 f"{100 * sum(r['point_type'] == 'non-extreme' for r in sel) / len(sel):.0f} & "
-                 f"{100 * sum(r['same_path'] == 'True' for r in same) / len(same):.0f} \\\\")
+                 f"{100 * sum(r['point_type'] == 'non-extreme' for r in sel) / len(sel):.0f} \\\\")
 write_table("tab_tier2.tex", lines)
 
 lines = []
@@ -318,52 +345,58 @@ save(fig, "fig_s3_recheck.png")
 # ── synthetic: front sizes and run times ────────────────────────────────────
 names = [r["scenario"].replace("_", " ") for r in syn_n]
 x = np.arange(len(syn_n))
-fig, (a1, a2) = plt.subplots(2, 1, figsize=(8, 5.6), sharex=True)
-nf = [int(r["front_size"]) for r in syn_n]
-pf = [float(syn_p[r["scenario"]]["reference_share"]) * int(r["front_size"]) for r in syn_n]
-rf = [float(syn_runs[r["scenario"]]["reference_share_mean"]) * int(r["front_size"]) for r in syn_n]
-a1.bar(x - 0.27, nf, 0.27, color=C_NAMOA, label="NAMOA* (exact front)")
-a1.bar(x, pf, 0.27, color=C_MOPSO, label=f"MOPSO, {syn_cfg['mopso_repetitions']} runs pooled")
-a1.bar(x + 0.27, rf, 0.27, color="#f2a7b0", label="MOPSO, one run (mean)")
+fig, (a1, a2) = plt.subplots(2, 1, figsize=(8, 5.8), sharex=True)
+a1.bar(x - 0.27, [int(r["front_size"]) for r in syn_n], 0.27, color=C_NAMOA, label="NAMOA* and the other exact planners")
+for i, (m, (label, col)) in enumerate(MOPSOS.items()):
+    a1.bar(x + 0.27 * i, [syn_share(r["scenario"], m) * int(r["front_size"]) for r in syn_n], 0.27, color=col,
+           label=f"{label}, one run (mean)")
+    a2.bar(x + 0.1 + 0.2 * i, [alone[r["scenario"]][m] for r in syn_n], 0.2, color=col, label=f"{label}, one run")
+a2.bar(x - 0.3, [alone[r["scenario"]]["namoa"] for r in syn_n], 0.2, color=C_NAMOA, label="NAMOA*")
+a2.bar(x - 0.1, [st.median(alone[r["scenario"]][m] for m in EXACT if m != "namoa") for r in syn_n], 0.2,
+       color=C_EXACT, label="other exact planners (median of 3)")
 a1.set_ylabel("optimal routes found")
 a1.legend(fontsize=8)
-a2.bar(x - 0.2, [float(r["runtime_s"]) for r in syn_n], 0.4, color=C_NAMOA, label="NAMOA*")
-a2.bar(x + 0.2, [float(syn_runs[r["scenario"]]["runtime_s_mean"]) for r in syn_n], 0.4, color=C_MOPSO,
-       label="MOPSO, one run")
 a2.set_yscale("log")
+a2.set_ylim(top=3000)
 a2.set_ylabel("run time (s, log scale)")
 a2.set_xticks(x, names, rotation=30, ha="right")
-a2.legend(fontsize=8)
+a2.legend(fontsize=8, ncol=2, loc="upper left")
 save(fig, "fig_syn_results.png")
 
 # ── real: share found vs front size, and Tier 1 time vs front size ──────────
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.5, 3.8))
-for w, lab in WINDS.items():
-    sel = [c for c in cases if c["wind"] == w]
-    a1.scatter([c["front"] for c in sel], [100 * c["share"] for c in sel], s=28, color=WIND_C[w], label=lab, alpha=0.85)
-    a2.scatter([c["front"] for c in sel], [c["t1"] for c in sel], s=28, color=WIND_C[w], label=lab, alpha=0.85)
-a2.scatter(fronts, [c["tmo"] for c in cases], s=22, marker="x", color="#555", label="one MOPSO run")
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.5, 4))
+for m, (label, col) in MOPSOS.items():
+    a1.scatter(fronts, [100 * c["run"][m] for c in cases], s=26, facecolor="none", edgecolor=col, label=f"{label}, one run (mean)")
+    a1.scatter(fronts, [100 * c["pooled"][m] for c in cases], s=26, color=col, alpha=0.8, label=f"{label}, {settings['mopso_repetitions']} runs pooled")
+    a2.scatter(fronts, [c["t"][m] for c in cases], s=26, color=col, alpha=0.8, label=f"{label}, one run")
+for m in ("emoa", "ltmoa", "tmda"):
+    a2.scatter(fronts, [c["t"][m] for c in cases], s=12, color=C_EXACT, alpha=0.6,
+               label="EMOA*, LTMOA*, T-MDA" if m == "emoa" else None)
+a2.scatter(fronts, [c["t"]["namoa"] for c in cases], s=26, color=C_NAMOA, alpha=0.9, label="NAMOA*")
 for a in (a1, a2):
     a.set_xscale("log")
     a.set_xlabel("size of the exact front (routes, log scale)")
-a1.set_ylabel("% of the exact front found\nby pooled MOPSO")
+a1.set_ylabel("% of the exact front found")
 a1.set_ylim(0, 105)
 a2.set_yscale("log")
+a2.set_ylim(1e-3, 3e3)
 a2.set_ylabel("run time (s, log scale)")
-a1.legend(fontsize=8, loc="lower left")
-a2.legend(fontsize=8, loc="lower right")
-a1.set_title("MOPSO misses more as the front grows", fontsize=10)
-a2.set_title("NAMOA* time grows with the front", fontsize=10)
+a1.legend(fontsize=7.5, loc="lower left")
+a2.legend(fontsize=7.5, loc="upper left", ncol=2)
+a1.set_title("The swarms miss more as the front grows", fontsize=10)
+a2.set_title("Exact planners stay far below one swarm run", fontsize=10)
 save(fig, "fig_real_share_time.png")
 
 # ── real: scaling with lattice size ─────────────────────────────────────────
 far = [r for r in timing if r["od"] == "far"]
 fig, ax = plt.subplots(figsize=(6, 3.6))
-for key, lab, col, ls in [("t_tier1_s", "NAMOA* (Tier 1)", C_NAMOA, "-"), ("t_mopso_run_s", "one MOPSO run", C_MOPSO, "--")]:
+scale_t = lambda r, m: alone[r["case"]][m]
+for m, lab, col, ls in [("namoa", "NAMOA* (Tier 1)", C_NAMOA, "-"), ("ltmoa", "LTMOA* (fastest exact planner)", C_EXACT, "-"),
+                        *((m, f"{lab}, one run", col, "--") for m, (lab, col) in MOPSOS.items())]:
     for b in (2000, 4000, 6000):
-        v = [float(r[key]) for r in far if int(r["box_m"]) == b]
+        v = [scale_t(r, m) for r in far if int(r["box_m"]) == b]
         ax.scatter([b / 1000] * len(v), v, color=col, s=18, alpha=0.6)
-    med = [st.median(float(r[key]) for r in far if int(r["box_m"]) == b) for b in (2000, 4000, 6000)]
+    med = [st.median(scale_t(r, m) for r in far if int(r["box_m"]) == b) for b in (2000, 4000, 6000)]
     ax.plot([2, 4, 6], med, ls, color=col, label=lab)
 nodes = {b: round(st.mean(int(r["nodes"]) for r in far if int(r["box_m"]) == b)) for b in (2000, 4000, 6000)}
 ax.set_xticks([2, 4, 6], [f"{b // 1000} km box\n(~{nodes[b]} nodes)" for b in (2000, 4000, 6000)])
@@ -374,48 +407,53 @@ save(fig, "fig_real_scaling.png")
 
 # ── real: one example front ─────────────────────────────────────────────────
 EX = "thiruvanmiyur_6000m_sw_monsoon_long"
-case = json.loads((REAL / "cases" / f"{EX}.json").read_text())
-fr = case["fronts"]
+fr = bench["fronts"]["thiruvanmiyur"]          # the SW monsoon long trip of each area is saved here
 nm = np.array(fr["namoa"])
-mo = np.unique(np.round(np.array(fr["mopso_pooled"]), 6), axis=0)  # runs repeat the same routes
-mo = np.array([p for p in mo if not any((q <= p).all() and (q < p).any() for q in mo)])
+assert len(nm) == int(real_m[EX, "namoa"]["front_size"])
+
+
+def unbeaten(pts):
+    pts = np.unique(np.round(np.array(pts), 6), axis=0)        # runs repeat the same routes
+    return np.array([p for p in pts if not any((q <= p).all() and (q < p).any() for q in pts)])
+
+
+mo = {m: unbeaten(fr[f"{m}_pooled"]) for m in MOPSOS}
 picks = [r for r in tier2 if r["case"] == EX]
 fig, axes = plt.subplots(1, 2, figsize=(9.5, 3.8))
 for ax, (i, j, xl, yl) in zip(axes, [(0, 2, "distance (km)", "risk exposure"), (1, 2, "energy (proxy)", "risk exposure")]):
     ax.scatter(nm[:, i], nm[:, j], s=40, facecolor="none", edgecolor=C_NAMOA, label=f"NAMOA* ({len(nm)} routes)")
-    ax.scatter(mo[:, i], mo[:, j], s=18, marker="x", color=C_MOPSO, label=f"pooled MOPSO ({len(mo)} routes)")
-    for k, mk in [("astar_distance", "^"), ("astar_energy", "v"), ("astar_risk", "s")]:
-        p = np.array(fr[k])[0]
-        ax.scatter(p[i], p[j], marker=mk, s=60, color=C_ASTAR, label=k.replace("astar_", "A* ").replace("_", " "))
+    for (m, (label, col)), mk in zip(MOPSOS.items(), "x+"):
+        ax.scatter(mo[m][:, i], mo[m][:, j], s=26, marker=mk, color=col, label=f"{label}, pooled ({len(mo[m])} routes)")
     for r in picks:
         v = [float(r["distance"]), float(r["energy"]), float(r["risk"])]
-        ax.scatter(v[i], v[j], s=110, marker="*", color=C_WS, edgecolor="k", lw=0.4, zorder=5)
-    ax.scatter([], [], s=110, marker="*", color=C_WS, edgecolor="k", lw=0.4, label="Tier 2 picks (4 presets)")
+        ax.scatter(v[i], v[j], s=110, marker="*", color=C_PICK, edgecolor="k", lw=0.4, zorder=5)
+    ax.scatter([], [], s=110, marker="*", color=C_PICK, edgecolor="k", lw=0.4, label="Tier 2 picks (4 presets)")
     ax.set_xlabel(xl)
     ax.set_ylabel(yl)
 axes[1].legend(fontsize=7, loc="upper right")
 save(fig, "fig_real_example_front.png")
-N_EX = {"ExNamoa": len(nm), "ExMopso": len(mo), "ExShare": fmt(100 * float(pooled_real[EX]["reference_share"]), 0)}
+N_EX = {"ExNamoa": len(nm)}
+for m, p in (("tuned_mopso", "Tuned"), ("pymoo_mopso", "Pymoo")):
+    N_EX[f"Ex{p}"] = len(mo[m])
+    N_EX[f"Ex{p}Share"] = fmt(100 * float(real_m[EX, f"{m}_pooled"]["reference_share"]), 0)
 with open(TAB / "numbers.tex", "a") as fh:
     for k, v in N_EX.items():
         fh.write(f"\\newcommand{{\\{k}}}{{{v}}}\n")
 
 # ── amortization ────────────────────────────────────────────────────────────
-n = [r["missions"] for r in am]
+n = np.arange(1, 101)
 fig, ax = plt.subplots(figsize=(7, 3.8))
-ax.plot(n, [r["two_tier_s"] for r in am], color=C_NAMOA, lw=2.2, label="two-tier: Tier 1 once + Tier 2 per mission")
-ax.annotate(f"Tier 1 once: {N['AmTOne']} s\n+ Tier 2 per mission: {N['AmTTwoMs']} ms\n"
-            f"= {N['AmHundred']} s after 100 missions", (100, am[-1]["two_tier_s"]), xytext=(-150, 18),
+for m, lab, col in [("pymoo_mopso", "pymoo MOPSO, re-run per mission", C_PYMOO), ("tuned_mopso", "Tuned MOPSO, re-run per mission", C_MOPSO),
+                    ("ltmoa", "LTMOA*, re-run per mission", C_EXACT), ("two", "two-tier: Tier 1 once + Tier 2 per mission", C_NAMOA)]:
+    ax.plot(n, [AM[m](k) for k in n], color=col, lw=2, label=lab)
+ax.annotate(f"Tier 1 once: {N['TOneMedian']} s\n+ Tier 2 per mission: {N['TTwoMedianMs']} ms\n"
+            f"= {N['AmHundred']} s after 100 missions", (100, AM["two"](100)), xytext=(-150, -45),
             textcoords="offset points", fontsize=8, color=C_NAMOA)
-ax.plot(n, [r["weighted_astar_s"] for r in am], color=C_WS, lw=2, label="weighted-sum A*, re-run per mission")
-ax.plot(n, [r["mopso_s"] for r in am], color=C_MOPSO, lw=2, label="MOPSO, re-run per mission")
-ax.axvline(N["AmBreakeven"], color="#888", lw=0.8, ls="--")
-ax.annotate(f"break-even with weighted-sum A*\nat {N['AmBreakeven']} missions", (N["AmBreakeven"], 0.05),
-            xytext=(8, 0), textcoords="offset points", fontsize=8, color="#555")
 ax.set_yscale("log")
+ax.set_ylim(1e-4, 2e5)
 ax.set_xlabel("number of missions on the same route pair")
 ax.set_ylabel("total compute time (s, log scale)")
-ax.legend(fontsize=8, loc="lower right")
+ax.legend(fontsize=8, loc="upper left", ncol=2)
 save(fig, "fig_amortization.png")
 
 # ── Tier 2 pick types ───────────────────────────────────────────────────────
@@ -435,7 +473,8 @@ save(fig, "fig_tier2_picks.png")
 
 # ── airspace figures from the benchmark run ─────────────────────────────────
 shutil.copy(SYN / "benchmark_graphs.png", FIG / "fig_syn_graphs.png")
-im3 = Image.open(REAL / "airspace_3d" / "guindy_cells.png")
+# 3D view drawn once, with the first full run; the maps are the same
+im3 = Image.open(REPO / "Implementation/outputs/benchmarks_real_full/airspace_3d/guindy_cells.png")
 im3.crop((0, 60, *im3.size)).save(FIG / "fig_airspace_3d.png")  # drop baked-in title (rows 17-39)
 img = Image.open(REAL / "real_terrain_maps.png").convert("RGB")
 draw = ImageDraw.Draw(img)
