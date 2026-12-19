@@ -1,0 +1,87 @@
+% Proposed system architecture, Phase 1 / Phase 2 highlighted, tall version for the report (15.2 cm wide, 1:1).
+% The deck uses arch_lanes_wide.tex; keep both in step.
+% Needs tikz libraries arrows.meta and shapes.geometric.
+\begin{tikzpicture}[
+  ttl/.style={font=\linespread{1}\sffamily\bfseries\fontsize{9}{10.5}\selectfont},
+  every node/.style={font=\linespread{1}\sffamily\fontsize{7.5}{9.2}\selectfont},
+  box/.style={rectangle, rounded corners=2.5pt, align=center, text width=3.65cm, minimum width=3.9cm,
+              minimum height=1.8cm, inner sep=2pt, line width=0.8pt},
+  pone/.style={draw=blue!60!black, fill=blue!8},
+  ptwo/.style={draw=green!45!black, fill=green!13},
+  pplan/.style={draw=orange!85!black, fill=orange!13, dashed},
+  data/.style={rectangle, align=center, text width=2.6cm, minimum width=2.75cm, minimum height=1.15cm,
+               inner sep=1pt, line width=0.6pt, draw=black!45, fill=white},
+  lane/.style={fill=black!5, draw=none, rounded corners=3pt},
+  strip/.style={rounded corners=3pt, draw=none},
+  stxt/.style={rotate=90, align=center, text=white},
+  flow/.style={-{Stealth[length=2.1mm]}, line width=0.8pt, draw=black!75, rounded corners=2pt},
+  lbl/.style={inner sep=2.8pt, text=black!85}
+]
+\newcommand{\modt}[1]{{\bfseries\fontsize{9}{10.5}\selectfont #1}\\[1.5pt]}
+% ---------- lanes ----------
+\fill[lane] (0,0) rectangle (10.3,-1.6);
+\fill[lane] (0,-2.1) rectangle (10.3,-6.95);
+\fill[lane] (0,-7.45) rectangle (10.3,-11.0);
+\fill[lane] (0,-11.5) rectangle (10.3,-16.4);
+\fill[lane] (10.9,-2.1) rectangle (15.2,-16.4);
+\fill[strip, black!55]          (0,0) rectangle (0.9,-1.6);
+\fill[strip, blue!35!black]     (0,-2.1) rectangle (0.9,-6.95);
+\fill[strip, blue!35!black]     (0,-7.45) rectangle (0.9,-11.0);
+\fill[strip, black!55]          (0,-11.5) rectangle (0.9,-16.4);
+\node[stxt] at (0.45,-0.8)    {\bfseries INPUTS};
+\node[stxt] at (0.45,-4.525)  {{\bfseries\fontsize{9}{10}\selectfont TIER 1}\\once per region};
+\node[stxt] at (0.45,-9.225)  {{\bfseries\fontsize{9}{10}\selectfont TIER 2}\\every delivery};
+\node[stxt] at (0.45,-13.95)  {\bfseries FLIGHT};
+\node[text=black!70] at (13.05,-2.4) {\bfseries EVIDENCE};
+% ---------- inputs ----------
+\node[data] at (2.525,-0.8) {\textbf{Map (OSM)}\\buildings, zones};
+\node[data] at (5.6,-0.8)   {\textbf{Terrain (DEM)}\\Copernicus 30\,m};
+\node[data] at (8.675,-0.8) {\textbf{Weather}\\wind, gust, rain};
+% ---------- tier 1 ----------
+\node[box,pone] (m1) at (3.1,-3.65) {\modt{M1 Airspace Graph}3-D lattice; distance, energy\\and risk per edge; weather gate};
+\node[box,pone] (m2) at (8.1,-3.65) {\modt{M2 NAMOA* Search}exact set of best trade-off\\routes (Pareto front)};
+\node[cylinder, shape border rotate=90, aspect=0.12, align=center, text width=3.6cm, minimum width=3.9cm,
+      minimum height=1.5cm, inner sep=1pt, line width=0.8pt, pone] (st) at (8.1,-6.0)
+      {\modt{Pareto Front Store}one front per delivery point};
+% ---------- tier 2 ----------
+\node[rounded corners=7pt, draw=black!70, fill=white, line width=0.8pt, minimum height=0.55cm, inner xsep=8pt]
+      (op) at (3.1,-7.95) {\bfseries\fontsize{9}{10.5}\selectfont Operator};
+\node[box,ptwo] (m10) at (3.1,-9.85) {\modt{M10 Operator UI}payload presets and sliders, route map, ``why this route''};
+\node[box,pone] (m4)  at (8.1,-9.85) {\modt{M4 Payload Selector}tags $\rightarrow$ weights $\rightarrow$ best route;\\battery check, weather HOLD};
+% ---------- flight ----------
+\node[box,pone]  (m6)  at (3.1,-12.75) {\modt{M6 Mission Export}\texttt{.plan} and \texttt{.waypoints} for QGroundControl};
+\node[box,pone]  (m7)  at (8.1,-12.75) {\modt{M7 Gazebo + SITL}simulated flight over the real city map};
+\node[box,pplan] (m11) at (3.1,-15.15) {\modt{M11 UAV Hardware}F450, Pixhawk, GPS, radio, payload release};
+\node[box,pplan] (m12) at (8.1,-15.15) {\modt{M12 Field Trials}campus flights: route error,\\landing, latency};
+% ---------- evidence ----------
+\tikzset{side/.style={text width=3.5cm, minimum width=3.8cm}}
+\node[box,side,pone] (m3) at (13.05,-3.65) {\modt{M3 Baselines}A* $\times$3, weighted-sum A*,\\MOPSO};
+\node[box,side,pone, minimum height=1.5cm] (m5) at (13.05,-6.0) {\modt{M5 Metrics}HV, IGD, IGD+, $I_{\varepsilon+}$};
+\node[box,side,ptwo] (m8) at (13.05,-9.85) {\modt{M8 Benchmarking}72 real-map cases,\\risk-weight sensitivity, AHP};
+\node[box,side,ptwo, minimum height=4.2cm] (m9) at (13.05,-13.95)
+     {\modt{M9 Validation}flight stack and faults\\[3pt]map, terrain and weather against reference data\\[3pt]energy model against measured flights};
+% ---------- flows ----------
+\draw[flow] (3.1,-1.6) -- (m1.north);
+\draw[flow] (m1) -- node[lbl,above]{graph} (m2);
+\draw[flow] ([xshift=1.4cm]m1.north) -- ++(0,0.33) -| (10.6,-3.65) -- (m3.west);
+\draw[flow] (m2) -- node[lbl,right]{front} (st);
+\draw[flow, densely dashed] (st.west) -| node[lbl,pos=0.26,above]{rebuild if weather drifts} node[lbl,pos=0.26,below]{or front expires} (m1.south);
+\draw[flow] (st.south) -- node[lbl,right,align=left,pos=0.6]{stored front,\\no new search} (m4.north);
+\draw[flow] (op) -- node[lbl,right]{describes payload} (m10);
+\draw[flow] ([yshift=3mm]m10.east) -- node[lbl,above]{tags} ([yshift=3mm]m4.west);
+\draw[flow] ([yshift=-3mm]m4.west) -- node[lbl,below]{route} ([yshift=-3mm]m10.east);
+\draw[flow] (m10) -- node[lbl,right]{chosen route} (m6);
+\draw[flow] (m6) -- node[lbl,above]{mission} (m7);
+\draw[flow] (m6) -- node[lbl,right]{MAVLink} (m11);
+\draw[flow] (m11) -- (m12);
+\draw[flow] (m3) -- node[lbl,right]{routes} (m5);
+\draw[flow] (st.east) -- node[lbl,above]{front} (m5.west);
+\draw[flow] (m5) -- node[lbl,right]{scores} (m8);
+\draw[flow] (m4) -- node[lbl,above]{picks} (m8);
+\draw[flow] (m7.east) -- node[lbl,above]{logs} (m7.east -| m9.west);
+\draw[flow] (m12.east) -- node[lbl,above]{logs} (m12.east -| m9.west);
+% ---------- legend ----------
+\foreach \y/\st/\t in {-0.25/pone/{Phase 1, done}, -0.8/ptwo/{Phase 2, done}, -1.35/pplan/{Phase 2, planned}}{
+  \node[rectangle, rounded corners=1.5pt, minimum width=0.75cm, minimum height=0.38cm, line width=0.8pt, \st] at (11.5,\y) {};
+  \node[anchor=west] at (12.05,\y) {\t};}
+\end{tikzpicture}

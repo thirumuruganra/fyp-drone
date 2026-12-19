@@ -9,7 +9,7 @@
 \usepackage{longtable}
 \usepackage{xurl}
 \usepackage{needspace}
-\usetikzlibrary{arrows.meta}
+\usetikzlibrary{arrows.meta,shapes.geometric}
 \setlength{\emergencystretch}{2em}
 \graphicspath{{figures/}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -189,15 +189,19 @@ performance evaluation (from the Phase~1 report).}\label{fig:methodology}
 
 Figure~\ref{fig:arch} shows the system architecture with every module of both phases.
 Blue boxes were completed in Phase~1, green boxes are the Phase~2 modules completed for
-this review, and dashed orange boxes are the Phase~2 modules still to be done. The
-planning pipeline runs along the top row: environment data, airspace graph, Tier~1 and
-Tier~2, with the operator interface calling Tier~2. The middle row holds the evaluation
-chain and the mission path to the simulator. The bottom row holds the validation module
-and the hardware path, which ends in field trials whose logs feed back into validation.
+this review, and dashed orange boxes are the Phase~2 modules still to be done. The main
+flow runs from top to bottom. Map, terrain and weather data build the airspace graph.
+Tier~1 searches it once per region and stores the Pareto front, which is rebuilt only when
+the weather drifts or the front expires. Tier~2 runs for every delivery: the operator
+describes the payload, and the selector picks a route from the stored front without a new
+search. The chosen route is exported as a mission and flown first in simulation, then on
+the real drone. The evidence column on the right holds the modules that check this
+pipeline: baselines, metrics and benchmarking for the two tiers, and validation, which
+takes the logs of the simulated and real flights.
 
 \begin{figure}[H]
 \centering
-\resizebox{\textwidth}{!}{\input{../diagrams/arch_phases.tex}}
+\resizebox{\textwidth}{!}{\input{../diagrams/arch_lanes.tex}}
 \caption[Proposed system architecture, Phase~1 and Phase~2]{Proposed system architecture.
 Blue: Phase~1 (done). Green: Phase~2 (done for this review). Dashed orange: Phase~2
 (planned).}\label{fig:arch}
