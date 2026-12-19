@@ -1,0 +1,7 @@
+area,nodes,cop30_min_m,cop30_max_m,cop30_minus_srtm_bias_m,cop30_minus_srtm_p95_abs_m,cop30_minus_srtm_max_abs_m,cop30_minus_aw3d30_bias_m,cop30_minus_aw3d30_p95_abs_m,cop30_minus_aw3d30_max_abs_m,nodes_agl_ge_105m,nodes_already_blocked_gt_120m,nodes_that_would_exceed_120m_if_cop30_is_high
+thiruvanmiyur,961,-1.9,20.4,1.09,4.402,11.2,0.137,4.303,40.62,1,1,0
+t_nagar,961,0.5,20.8,1.137,4.906,10.77,-0.92,5.182,32.81,0,0,0
+guindy,961,1.0,73.9,1.676,5.122,11.04,0.133,4.826,30.08,0,0,0
+anna_nagar,961,3.6,22.6,0.967,4.45,10.85,-0.752,4.452,18.96,0,0,0
+velachery,961,-3.0,22.8,2.296,5.578,10.17,0.253,4.68,55.42,6,2,0
+sholinganallur,961,-0.4,20.2,1.556,5.055,14.55,0.368,4.582,24.59,0,0,0

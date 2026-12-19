@@ -293,6 +293,23 @@ All three runs used `thiru_demo` with real OSM and DEM data and `--preset fragil
   - The real OSM / Open-Meteo build, because the network policy blocks it.
   - Run Phase 0 and the Phase 2 gates (load the world, drop-test roof and ground, check real-time factor) on the WSL machine before any experiments.
 
+## Plan E validation tools (SITL batches, no hardware)
+
+Results: `validation/summary.md`; plan and status: `../plans/E_sitl_flight_validation.md`. Run inside WSL with the venv, from `Simulation/`. SITL here is the built-in `quad` model (wind and fault parameters only act there), several instances in parallel (ports 5762 + 10 x slot).
+
+```bash
+python sitl_validation_batch.py fly missions/<run_id> ... --batch e1 --parallel 8 --speedup 5     # nominal flights, mission's own wind
+python sitl_validation_batch.py fly missions/<run_id> ... --batch e2 --fault rc_loss gps_loss --variant default smartrtl
+python sitl_validation_batch.py hover --batch e3_hover --dirs 0 90 180 270                        # gust sweep, GUIDED hold
+python sitl_validation_batch.py rtl missions/<run_id> ...                                          # plain-RTL return line vs roofs / NFZ
+python sitl_validation_batch.py latency missions/<run_id> --runs 20
+python gcs_import_check.py missions/<run_id> --url tcp:127.0.0.1:5762 --impl-export                # file -> upload -> read-back
+bash gazebo/headless_flight.sh <region_id> missions/<run_id>                                       # one Gazebo flight, no GUI (calm)
+python validation_summary.py                                                                       # rebuild validation/summary.{csv,md}
+```
+
+`sitl_wind_sweep.py set --event seq5 SIM_RC_FAIL 1` injects any parameter at a time (`t30`) or mission item (`seq5`) during a runner flight; `sim_state.csv` (true position, built-in physics only) is scored with `evaluate_gazebo_run.py --track sim`. Repeats of one mission in SITL are almost identical, so vary route, wind or direction instead of repeating.
+
 ## Known limits
 
 - The terrain is Copernicus 90 m (a DSM) with a 10th-percentile filter. It is approximate ground, and Thiruvanmiyur is nearly flat (about 0–15 m).

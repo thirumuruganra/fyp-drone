@@ -30,6 +30,8 @@ TELEMETRY_FIELDS = {
     "LOCAL_POSITION_NED": ("local_position.csv", ["wall_s", "time_boot_ms", "x_n", "y_e", "z_d", "vx", "vy", "vz"]),
     "ATTITUDE": ("attitude.csv", ["wall_s", "time_boot_ms", "roll", "pitch", "yaw"]),
     "BATTERY_STATUS": ("battery.csv", ["wall_s", "voltage_v", "current_a", "remaining_pct"]),
+    # built-in SITL physics only: true position (the EKF track drifts when GPS is lost); no timestamp in the message
+    "SIM_STATE": ("sim_state.csv", ["wall_s", "time_boot_ms", "lat", "lon", "alt_msl_m"]),
 }
 EVENT_FIELDS = ["wall_s", "event", "seq", "detail"]
 
@@ -49,6 +51,7 @@ class MavlinkLogger:
         self._ev.writerow(EVENT_FIELDS)
         self._txt = open(self.run_dir / "statustext.log", "w", encoding="utf-8")
         self.last_mission_seq: Optional[int] = None
+        self._boot_ms = 0
 
     def event(self, event: str, seq=None, detail: str = ""):
         self._ev.writerow([f"{time.time():.3f}", event, "" if seq is None else seq, detail])
@@ -58,6 +61,7 @@ class MavlinkLogger:
         t = msg.get_type()
         now = f"{time.time():.3f}"
         w = self._writers.get(t)
+        self._boot_ms = getattr(msg, "time_boot_ms", self._boot_ms)
         if t == "GLOBAL_POSITION_INT":
             w.writerow([now, msg.time_boot_ms, msg.lat / 1e7, msg.lon / 1e7, msg.alt / 1000.0,
                         msg.relative_alt / 1000.0, msg.vx / 100.0, msg.vy / 100.0, msg.vz / 100.0,
@@ -70,6 +74,8 @@ class MavlinkLogger:
             v = [x for x in msg.voltages if x != 65535]
             w.writerow([now, sum(v) / 1000.0 if v else "", msg.current_battery / 100.0
                         if msg.current_battery >= 0 else "", msg.battery_remaining])
+        elif t == "SIM_STATE":
+            w.writerow([now, self._boot_ms, msg.lat, msg.lon, msg.alt])
         elif t == "MISSION_CURRENT":
             if msg.seq != self.last_mission_seq:
                 self.last_mission_seq = msg.seq

@@ -1,0 +1,95 @@
+{
+ "f5": {
+  "hours_compared": 8758,
+  "obs_hours_in_year": 8758,
+  "obs_nogo_reasons_hours": {
+   "low visibility": 28,
+   "gusts": 296,
+   "thunderstorm": 261
+  },
+  "replay": [
+   {
+    "requests": "every hour, 24 h",
+    "hours_replayed": 8758,
+    "rebuilds": 3168,
+    "rebuilds_per_day": 8.679,
+    "max_rebuilds_in_a_day": 16,
+    "days_with_zero_rebuilds": 0,
+    "reason_no stored front": 1,
+    "reason_expired": 1430,
+    "reason_go/no-go flip": 1254,
+    "reason_gusts": 755,
+    "reason_wind direction": 537,
+    "reason_wind speed": 238
+   },
+   {
+    "requests": "daylight hours only",
+    "hours_replayed": 4378,
+    "rebuilds": 1710,
+    "rebuilds_per_day": 4.691,
+    "max_rebuilds_in_a_day": 9,
+    "days_with_zero_rebuilds": 0,
+    "reason_no stored front": 1,
+    "reason_expired": 917,
+    "reason_gusts": 516,
+    "reason_go/no-go flip": 756,
+    "reason_wind speed": 204,
+    "reason_wind direction": 462
+   }
+  ]
+ },
+ "f3": {
+  "features": 526,
+  "unique_geometries": 360,
+  "by_kind": {
+   "office=government": 190,
+   "boundary=protected_area": 3,
+   "landuse=military": 19,
+   "amenity=prison": 3,
+   "military=base": 7,
+   "aeroway=gate": 104,
+   "aeroway=windsock": 4,
+   "aeroway=tower": 2,
+   "aeroway=holding_position": 9,
+   "aeroway=navigationaid": 3,
+   "aeroway=runway": 5,
+   "aeroway=taxiway": 123,
+   "aeroway=stopway": 2,
+   "aeroway=jet_bridge": 12,
+   "aeroway=apron": 12,
+   "aeroway=aerodrome": 2,
+   "aeroway=hangar": 21,
+   "aeroway=terminal": 3,
+   "military=barracks": 2
+  },
+  "maa_5km": {
+   "points_in_5km_circle": 1800,
+   "points_with_osm_data": 976,
+   "covered_by_osm_zone": 381,
+   "coverage_share": 0.39,
+   "airport_ref_point_inside_osm_zone": true
+  }
+ },
+ "f4": {
+  "areas_done": [
+   "thiruvanmiyur",
+   "t_nagar",
+   "guindy",
+   "anna_nagar",
+   "velachery",
+   "sholinganallur"
+  ],
+  "failed": []
+ },
+ "f1_f2": {
+  "ob_available": true
+ },
+ "campus": {
+  "centre": [
+   12.75191,
+   80.19701
+  ],
+  "ssn_feature_found": true,
+  "buildings": 50
+ }
+}

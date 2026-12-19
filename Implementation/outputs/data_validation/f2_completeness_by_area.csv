@@ -1,0 +1,7 @@
+area,cells,ob_built_cells,ob_built_cells_with_osm,completeness_cells,osm_area_over_ob_area,corr_osm_density_vs_ob_frac,cells_ob_taller_gt5m,cells_ob_taller_gt_clearance,cells_flight_below_ob_roof,cells_flight_below_ob_p95_roof,cells_roof_margin_lt_clearance,max_ob_minus_osm_m
+thiruvanmiyur,961,500,491,0.982,0.6515,0.818,296,117,30,22,54,83.0
+t_nagar,961,887,882,0.9944,0.7262,0.648,536,236,33,11,87,71.9
+guindy,961,713,690,0.9677,0.6687,0.796,398,139,15,2,66,60.2
+anna_nagar,961,860,835,0.9709,0.5901,0.574,422,131,24,9,47,79.0
+velachery,961,714,701,0.9818,0.6146,0.828,334,136,32,17,65,76.8
+sholinganallur,961,428,241,0.5631,0.3675,0.651,546,199,42,27,64,88.1

@@ -8,3 +8,13 @@ RNGFND1_TYPE 0
 # Precision landing off. gazebo-iris.parm enables it (PLND_ENABLED 1, PLND_TYPE 3, PLND_STRICT 1) for an
 # IR-LOCK beacon the city world does not have ("PrecLand: Failsafe Measures" during LAND).
 PLND_ENABLED 0
+
+# Failsafes (Plan E2, built-in SITL, 3S pack: 3.6 / 3.4 V per cell). ArduPilot defaults do nothing on low battery, and
+# LAND / EKF-LAND drops the vehicle straight down wherever it is (onto a roof in 2 of 4 GPS-loss runs). SmartRTL
+# retraces the flown path, which the planner already cleared. 3 / 4 = "SmartRTL or RTL" / "SmartRTL or Land".
+FS_THR_ENABLE 4
+BATT_LOW_VOLT 10.8
+BATT_CRT_VOLT 10.2
+BATT_FS_LOW_ACT 3
+BATT_FS_CRT_ACT 4
+FENCE_ACTION 3

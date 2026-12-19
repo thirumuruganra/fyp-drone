@@ -57,6 +57,10 @@ def load_track(run_dir: Path, bundle: RegionBundle, prefer: str = "gz"):
     gz = _read_csv(run_dir / "gz_pose.csv")
     if prefer == "gz" and gz and len(gz["x"]) > 10:
         return gz["wall_s"], gz["sim_s"], np.column_stack([gz["x"], gz["y"], gz["z"]]), "gazebo"
+    ss = _read_csv(run_dir / "sim_state.csv")
+    if prefer == "sim" and ss and len(ss["lat"]) > 10:          # true position, built-in SITL physics only
+        x, y = bundle.world_frame.to_local(ss["lat"] / 1e7, ss["lon"] / 1e7)
+        return ss["wall_s"], ss["time_boot_ms"] / 1000.0, np.column_stack([x, y, ss["alt_msl_m"] - bundle.h_home]), "sim_truth"
     gp = _read_csv(run_dir / "global_position.csv")
     if not gp or len(gp["lat"]) < 2:
         raise SystemExit(f"{run_dir}: no telemetry (gz_pose.csv / global_position.csv)")
@@ -259,7 +263,7 @@ def plot_run(run_dir, bundle, meta, xyz, plan, z_amsl, ground, roofb):
 def main(argv=None):
     p = argparse.ArgumentParser(description="Evaluate SITL runs against their planned routes.")
     p.add_argument("run_dirs", nargs="+")
-    p.add_argument("--track", choices=["gz", "mavlink"], default="gz")
+    p.add_argument("--track", choices=["gz", "mavlink", "sim"], default="gz")
     p.add_argument("--no-plots", action="store_true")
     a = p.parse_args(argv)
     rows = []
