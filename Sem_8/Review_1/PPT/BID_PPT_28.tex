@@ -168,7 +168,7 @@
         \item 6 real-region lattices, 3 winds, 3 trip lengths + box scaling = \textbf{72 cases}
         \item vs.\ EMOA*, LTMOA*, T-MDA (exact) and 2 MOPSOs, 30 full runs each
         \item each of 11 risk weights $\times0.5$, $\times1.5$, full \NAMOA{} re-search
-        \item AHP tool: $11\times11$ matrix $\rightarrow$ weights + CR; to be filled with the guide
+        \item AHP tool: $11\times11$ matrix $\rightarrow$ weights + CR
       \end{itemize}
     \end{block}
     \column{0.35\textwidth}
@@ -354,9 +354,9 @@
         Fault & ArduPilot defaults & Proposed settings\\
         \midrule
         RC loss & RTL, 8/8 & SmartRTL, 8/8\\
-        Low battery & \textcolor{red}{no action, 0/4} & RTL / SmartRTL, 8/8\\
-        Critical battery & \textcolor{red}{no action, 0/4} & LAND / SmartRTL, 8/8\\
-        GPS loss & \textcolor{red}{LAND in place, 2/4} & open risk\\
+        Low battery & no action, 0/4 & RTL / SmartRTL, 8/8\\
+        Critical battery & no action, 0/4 & LAND / SmartRTL, 8/8\\
+        GPS loss & LAND in place, 2/4 & open risk\\
         GPS glitch 55\,m & not detected & recorded\\
         Weak motor & 4/4 & same\\
         Geofence & RTL, 4/4 & SmartRTL, 4/4\\

@@ -372,9 +372,6 @@ F450 propeller guards, set of 4 & 1 & Safety during first flights\\
 \end{tabularx}
 \end{table}
 
-The servo arm and release hook will be made in the lab or 3D printed. The charger needs a
-separate 12\,V supply.
-
 \subsection{Phase~2 module M12: Field trials}
 
 \textbf{Purpose.} Confirm on a real drone what M9 showed in simulation.
@@ -426,8 +423,7 @@ each preset's pick stays the same.
 
 \textbf{AHP tool} (\texttt{ahp.py}). Reads an $11\times 11$ pairwise comparison matrix,
 returns the principal eigenvector as weights and Saaty's consistency ratio (accepted below
-0.1). It is tested on a published example matrix. The matrix itself will be filled by the
-team with the guide.
+0.1). It is tested on a published example matrix.
 
 \section{M9: Real-world Validation Without Hardware}
 
@@ -493,17 +489,17 @@ have unit tests that need no GUI. The interface also has light and dark themes.
 
 \section{M8: Benchmark on Real-region Lattices}
 
-\NAMOA{} hit its search limit in none of the 72 cases, so every front it returned is
+\textbf{\NAMOA{}} hit its search limit in none of the 72 cases, so every front it returned is
 complete. EMOA*, LTMOA* and T-MDA returned exactly the same front in all 72, and no swarm
-route dominated a \NAMOA{} route. Across the 54 main cases the front held a median of
+route dominated a \textbf{\NAMOA{}} route. Across the 54 main cases the front held a median of
 28 routes (2 to 286). Table~\ref{tab:methods} compares the planners and
 Table~\ref{tab:area} splits the results by area.
 
-\NAMOA{} is the slowest of the four exact planners; LTMOA* is about 2.2 times faster. This
-does not limit the system, because \NAMOA{} still takes a median of only 0.013\,s per case (at
+\textbf{\NAMOA{}} is the slowest of the four exact planners; LTMOA* is about 2.2 times faster. This
+does not limit the system, because \textbf{\NAMOA{}} still takes a median of only 0.013\,s per case (at
 most 0.88\,s), and any of the other three could replace it without changing the front that
 Tier~2 reads. The gap to the swarms is of another size: one run takes 6.9\,s (tuned) or
-18.7\,s (pymoo), roughly 530 and 1,400 times the \NAMOA{} time.
+18.7\,s (pymoo), roughly 530 and 1,400 times the \textbf{\NAMOA{}} time.
 
 \begin{table}[H]
 \centering\caption[All planners over the 54 main cases]{All planners over the 54 main cases. ``Found'' is the share of the exact front,
@@ -512,7 +508,7 @@ averaged over cases; swarm times are for one run}\label{tab:methods}\small
 \toprule
 Planner & Kind & \makecell{Median\\time (s)} & \makecell{Longest\\time (s)} & \makecell{Found,\\one run (\%)} & \makecell{Found, 30 runs\\pooled (\%)}\\
 \midrule
-NAMOA* (ours) & exact & 0.013 & 0.88 & 100.0 & -- \\
+\textbf{\NAMOA{}} (ours) & exact & 0.013 & 0.88 & 100.0 & -- \\
 EMOA* & exact & 0.006 & 0.10 & 100.0 & -- \\
 LTMOA* & exact & 0.006 & 0.15 & 100.0 & -- \\
 T-MDA & exact & 0.007 & 0.36 & 100.0 & -- \\
@@ -529,7 +525,7 @@ pymoo MOPSO & approximate & 18.7 & 19.6 & 71.6 & 83.5 \\
 \toprule
 & \multicolumn{2}{c}{Exact front} & \multicolumn{2}{c}{Tuned MOPSO found (\%)} & \multicolumn{2}{c}{pymoo MOPSO found (\%)} & \multicolumn{3}{c}{Median time (s)}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}
-Area & mean & largest & one run & pooled & one run & pooled & \NAMOA{} & Tuned & pymoo\\
+Area & mean & largest & one run & pooled & one run & pooled & \textbf{\NAMOA{}} & Tuned & pymoo\\
 \midrule
 A coastal & 30.8 & 71 & 61.9 & 72.0 & 72.0 & 82.3 & 0.028 & 5.8 & 18.8 \\
 B commercial & 28.2 & 42 & 82.4 & 97.6 & 67.2 & 88.8 & 0.013 & 10.4 & 18.9 \\
@@ -556,6 +552,50 @@ found by each swarm (hollow: one run, filled: 30 runs pooled). Right: run time o
 planners. Both against the size of the exact front.}\label{fig:sharetime}
 \end{figure}
 
+\textbf{How \textbf{\NAMOA{}} was improved.} Phase~1 guided the search with the straight-line distance
+to the goal, used as the estimate for both distance and energy, and had no estimate for
+risk, so many partial routes were expanded
+that could never reach the front. One backward Dijkstra search per objective now gives the
+cheapest remaining distance, energy and risk from every node. These are still lower bounds,
+so the front stays exact: the routes and the Tier~2 picks did not change
+(Table~\ref{tab:improve}). This is the same heuristic that EMOA*, LTMOA* and T-MDA use in
+their papers, so the change removes \textbf{\NAMOA{}}'s handicap and does not put it ahead of them:
+it was about 20 times slower than LTMOA* before and is about 2 times slower now.
+
+\begin{table}[H]
+\centering\caption[NAMOA* before and after the heuristic change]{\textbf{\NAMOA{}} before and after the
+heuristic change, on the 72 real-region cases. Timed in its own session, so the new median
+differs slightly from Table~\ref{tab:methods}}\label{tab:improve}\small
+\begin{tabular}{l r r}
+\toprule
+Measure & Straight-line & Backward search\\
+\midrule
+Median time (s) & 0.125 & 0.015\\
+Longest time (s) & 5.37 & 0.89\\
+Median partial routes expanded & 4,095 & 233\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The likely source of the remaining gap is how each planner discards partial routes
+(Table~\ref{tab:exact}). EMOA* and LTMOA* take partial routes in order of distance, so they
+only need to compare energy and risk. \textbf{\NAMOA{}} orders them by all three costs together and
+therefore compares all three, and also removes older routes that a new one beats.
+
+\begin{table}[H]
+\centering\caption{How the four exact planners differ}\label{tab:exact}\small
+\begin{tabularx}{\textwidth}{L{2.4cm} Y Y}
+\toprule
+Planner & Next partial route taken & Dominance check at a node\\
+\midrule
+\textbf{\NAMOA{}} (ours) & Smallest combined size of the three estimated costs & All three costs; beaten routes removed\\
+EMOA* & Shortest distance first & Energy and risk only, sorted list with binary search\\
+LTMOA* & Shortest distance first & Energy and risk only, plain list\\
+T-MDA & Shortest distance first, one queued route per node & All three costs\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \textbf{Tier~2.} A pick takes a median of 0.033\,ms. Of 216 preset picks, 81.5\% were
 compromise routes rather than the shortest, cheapest or safest (Figure~\ref{fig:tier2}). The
 225-tag sweep had no monotonicity violation. Serving 100 parcels from one stored front takes
@@ -576,7 +616,7 @@ hypervolume was kept. A stored front therefore cannot be reused across a large w
 change, which is why the store refreshes on weather drift.
 
 \textbf{Risk-weight sensitivity.} Scaling each of the 11 risk weights by 0.5 or 1.5 left the
-pick unchanged in 84.5\% of 6,336 combinations with a full \NAMOA{} re-search (88.7\% when
+pick unchanged in 84.5\% of 6,336 combinations with a full \textbf{\NAMOA{}} re-search (88.7\% when
 the saved fronts are only re-costed, so re-costing is about 4 points optimistic).
 Table~\ref{tab:sens} lists the weights that matter. Population exposure, restricted-zone
 buffer and building proximity move the picks most, so these are the weights the AHP
@@ -749,7 +789,7 @@ Table~\ref{tab:compare} compares the system with the works reviewed in Phase~1.
 \toprule
 \textbf{Property} & \textbf{Chokkalingam \& Ganesan \cite{r1}} & \textbf{Tsoutsouras et al.\ \cite{r10}} & \textbf{Ren et al.\ \cite{r3}} & \textbf{This work}\\
 \midrule
-Front construction & POPSO, stochastic & None & CDNSGA-II, stochastic & \NAMOA{}, exact, deterministic\\
+Front construction & POPSO, stochastic & None & CDNSGA-II, stochastic & \textbf{\NAMOA{}}, exact, deterministic\\
 Final selection & Weighted sum, tuned per mission & Not applicable & Crowding distance & Utility from payload tags over the full front\\
 Payload in selection & No & Mass in the energy model & No & Fragility, weight class, urgency, priority\\
 Wind in edge costs & Speed only, uniform factor & None & None & Headwind and crosswind per edge, gust, weather gate\\
@@ -759,7 +799,7 @@ Front reuse & Re-run per mission & Not applicable & Re-run per mission & Stored,
 \end{table}
 
 None of the three uses a front planner that is guaranteed complete. The 2014 work of
-Hernandez-Hernandez et al.\ \cite{hernandez2014} does, with the same \NAMOA{} search on a simulated
+Hernandez-Hernandez et al.\ \cite{hernandez2014} does, with the same \textbf{\NAMOA{}} search on a simulated
 UAV. It is left out of the table because only its abstract was available to us. The abstract
 describes building the front; it does not mention payload, a rule for picking one route, or
 storing the front for later missions, which are the parts this project adds.
@@ -770,7 +810,7 @@ The full-scale results confirm the two claims that motivate the two-tier split. 
 front is cheap to build on real map data (a median of 0.013\,s), and population methods
 with a far larger time budget still miss a large part of it exactly when the front is
 large. Four independent exact algorithms agree on every front, so the fronts can be trusted.
-They also show that \NAMOA{} is not the fastest choice; if much larger maps are needed,
+They also show that \textbf{\NAMOA{}} is not the fastest choice; if much larger maps are needed,
 Tier~1 can move to LTMOA* or EMOA* without touching Tier~2. Once the front exists, a payload change costs a fraction of a millisecond, and most
 picks are compromise routes that a single-objective planner would not return. The weight
 sensitivity shows the limit of that claim: the risk weights are judgement, and three of
