@@ -596,6 +596,19 @@ T-MDA & Shortest distance first, one queued route per node & All three costs\\
 \end{tabularx}
 \end{table}
 
+\textbf{Why \textbf{\NAMOA{}} for Tier~1.} The other three are faster, but \textbf{\NAMOA{}} is
+kept for these reasons:
+\begin{itemize}
+  \item \textbf{Already used for drones.} It was applied to UAV routing in 2014, on a
+  simulated UAV with danger zones and prohibited areas \cite{hernandez2014}.
+  \item \textbf{Proven results.} It returns the complete Pareto front, and its behaviour with a
+  consistent heuristic has been analysed formally \cite{r17}.
+  \item \textbf{Established reference.} The papers on EMOA* and LTMOA* use an optimised
+  form of it as a baseline \cite{ren2022, hernandez2023}.
+  \item \textbf{Fast enough here.} It takes a median of 0.013\,s and at most 0.88\,s, and runs
+  only when the front is rebuilt, not for every delivery, so the speed gap is not felt.
+\end{itemize}
+
 \textbf{Tier~2.} A pick takes a median of 0.033\,ms. Of 216 preset picks, 81.5\% were
 compromise routes rather than the shortest, cheapest or safest (Figure~\ref{fig:tier2}). The
 225-tag sweep had no monotonicity violation. Serving 100 parcels from one stored front takes
