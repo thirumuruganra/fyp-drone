@@ -2,6 +2,7 @@ import json
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -11,8 +12,11 @@ import networkx as nx
 IMPLEMENTATION_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(IMPLEMENTATION_DIR))
 
-from dashboard import (_sim_modules, mission_items, qgc_missions_dir, route_node_ids, route_story, tradeoff_svg,  # noqa: E402
-                       save_qgc_plan, select_payload_route, upload_mission)
+import dashboard  # noqa: E402
+from dashboard import (_sim_modules, mission_items, plan_between, qgc_missions_dir, route_node_ids,  # noqa: E402
+                       route_story, snap_click, tradeoff_svg, save_qgc_plan, select_payload_route, upload_mission)
+from module1_graph_builder import AirspaceGraphBuilder  # noqa: E402
+from pareto_store import ParetoStore  # noqa: E402
 
 
 def _geo_graph(**graph_attrs):
@@ -39,6 +43,21 @@ class FakeLink:
 
 
 class DashboardHelperTests(unittest.TestCase):
+    def test_map_click_snaps_and_replans_between_clicked_points(self):
+        G = AirspaceGraphBuilder(seed=5)._build_synthetic_graph(36)
+        a, b = G.nodes[0], G.nodes[35]
+        src = snap_click(G, a["lat"] + 1e-5, a["lon"] - 1e-5)
+        dst = snap_click(G, b["lat"], b["lon"])
+        self.assertEqual((src, dst), (0, 35))
+        with self.assertRaises(ValueError):                       # far off the lattice
+            snap_click(G, a["lat"] + 1.0, a["lon"])
+        with tempfile.TemporaryDirectory() as tmp, \
+                unittest.mock.patch.object(dashboard, "ParetoStore", lambda: ParetoStore(tmp)):
+            front, truncated = plan_between(G, src, dst)
+        self.assertFalse(truncated)
+        self.assertTrue(front)
+        self.assertTrue(all(p[0] == 0 and p[-1] == 35 for _, p in front))
+
     def test_route_node_ids_from_selection_result_path(self):
         class Result:
             path = [{"node": "s"}, {"node": "a"}, {"node": "t"}]

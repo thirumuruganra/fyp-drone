@@ -6,7 +6,9 @@ Operator dashboard (NiceGUI, opens in the browser or its own window).
     python dashboard.py --link udpin:0.0.0.0:14551
 
 Loads the stored Tier 1 pair (graph + Pareto front, written by run_demo_osm.py /
-run_demo_syn.py), lets the operator pick a payload type or set the four tags,
+run_demo_syn.py), lets the operator move the start and destination by clicking the
+map (snapped to the nearest lattice node; Tier 1 re-run through ParetoStore, so a
+pair planned before is reused), pick a payload type or set the four tags,
 re-runs Tier 2 live, shows every Pareto route on a map, and hands the mission to
 QGroundControl two ways:
 
@@ -34,12 +36,15 @@ import re
 import sys
 import time
 
+import networkx as nx
+
 import config
 from mission_export import serialize_qgc_wpl, waypoints_from_selection
-from module1_graph_builder import AirspaceGraphBuilder
+from module1_graph_builder import AirspaceGraphBuilder, haversine_km
 from module2_tier1_moastar import TierOneEngine
 from module4_tier2_payload import (PAYLOAD_PRESETS, SelectionResult, TierTwoSelector,
                                    route_energy_wh, validate_payload_tags)
+from pareto_store import ParetoStore, front_from_record
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -71,6 +76,23 @@ def select_payload_route(G, pareto_front, F: int, W: int, U: int, P: int, *,
 
 def route_node_ids(result: SelectionResult) -> list:
     return [wp["node"] for wp in result.path if wp.get("node") is not None]
+
+
+def snap_click(G, lat: float, lon: float, nodes=None):
+    """Nearest lattice node to a map click; ValueError when the click lies off the planning area."""
+    nodes = list(nodes if nodes is not None else G.nodes)
+    dist = lambda n: haversine_km(lat, lon, G.nodes[n]["lat"], G.nodes[n]["lon"])   # noqa: E731
+    node = min(nodes, key=dist)
+    spacing_km = G.graph.get("spacing_km") or G.graph.get("spacing_m", 200) / 1000
+    if dist(node) > 1.5 * spacing_km:
+        raise ValueError(f"{dist(node) * 1000:.0f} m off the planning area")
+    return node
+
+
+def plan_between(G, source, target) -> tuple:
+    """Tier 1 front for a new start/destination pair (stored front reused while still valid)."""
+    record, _, _ = ParetoStore().get_or_build(G, source, target, verbose=False)
+    return front_from_record(record), record["truncated"]
 
 
 # ── QGroundControl hand-off ─────────────────────────────────────────────────
@@ -219,6 +241,12 @@ path.route-casing { stroke:var(--card); }
 path.route-line { stroke:var(--magenta); }
 path.pin-depot { stroke:var(--card); fill:var(--ink); }
 path.pin-drop { stroke:var(--card); fill:var(--magenta); }
+path.area { stroke:var(--muted); }
+.placing .leaflet-container, .placing .leaflet-grab, .placing path.alt-route { cursor:crosshair; }
+.end input { font-variant-numeric:tabular-nums; }
+.end-dot { width:10px; height:10px; border-radius:50%; background:var(--ink); }
+.end-dest .end-dot { background:var(--magenta); }
+.end.on .q-field__control { box-shadow:inset 0 0 0 2px var(--magenta); }
 .leaflet-tooltip.pin { background:var(--ink); color:var(--card); border:0; border-radius:4px; box-shadow:none;
                        font:500 12px 'Barlow',sans-serif; padding:2px 7px; }
 .leaflet-tooltip.pin::before { display:none; }
@@ -291,34 +319,40 @@ def build_page(G, front, link_default: str) -> None:
     reasons = G.graph.get("no_go_reasons") or []
     usable_wh = config.BATTERY_WH * (1.0 - config.BATTERY_RESERVE)
     latlon = lambda path: [[G.nodes[n]["lat"], G.nodes[n]["lon"]] for n in path]   # noqa: E731
-    n_routes = len(front)
-    state = {"preset": "mixed_cargo", "result": None, "t_tags": time.perf_counter(), "layers": [], "syncing": False}
+    reachable = max(nx.strongly_connected_components(G), key=len)   # any two of these have a path
+    state = {"preset": "mixed_cargo", "result": None, "t_tags": time.perf_counter(), "layers": [], "syncing": False,
+             "front": front, "alt": [], "ends": {"start": front[0][1][0], "dest": front[0][1][-1]},
+             "placing": None, "planning": False, "pad": {}}
+
+    def box(pts):
+        return [[min(p[0] for p in pts), min(p[1] for p in pts)], [max(p[0] for p in pts), max(p[1] for p in pts)]]
 
     with ui.element("div").classes("app"):
         # map: full bleed; the two sheets float over it
-        with ui.element("div").classes("map-wrap"):
+        with ui.element("div").classes("map-wrap") as map_wrap:
             m = ui.leaflet(center=tuple(latlon(front[0][1])[0]), zoom=14, options={"zoomSnap": 0.25})
             m.layers.clear()                                  # drop default OSM tiles before first render
             m.tile_layer(url_template="https://tile.openstreetmap.org/{z}/{x}/{y}.png",   # tinted in CSS
                          options={"attribution": '&copy; <a href="https://openstreetmap.org">OpenStreetMap</a>',
                                   "maxZoom": 19})
-            for _, path in front:
-                m.generic_layer(name="polyline", args=[latlon(path), {"className": "alt-route", "weight": 1.5, "opacity": 0.7}])
+            m.generic_layer(name="rectangle", args=[box(latlon(reachable)), {   # where start/destination can go
+                "className": "area", "weight": 1, "dashArray": "4 4", "fill": False, "interactive": False}])
             route0 = latlon(front[0][1])
-            pins = [m.generic_layer(name="circleMarker", args=[pt, {"radius": 7, "weight": 2, "fillOpacity": 1, "className": cls}])
-                    for pt, cls in ((route0[0], "pin-depot"), (route0[-1], "pin-drop"))]
-            pts = [pt for _, path in front for pt in latlon(path)]
-            bounds = [[min(p[0] for p in pts), min(p[1] for p in pts)], [max(p[0] for p in pts), max(p[1] for p in pts)]]
+            pins = {key: m.generic_layer(name="circleMarker", args=[pt, {"radius": 7, "weight": 2, "fillOpacity": 1, "className": cls}])
+                    for key, pt, cls in (("start", route0[0], "pin-depot"), ("dest", route0[-1], "pin-drop"))}
+            bounds = box([pt for _, path in front for pt in latlon(path)])
 
             async def on_map_init() -> None:
                 m.run_map_method("invalidateSize")
                 wide = await ui.run_javascript("window.innerWidth > 900")
                 pad = {"paddingTopLeft": [430, 60], "paddingBottomRight": [220, 60]} if wide else {"paddingTopLeft": [30, 30], "paddingBottomRight": [80, 30]}
                 m.run_map_method("fitBounds", bounds, pad)    # keep the routes clear of both sheets
-                for layer, text in zip(pins, ("Depot", "Drop-off")):
-                    m.run_layer_method(layer.id, "bindTooltip", text,
+                state["pad"] = pad
+                for key, text in (("start", "Start"), ("dest", "Destination")):
+                    m.run_layer_method(pins[key].id, "bindTooltip", text,
                                        {"permanent": True, "direction": "right", "offset": [8, 0], "className": "pin"})
             m.on("init", on_map_init)
+            m.on("map-click", lambda e: on_map_click(e))
 
         with ui.element("div").classes("sheet panel"):
             # title + weather
@@ -336,10 +370,28 @@ def build_page(G, front, link_default: str) -> None:
             if reasons:
                 ui.label("Weather hold: " + "; ".join(reasons)).classes("warn")
 
-            # 1 payload
+            # 1 start + destination: type "lat, lon" + Enter, or press the pin and click the map
             with ui.element("div").classes("step"):
                 with ui.element("div").classes("step-head"):
                     ui.label("1").classes("step-num")
+                    ui.label("Where to?")
+                end_in = {}
+                for key, name in (("start", "Start"), ("dest", "Destination")):
+                    end_in[key] = ui.input(name).props('dense outlined spellcheck=false inputmode=decimal') \
+                        .classes(f"w-full end end-{key}").tooltip("Latitude, longitude. Press Enter to plan.")
+                    with end_in[key].add_slot("prepend"):
+                        ui.element("span").classes("end-dot")
+                    with end_in[key].add_slot("append"):
+                        ui.button(icon="place", on_click=lambda _e, k=key: place(k)) \
+                            .props(f'flat dense round title="Pick {name.lower()} on the map" aria-label="Pick {name.lower()} on the map"')
+                    end_in[key].on("keydown.enter", lambda _e, k=key: on_typed(k))
+                where_note = ui.label("Type latitude, longitude and press Enter, or press the pin and click inside "
+                                      "the dashed area.").classes("status")
+
+            # 2 payload
+            with ui.element("div").classes("step"):
+                with ui.element("div").classes("step-head"):
+                    ui.label("2").classes("step-num")
                     ui.label("What are you sending?")
                     custom_tag = ui.label("Custom").classes("muted")
                 tiles = {}
@@ -359,17 +411,17 @@ def build_page(G, front, link_default: str) -> None:
                                                value=PAYLOAD_PRESETS[state["preset"]][k]).props("markers snap dense")
                         ui.label().classes("tag-val").bind_text_from(sliders[k], "value", lambda v, h=hi: f"{int(v)}/{h}")
 
-            # 2 route
-            with ui.element("div").classes("step"):
-                with ui.element("div").classes("step-head"):
-                    ui.label("2").classes("step-num")
-                    ui.label("Chosen route")
-                route_box = ui.element("div").classes("step")
-
-            # 3 send
+            # 3 route
             with ui.element("div").classes("step"):
                 with ui.element("div").classes("step-head"):
                     ui.label("3").classes("step-num")
+                    ui.label("Chosen route")
+                route_box = ui.element("div").classes("step")
+
+            # 4 send
+            with ui.element("div").classes("step"):
+                with ui.element("div").classes("step-head"):
+                    ui.label("4").classes("step-num")
                     ui.label("Send to QGroundControl")
                 mission_note = ui.label().classes("warn")
                 link = ui.input("Drone connection", value=link_default).props("dense outlined").classes("w-full")
@@ -384,13 +436,13 @@ def build_page(G, front, link_default: str) -> None:
             ui.label("Why this route").classes("step-head")
             why_box = ui.element("div").classes("step")
             with ui.dialog() as compare, ui.card().classes("compare"):
-                ui.label(f"All {n_routes} candidate routes").classes("step-head")
+                compare_title = ui.label().classes("step-head")
                 table = ui.table(columns=[
                     {"name": c, "label": lbl, "field": c, "align": "left"} for c, lbl in (
                         ("pick", ""), ("dist", "km"), ("wh", "Wh"), ("risk", "Risk"), ("score", "Score"))
                 ], rows=[], row_key="id", pagination=0).classes("w-full").props("dense flat hide-bottom")
                 ui.button("Close", on_click=compare.close).props("flat").classes("self-end")
-            ui.button(f"Compare all {n_routes} routes", icon="table_rows", on_click=compare.open) \
+            compare_btn = ui.button(icon="table_rows", on_click=compare.open) \
                 .props("flat dense").classes("self-start")
 
     dark = ui.dark_mode(None)                          # None = follow the OS setting
@@ -404,6 +456,7 @@ def build_page(G, front, link_default: str) -> None:
 
     def refresh() -> None:
         t = {k: int(s.value) for k, s in sliders.items()}
+        front = state["front"]
         r = state["result"] = select_payload_route(G, front, t["F"], t["W"], t["U"], t["P"], write_outputs=False)
         state["t_tags"] = time.perf_counter()
         for key, tile in tiles.items():
@@ -425,7 +478,7 @@ def build_page(G, front, link_default: str) -> None:
             if r.cost_vector:
                 ui.label(route_story(front, r.cost_vector, r.weights)).classes("story")
             else:
-                ui.label("No route while the weather hold is on.").classes("story")
+                ui.label("No route can be flown for this payload right now (see the hold note).").classes("story")
             ui.html(tradeoff_svg(front, r.selected_index), sanitize=False)
             ui.html("<div class='muted' style='margin-bottom:6px'>How this payload weighs it</div><div class='mix'>" + "".join(
                 f"<div class='{c}' style='flex:{r.weights[k]:.4f}'></div>" for k, _, c in MIX) + "</div>"
@@ -443,7 +496,7 @@ def build_page(G, front, link_default: str) -> None:
             line = latlon(route_node_ids(r))
             state["layers"] = [m.generic_layer(name="polyline", args=[line, {"className": "route-casing", "weight": 9, "opacity": 0.9}]),
                                m.generic_layer(name="polyline", args=[line, {"className": "route-line", "weight": 5}])]
-            for pin in pins:                                   # keep pins above the route
+            for pin in pins.values():                          # keep pins above the route
                 m.run_layer_method(pin.id, "bringToFront")
         try:
             mission_items(r)
@@ -454,6 +507,79 @@ def build_page(G, front, link_default: str) -> None:
             mission_note.text = f"Can't build a mission: {exc}"
             save_btn.disable()
             up_btn.disable()
+
+    def show_ends() -> None:
+        for key, name in (("start", "Start"), ("dest", "Destination")):
+            lat, lon = latlon([state["ends"][key]])[0]
+            on = state["placing"] == key
+            end_in[key].value = f"{lat:.5f}, {lon:.5f}"
+            end_in[key].props(f'label="{name}: click the map…"' if on else f'label="{name}"')
+            end_in[key].classes(add="on") if on else end_in[key].classes(remove="on")
+        map_wrap.classes(add="placing") if state["placing"] else map_wrap.classes(remove="placing")
+
+    def draw_alternatives() -> None:
+        for layer in state["alt"]:
+            m.remove_layer(layer)
+        state["alt"] = [m.generic_layer(name="polyline", args=[latlon(path), {"className": "alt-route", "weight": 1.5, "opacity": 0.7}])
+                        for _, path in state["front"]]
+        n = len(state["front"])
+        compare_title.text = f"All {n} candidate routes"
+        compare_btn.text = f"Compare all {n} routes"
+
+    def place(key: str) -> None:
+        state["placing"] = None if state["placing"] == key else key     # second press cancels
+        show_ends()
+
+    async def on_map_click(e) -> None:
+        if state["placing"] is not None:
+            await set_end(state["placing"], e.args["latlng"]["lat"], e.args["latlng"]["lng"])
+
+    async def on_typed(key: str) -> None:
+        nums = re.findall(r"-?\d+(?:\.\d+)?", end_in[key].value or "")
+        if len(nums) != 2:
+            ui.notify("Type latitude, longitude, for example 12.98570, 80.24371", type="warning")
+            return
+        await set_end(key, float(nums[0]), float(nums[1]), fit=True)
+
+    async def set_end(key: str, lat: float, lon: float, fit: bool = False) -> None:
+        """Snap a clicked or typed point to the lattice, re-run Tier 1, redraw; old pair kept on failure."""
+        if state["planning"]:
+            return
+        try:
+            node = snap_click(G, lat, lon, reachable)
+        except ValueError as exc:
+            ui.notify(f"Pick a point inside the dashed area: that point is {exc}.", type="warning")
+            show_ends()
+            return
+        if node == state["ends"]["dest" if key == "start" else "start"]:
+            ui.notify("Start and destination must be different points.", type="warning")
+            show_ends()
+            return
+        old = dict(state["ends"])
+        state["ends"][key], state["placing"], state["planning"] = node, None, True
+        m.run_layer_method(pins[key].id, "setLatLng", latlon([node])[0])
+        show_ends()
+        where_note.text = "Planning routes…"
+        new, truncated, problem = [], False, "No route between those points. Try another spot."
+        try:
+            new, truncated = await run.io_bound(plan_between, G, state["ends"]["start"], state["ends"]["dest"])
+        except Exception as exc:
+            problem = f"Planning failed: {exc}"
+        finally:
+            state["planning"] = False
+        if not new:                                     # keep the previous pair and its routes
+            state["ends"] = old
+            m.run_layer_method(pins[key].id, "setLatLng", latlon([old[key]])[0])
+            show_ends()
+            where_note.text = problem
+            return
+        state["front"] = new
+        where_note.text = f"{len(new)} candidate routes." + (
+            " Search budget hit, the list may be incomplete." if truncated else "")
+        draw_alternatives()
+        refresh()
+        if fit:                                         # a typed point may be off screen
+            m.run_map_method("fitBounds", box([pt for _, path in new for pt in latlon(path)]), state["pad"])
 
     def pick(key: str) -> None:
         state["preset"] = key
@@ -503,6 +629,8 @@ def build_page(G, front, link_default: str) -> None:
         s.on_value_change(on_slider)
     save_btn.on_click(on_save)
     up_btn.on_click(on_upload)
+    show_ends()
+    draw_alternatives()
     refresh()
 
 
