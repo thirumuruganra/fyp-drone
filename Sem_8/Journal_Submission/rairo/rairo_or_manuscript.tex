@@ -430,6 +430,8 @@ estimate $H$ of Section~\ref{sec:method}. Two swarm methods serve as approximate
 \end{itemize}
 Both were tuned on separate instances. Each is run 30 times per case with a swarm of 100 and 200 iterations. Both use exact weighted shortest paths inside, so they find
 supported routes easily and are strong opponents on this problem.
+We do not include the swarm method of~\cite{popso}, whose code is public. It places free waypoints in continuous space and uses five
+differently defined cost terms, so running it on our lattice would require changing the method.
 
 \subsection{Measures}
 The tags give $5\times3\times3\times2=90$ settings, since $P$ matters only through $P\ge4$, and 83 distinct weight vectors. For every front and setting we record whether the chosen route has the
@@ -694,7 +696,7 @@ Scaling by the range of the front is common and has a price that is easy to over
 a unit of exposure, would make the choice independent of the front and its age. It would also require a statement that few operators are ready to make. As long as ranges are used, they should be treated as data with a date, like the wind itself.
 
 \subsection{Limits}
-The study covers one city and 18 pairs of points. Risk coefficients and tag multipliers are judgements. The losses from old fronts depend on how strongly the wind enters the risk score, and a model with weaker wind terms would show smaller ones. Wind is uniform over the area and steady during a flight. The swarm methods contain exact shortest path steps, and methods without them could lose more. We did not compare with the swarm method of~\cite{popso}, although its code is public: it places free waypoints in continuous space and scores them on five differently defined cost terms, so its routes and costs are not directly comparable with ours. A 200~m lattice restricts headings to eight directions
+The study covers one city and 18 pairs of points. Risk coefficients and tag multipliers are judgements. The losses from old fronts depend on how strongly the wind enters the risk score, and a model with weaker wind terms would show smaller ones. Wind is uniform over the area and steady during a flight. The swarm methods contain exact shortest path steps, and methods without them could lose more. A 200~m lattice restricts headings to eight directions
 and overstates length for other directions. The battery constants are placeholders, and no route has been flown by a real drone.
 
 \section{Conclusion}

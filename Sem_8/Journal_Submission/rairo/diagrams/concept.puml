@@ -1,6 +1,6 @@
 @startuml concept
-' Render: java -jar plantuml.jar -tsvg concept.puml, or paste into plantuml.com
-skinparam defaultFontName SansSerif
+' Render: bash render.sh
+skinparam defaultFontName Arial
 skinparam packageFontSize 14
 skinparam packageStyle rectangle
 skinparam defaultFontSize 15
