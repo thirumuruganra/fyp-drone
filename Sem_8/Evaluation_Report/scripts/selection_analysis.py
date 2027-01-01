@@ -1,10 +1,10 @@
-"""Extra Tier 2 analysis for the RAIRO-OR paper, on the saved exact fronts (54 main cases).
+"""Extra Tier 2 analysis, on the saved exact fronts (54 main cases).
 
 Questions: how much of each front is supported; what the linear score can and cannot pick;
 is a pick equal to one scalarised shortest path; does a payoff-table range (no front needed)
 give the same pick; do the tag multipliers matter; what does each preset pay per objective.
 
-Run from the repo root:  python Sem_8/RAIRO_Paper/scripts/selection_analysis.py
+Run from the repo root:  python Sem_8/Evaluation_Report/scripts/selection_analysis.py
 Needs the git-ignored caches in Implementation/cache (graph rebuild).  Output: ../data/.
 """
 import contextlib, io, json, os, pickle, sys, tempfile, time
@@ -14,12 +14,11 @@ from pathlib import Path
 
 import numpy as np
 import networkx as nx
-from scipy.optimize import linprog
 
 HERE = Path(__file__).resolve().parent
 IMPL = HERE.parents[2] / "Implementation"
 OUT = HERE.parent / "data"
-sys.path.insert(0, str(IMPL)); os.chdir(IMPL)
+sys.path[:0] = [str(IMPL), str(HERE.parents[1] / "Journal_Submission/rairo/scripts")]; os.chdir(IMPL)
 
 import config as cfg                                                            # noqa: E402
 from module1_graph_builder import apply_weather                                 # noqa: E402
@@ -27,6 +26,7 @@ from module2_tier1_moastar import TierOneEngine                                #
 from module4_tier2_payload import PAYLOAD_PRESETS, TierTwoSelector              # noqa: E402
 from run_real_benchmarks import (area_environment, build_area_graph,            # noqa: E402
                                  select_areas, wind_snapshot)
+from rules import supported                                                     # noqa: E402
 
 TAGS = list(product(range(1, 6), range(1, 4), range(1, 4), range(1, 6)))        # F W U P
 PRE = {n: (t["F"], t["W"], t["U"], t["P"]) for n, t in PAYLOAD_PRESETS.items()}
@@ -53,16 +53,6 @@ def linear(N, w):
 
 def cheby(N, w, aug=1e-3):
     return int(np.argmin((N * w).max(axis=1) + aug * N.sum(axis=1)))
-
-
-def supported(N, eps=1e-6):
-    """Point i is supported iff some w >= eps, sum 1, makes it a minimiser of w.c."""
-    out = []
-    for i in range(len(N)):
-        r = linprog(np.zeros(3), A_ub=N[i] - N, b_ub=np.full(len(N), 1e-10),
-                    A_eq=np.ones((1, 3)), b_eq=[1.0], bounds=[(eps, 1)] * 3, method="highs")
-        out.append(r.status == 0)
-    return np.array(out)
 
 
 def payoff_nadir(C):
@@ -102,7 +92,7 @@ def main():
     rows, dij = [], []
     for c in cases:
         C = np.array([g for g, _ in c["namoa_front"]]); lo, hi = C.min(0), C.max(0)
-        N = norm(C, lo, hi); sup = supported(N)
+        N = norm(C, lo, hi); sup = supported(C)
         pick = {t: linear(N, weights(t)) for t in TAGS}
         # self-check: this re-implementation must equal the shipped selector
         sel = TierTwoSelector([(g, p) for g, p in c["namoa_front"]])

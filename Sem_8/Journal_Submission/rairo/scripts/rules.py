@@ -1,4 +1,5 @@
 """Tag weights and selection rules shared by the analysis scripts."""
+from fractions import Fraction
 from itertools import product
 
 import numpy as np
@@ -84,3 +85,39 @@ def judge_old(Old, Re, C, rule):
         out |= {f"{name}_mean": float(reg.mean()), f"{name}_max": float(reg.max()), f"{name}_waste": float(w[p].mean()),
                 f"{name}_same": float(np.mean(np.all(np.abs(Re[p] - C[exact.argmin(1)]) < 2e-5, axis=1)))}
     return out
+
+
+def supported(C):
+    """
+    True where some strictly positive weight vector makes the route optimal for a weighted sum.
+
+    Exact: costs are saved to 5 decimals, so they are integers after scaling. An LP solver's tolerance accepts near ties
+    that only the weight (1, 0, 0) supports. Here the weight triangle is cut by w.(c_j - c_i) >= 0 for every other route j.
+    """
+    Z = [[round(x * 10**5) for x in row] for row in C.tolist()]
+    out = []
+    for i, ci in enumerate(Z):
+        poly = [(Fraction(1), Fraction(0), Fraction(0)), (Fraction(0), Fraction(1), Fraction(0)), (Fraction(0), Fraction(0), Fraction(1))]
+        for j, cj in enumerate(Z):
+            if j == i:
+                continue
+            side = [sum(w * (b - a) for w, a, b in zip(v, ci, cj)) for v in poly]
+            cut = []
+            for k, (v, s) in enumerate(zip(poly, side)):
+                u, r = poly[(k + 1) % len(poly)], side[(k + 1) % len(poly)]
+                if s >= 0:
+                    cut.append(v)
+                if s * r < 0:
+                    cut.append(tuple(x + s / (s - r) * (y - x) for x, y in zip(v, u)))
+            poly = cut
+            if not poly:
+                break
+        out.append(bool(poly) and all(sum(v[k] for v in poly) > 0 for k in range(3)))   # corner mean lies inside the region
+    return np.array(out)
+
+
+# self-check: ends and a lower middle point are supported, a point above the line between the ends is not
+assert supported(np.array([[0, 2, 1], [1, .9, 1], [2, 0, 1]])).all()
+assert supported(np.array([[0, 2, 1], [1, 1.00001, 1], [2, 0, 1]])).tolist() == [True, False, True]
+# second route ties for the shortest and is not below the hull elsewhere: only (1, 0, 0) supports it
+assert supported(np.array([[1, 5, 1], [1, 4, 4], [1, 1, 5], [2, 1, 1]])).tolist() == [True, False, True, True]
