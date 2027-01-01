@@ -16,16 +16,15 @@ SSN College of Engineering, Dept. of CSE. Agent-facing canonical context: why, n
 
 ## Status (2027-01-01)
 
-- RAIRO-OR paper draft done → `Sem_8/RAIRO_Paper/` (15 pp, `amsart`, cover letter, checklist). Not submitted. Team must rewrite in own words: EDP AI policy allows AI for language only + disclosure.
-- RAIRO-OR manuscript v2 from scratch → `Sem_8/Journal_Submission/rairo/` (17 pp, 2027-01-02). Not submitted. Same AI policy problem. New findings: swarms miss ~29 % of routes, same pick 97 %; old front after ±10 km/h wind → same pick 61–72 %; cause = outdated cost ranges, not missing routes (new costs + payoff-table ranges → loss ≤ 0.0006); linear pick = one scalar Dijkstra if ranges known. Raising F/W/U never worsens own objective (proved, battery filter too). Planner refresh thresholds (10 km/h, 45°) too loose → rebuild each weather update (ms).
-- New findings (54 main cases, `data/selection_analysis.json`). Panel may ask, know them:
-  - Linear score picks supported routes only. Supported = 603 / 2,566 front routes (23.5 %; exact arithmetic in `Journal_Submission/rairo/scripts/analysis.py`. Old 610 / 611 = LP tolerance let near ties in). All 225 tags together reach 167 (6.5 %), 83 distinct weight vectors.
-  - Tier 2 pick = one Dijkstra on weighted arc cost (proved; 216 / 216). Ranges from 3 single-objective searches → same preset picks 100 %, grid 99.9 %. So claim "no single-objective search gives this pick" = FALSE. Front buys: all alternatives, exact ranges, no search per parcel (pays back from ~4th parcel), battery filter.
+- RAIRO-OR manuscript (only one; old draft `Sem_8/RAIRO_Paper/` deleted 2027-01-02, in git history) → `Sem_8/Journal_Submission/rairo/` (17 pp, 2027-01-02). Not submitted. Team must rewrite in own words: EDP AI policy allows AI for language only + disclosure. New findings: swarms miss ~29 % of routes, same pick 97 %; old front after ±10 km/h wind → same pick 61–72 %; cause = outdated cost ranges, not missing routes (new costs + payoff-table ranges → loss ≤ 0.0006); linear pick = one scalar Dijkstra if ranges known. Raising F/W/U never worsens own objective (proved, battery filter too). Planner refresh thresholds (10 km/h, 45°) too loose → rebuild each weather update (ms).
+- New findings (54 main cases, `Sem_8/Evaluation_Report/data/selection_analysis.json`). Panel may ask, know them:
+  - Linear score picks supported routes only. Supported = 603 / 2,566 front routes (23.5 %; exact arithmetic, `supported()` in `Journal_Submission/rairo/scripts/rules.py`. Old 610 / 611 = LP tolerance let near ties in). All 225 tags together reach 167 (6.5 %), 83 distinct weight vectors.
+  - Tier 2 pick = one Dijkstra on weighted arc cost (proved; 216 / 216). Ranges from 3 single-objective searches → same preset picks 100 %, grid 99.9 %. So claim "no single-objective search gives this pick" = FALSE. Front buys: all alternatives, exact ranges, no search per parcel (pays back from 3rd–4th parcel, depends on session timing), battery filter.
   - "81.5 % compromise picks" weak: counts ties as compromise (69.4 % without), 82 % of picks within 0.1 % of best in ≥ 1 objective. Don't lead with it.
   - Monotonicity (F, W, U) now proved, holds with battery filter too (ranges = full front). Chebyshev score reaches 354 routes but breaks it 109 / 25,920.
   - P ≥ 4 changes pick in 2.6 % of (F, W, U) only.
 - Eval report wording bug: distance cost = 3-D length in code, report says horizontal. Not fixed yet.
-- OPEN before submission: repo clean-up + licence + archived DOI, see paper checklist.
+- OPEN before submission: repo clean-up + licence + archived DOI, see `Sem_8/Journal_Submission/rairo/README.md`.
 
 ## Status (2026-12-19)
 
