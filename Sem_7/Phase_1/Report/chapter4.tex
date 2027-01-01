@@ -441,34 +441,34 @@ MAVProxy console (left), QGroundControl mission view (right)}\label{fig:sitl}
 
 \subsection{Comparison with existing work}
 
-Table~\ref{tab:compare} compares the system with the planners reviewed in
+Table~\ref{tab:compare} compares the system with three of the planners reviewed in
 Chapter~\ref{cha:lit}.
 
 \begin{footnotesize}
-\begin{longtable}{|P{1.8cm}|P{2.4cm}|P{2.1cm}|P{2.1cm}|P{2.3cm}|P{2.9cm}|}
+\begin{longtable}{|P{2.1cm}|P{2.7cm}|P{2.7cm}|P{2.7cm}|P{3.8cm}|}
 \caption{Comparison with the reviewed planners}\label{tab:compare}\\
 \hline
-\textbf{Property} & \textbf{Chokkalingam and Ganesan~\cite{r1}} & \textbf{Ren et al.~\cite{r3}} & \textbf{Deng et al.~\cite{r11}} & \textbf{Tsoutsouras et al.~\cite{r10}} & \textbf{This work}\\
+\textbf{Property} & \textbf{Ren et al.~\cite{r3}} & \textbf{Deng et al.~\cite{r11}} & \textbf{Tsoutsouras et al.~\cite{r10}} & \textbf{This work}\\
 \hline
 \endfirsthead
 \hline
-\textbf{Property} & \textbf{Chokkalingam and Ganesan~\cite{r1}} & \textbf{Ren et al.~\cite{r3}} & \textbf{Deng et al.~\cite{r11}} & \textbf{Tsoutsouras et al.~\cite{r10}} & \textbf{This work}\\
+\textbf{Property} & \textbf{Ren et al.~\cite{r3}} & \textbf{Deng et al.~\cite{r11}} & \textbf{Tsoutsouras et al.~\cite{r10}} & \textbf{This work}\\
 \hline
 \endhead
-Front construction & POPSO, stochastic & CDNSGA-II, stochastic & MS-INSGA2, stochastic & None; one trajectory & NAMOA*, exact and deterministic\\
+Front construction & CDNSGA-II, stochastic & MS-INSGA2, stochastic & None; one trajectory & NAMOA*, exact and deterministic\\
 \hline
-Objectives & Length, energy, safety, obstacle penalty, weather factor & Distance, safety & Length, collision risk, smoothness & Deadline misses under energy and mass limits & Distance, energy, risk (11 components)\\
+Objectives & Distance, safety & Length, collision risk, smoothness & Deadline misses under energy and mass limits & Distance, energy, risk (11 components)\\
 \hline
-Final route selection & Weighted sum, weights set per mission & Crowding distance ($k$ nearest) & Not discussed & Not applicable & Utility from payload tags, argmax over the full front\\
+Final route selection & Crowding distance ($k$ nearest) & Not discussed & Not applicable & Utility from payload tags, argmax over the full front\\
 \hline
-Payload in selection & No & No & No & Mass in the power model only & Fragility, weight class, urgency, priority\\
+Payload in selection & No & No & Mass in the power model only & Fragility, weight class, urgency, priority\\
 \hline
-Wind & Speed-only factor, uniform & Not modelled & Future work & Not modelled & Headwind and crosswind per edge, gust, shear, weather gate\\
+Wind & Not modelled & Future work & Not modelled & Headwind and crosswind per edge, gust, shear, weather gate\\
 \hline
-Front reuse & Re-run per mission & Re-run per mission & Re-run per task & Not applicable & Stored front with drift-based refresh\\
+Front reuse & Not discussed & Not discussed & Not applicable & Stored front with drift-based refresh\\
 \hline
 \end{longtable}
 \end{footnotesize}
 
-The comparison is qualitative, as their datasets and code are not public; the next pass
-scores their selection rules on our fronts (Section~\ref{sec:m5}).
+The comparison is qualitative: we have not run these planners on our maps. The next pass
+scores the crowding-distance rule and other fixed rules on our fronts (Section~\ref{sec:m5}).

@@ -150,7 +150,7 @@
     \ptwo M8 & \ptwo Full-scale benchmark & \ptwo real lattices, risk-weight sensitivity, AHP & \ptwo Done: 72 real cases, 6 planners, 6,336 sensitivity combinations\\
     \ptwo M9 & \ptwo No-hardware validation & \ptwo SITL batch + faults, input data, energy model & \ptwo Done: 16 + 64 SITL flights, 180k buildings, 1 year weather, 186 flight logs\\
     \ptwo M10 & \ptwo Operator UI & \ptwo presets, live Tier 2, explanation, QGC hand-off & \ptwo Done: QGC plan, MAVLink upload with read-back\\
-    \pplan M11 & \pplan UAV hardware platform & \pplan F450, Pixhawk, M8N GPS, 4S LiPo, 433\,MHz radio, servo release & \pplan Planned: parts list ready; order + weight class by end of Dec 2026\\
+    \pplan M11 & \pplan UAV hardware platform & \pplan F450, Pixhawk, M8N GPS, 4S LiPo, 433\,MHz radio, landing gear & \pplan Planned: parts list ready; order + weight class by end of Dec 2026\\
     \pplan M12 & \pplan Field trials & \pplan campus flights: route error, landing, latency; hover tests for battery scale & \pplan Planned: first flights before Review II, planner flights before Review III\\
     \bottomrule
   \end{tabularx}
@@ -309,7 +309,7 @@
       \end{tabular}
 
       \vspace{0.2cm}
-      \raggedright Population, zone buffer and building weights matter most $\rightarrow$ settle these first in AHP with the guide.
+      \raggedright Population, zone buffer and building weights matter most.
   \end{columns}
 \end{frame}
 
@@ -408,15 +408,15 @@
 % 15. Comparison
 \begin{frame}{Comparison With Existing Work}
   \scriptsize
-  \begin{tabularx}{\textwidth}{p{2.2cm} Y Y Y Y}
+  \begin{tabularx}{\textwidth}{p{2.2cm} Y Y Y}
     \toprule
-    \textbf{Property} & \textbf{Chokkalingam \& Ganesan \cite{r1}} & \textbf{Tsoutsouras et al.\ \cite{r10}} & \textbf{Ren et al.\ \cite{r3}} & \textbf{This work}\\
+    \textbf{Property} & \textbf{Tsoutsouras et al.\ \cite{r10}} & \textbf{Ren et al.\ \cite{r3}} & \textbf{This work}\\
     \midrule
-    Front & POPSO, stochastic & none & CDNSGA-II, stochastic & \NAMOA{}, exact\\
-    Final selection & weighted sum, tuned per mission & n/a & crowding distance & utility from payload tags\\
-    Payload in selection & no & mass in energy model & no & F, W, U, P\\
-    Wind in costs & speed only, uniform & none & none & head/crosswind per edge, gate\\
-    Front reuse & re-run per mission & n/a & re-run per mission & stored, refresh on drift\\
+    Front & none & CDNSGA-II, stochastic & \NAMOA{}, exact\\
+    Final selection & n/a & crowding distance & utility from payload tags\\
+    Payload in selection & mass in energy model & no & F, W, U, P\\
+    Wind in costs & none & none & head/crosswind per edge, gate\\
+    Front reuse & n/a & not discussed & stored, refresh on drift\\
     \bottomrule
   \end{tabularx}
 
@@ -479,7 +479,6 @@
 \begin{frame}[allowframebreaks]{References}
   \fontsize{6.4}{7.6}\selectfont
   \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
-    \bibitem{r1} K. Chokkalingam and R. Ganesan, ``Dynamic parameter adaptation in Pareto-optimal particle swarm optimization for efficient UAV path planning,'' \emph{RAIRO -- Operations Research}, vol.~60, no.~1, pp.~281--305, 2026.
     \bibitem{r3} Q. Ren, Y. Yao, G. Yang and X. Zhou, ``Multi-objective path planning for UAV in the urban environment based on CDNSGA-II,'' in \emph{Proc. IEEE SOSE}, 2019.
     \bibitem{r10} V. Tsoutsouras, J. Story and P. Stanley-Marbell, ``Payload-mass-aware trajectory planning on multi-user autonomous unmanned aerial vehicles,'' arXiv:2001.02531, 2020.
     \bibitem{r17} L. Mandow and J. L. P\'erez de la Cruz, ``Multiobjective A* search with consistent heuristics,'' \emph{J. ACM}, vol.~57, no.~5, 2010.

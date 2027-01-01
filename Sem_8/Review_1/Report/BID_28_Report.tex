@@ -245,7 +245,7 @@ M7 & Gazebo + SITL simulation & City world from OSM and DEM, scripted flight, ev
 M8 & Full-scale benchmarking and sensitivity & Six real-region lattices, six planners, risk-weight sensitivity, AHP tool & 2 & Done\\
 M9 & Real-world validation without hardware & SITL flight-stack batch and faults, input-data check, energy-model check & 2 & Done\\
 M10 & Operator payload-selection interface & Payload presets and tags, live Tier~2, explanation, QGC hand-off & 2 & Done\\
-M11 & UAV hardware platform & F450 quadcopter, Pixhawk, GPS, telemetry radio, servo release & 2 & Planned\\
+M11 & UAV hardware platform & F450 quadcopter, Pixhawk, GPS, telemetry radio, landing gear & 2 & Planned\\
 M12 & Field trials & Campus flights of Tier~2 picks; route error, landing offset, latency & 2 & Planned\\
 \bottomrule
 \end{tabularx}
@@ -339,8 +339,8 @@ MAVLink upload with read-back. A weather HOLD disables both buttons.
 
 \textbf{Plan.} An F450 frame with 920\,KV motors, 30\,A ESCs and 10$\times$4.5 propellers;
 a Pixhawk flight controller with GPS and compass; a 4S LiPo; a 433\,MHz telemetry radio
-(915\,MHz is not licence-exempt in India); and a servo release on an auxiliary output for
-the payload. No companion computer is carried: Tier~1 and Tier~2 run on the laptop ground
+(915\,MHz is not licence-exempt in India); and high landing gear with a payload box; the drone lands and
+the package is unloaded by hand once disarmed. No companion computer is carried: Tier~1 and Tier~2 run on the laptop ground
 station and the mission is uploaded over the radio, since Tier~2 requires negligible computation. The
 estimated airframe mass is about 1.35\,kg, so with the heaviest payload class the
 take-off mass exceeds 2\,kg and the drone falls into the small category of the Drone Rules
@@ -366,7 +366,7 @@ NEO-M8N GPS with compass & 1 & Position and heading\\
 Power module, XT60 & 1 & Battery voltage and current to Pixhawk\\
 FlySky FS-i6X transmitter + FS-iA10B receiver & 1 & Manual control, RC failsafe\\
 3DR telemetry radio, 433\,MHz, 500\,mW & 1 pair & Mission upload and telemetry from the laptop\\
-MG996R servo, 180\textdegree{} & 1 & Payload release (Pixhawk AUX output)\\
+F450 high landing gear kit & 1 & Ground clearance for the payload box\\
 F450 propeller guards, set of 4 & 1 & Safety during first flights\\
 \bottomrule
 \end{tabularx}
@@ -794,24 +794,24 @@ fragile medical, light theme; the pick moves to a longer, safer route.}\label{fi
 \needspace{0.55\textheight}
 \section{Comparison With Existing Work}
 
-Table~\ref{tab:compare} compares the proposed system with the works reviewed in Phase~1.
+Table~\ref{tab:compare} compares the proposed system with two of the works reviewed in Phase~1.
 
 \begin{table}[H]
 \centering\caption{Comparison with the reviewed works}\label{tab:compare}\footnotesize
-\begin{tabularx}{\textwidth}{L{2.3cm} Y Y Y Y}
+\begin{tabularx}{\textwidth}{L{2.3cm} Y Y Y}
 \toprule
-\textbf{Property} & \textbf{Chokkalingam \& Ganesan \cite{r1}} & \textbf{Tsoutsouras et al.\ \cite{r10}} & \textbf{Ren et al.\ \cite{r3}} & \textbf{This work}\\
+\textbf{Property} & \textbf{Tsoutsouras et al.\ \cite{r10}} & \textbf{Ren et al.\ \cite{r3}} & \textbf{This work}\\
 \midrule
-Front construction & POPSO, stochastic & None & CDNSGA-II, stochastic & \textbf{\NAMOA{}}, exact, deterministic\\
-Final selection & Weighted sum, tuned per mission & Not applicable & Crowding distance & Utility from payload tags over the full front\\
-Payload in selection & No & Mass in the energy model & No & Fragility, weight class, urgency, priority\\
-Wind in edge costs & Speed only, uniform factor & None & None & Headwind and crosswind per edge, gust, weather gate\\
-Front reuse & Re-run per mission & Not applicable & Re-run per mission & Stored, refreshed on drift\\
+Front construction & None & CDNSGA-II, stochastic & \textbf{\NAMOA{}}, exact, deterministic\\
+Final selection & Not applicable & Crowding distance & Utility from payload tags over the full front\\
+Payload in selection & Mass in the energy model & No & Fragility, weight class, urgency, priority\\
+Wind in edge costs & None & None & Headwind and crosswind per edge, gust, weather gate\\
+Front reuse & Not applicable & Not discussed & Stored, refreshed on drift\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-None of the three employs a front planner that is guaranteed to be complete. The 2014 work of
+Neither employs a front planner that is guaranteed to be complete. The 2014 work of
 Hernandez-Hernandez et al.\ \cite{hernandez2014} does, with the same \textbf{\NAMOA{}} search on a simulated
 UAV. It is omitted from the table because only its abstract was accessible. The abstract
 describes the construction of the front; it does not mention payload, a rule for selecting one route, or
@@ -889,7 +889,7 @@ Three journals are targeted, in order of preference:
 \begin{enumerate}[label=\arabic*.]
   \item \textbf{RAIRO -- Operations Research} (EDP Sciences). The journal covers all aspects of
   operations research, which suits the multi-objective search and the selection formula. It
-  also published the planner most closely related to this work \cite{r1}.
+  has also published recent work on UAV path planning \cite{r1}.
   \item \textbf{S\={a}dhan\={a}} (Springer, for the Indian Academy of Sciences). The journal covers
   all branches of engineering science, including computer science and aerospace, which suits
   the complete system from planner to flight.
