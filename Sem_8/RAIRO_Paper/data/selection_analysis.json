@@ -1,0 +1,7458 @@
+{
+ "cases": [
+  {
+   "case": "anna_nagar_6000m_calm_long",
+   "area": "anna_nagar",
+   "wind": "calm",
+   "od": "long",
+   "front": 51,
+   "supported": 14,
+   "picked": 3,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.75,
+   "near_1": 0.75,
+   "viol_linear": 0,
+   "viol_cheby": 13,
+   "cheby_same_grid": 0.0,
+   "cheby_same_presets": 0.0,
+   "cheby_unsupported": 0.7555555555555555,
+   "cheby_picked": 9,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.1111111111111111,
+   "mult_U_0.5_grid": 0.8355555555555556,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.9422222222222222,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.7688888888888888,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.8266666666666667,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.6488888888888888,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.6844444444444444,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    5.866638813748937,
+    5.91268229290316,
+    2.449120830779483
+   ],
+   "vs_shortest_fragile_medical": [
+    5.866638813748937,
+    5.91268229290316,
+    -20.863782935332132
+   ],
+   "norm_fragile_medical": [
+    0.6664320476209622,
+    0.6520128762022968,
+    0.08313600039987284
+   ],
+   "excess_emergency_medicine": [
+    0.0021243750796706706,
+    0.16319094571617399,
+    17.959053703591188
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0021243750796706706,
+    0.16319094571617399,
+    -8.88322707962489
+   ],
+   "norm_emergency_medicine": [
+    0.000241322447009408,
+    0.01799565622091464,
+    0.6096244322122318
+   ],
+   "excess_disaster_relief": [
+    0.001593281309753003,
+    0.11975542460422872,
+    18.176614264389436
+   ],
+   "vs_shortest_disaster_relief": [
+    0.001593281309753003,
+    0.11975542460422872,
+    -8.715173712017387
+   ],
+   "norm_disaster_relief": [
+    0.00018099183525750254,
+    0.013205864101771481,
+    0.6170095781969492
+   ],
+   "excess_mixed_cargo": [
+    0.0021243750796706706,
+    0.16319094571617399,
+    17.959053703591188
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0021243750796706706,
+    0.16319094571617399,
+    -8.88322707962489
+   ],
+   "norm_mixed_cargo": [
+    0.000241322447009408,
+    0.01799565622091464,
+    0.6096244322122318
+   ]
+  },
+  {
+   "case": "anna_nagar_6000m_calm_medium",
+   "area": "anna_nagar",
+   "wind": "calm",
+   "od": "medium",
+   "front": 10,
+   "supported": 8,
+   "picked": 2,
+   "presets_distinct": 2,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.9333333333333333,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 1,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.75,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.9333333333333333,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.9333333333333333,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.8666666666666667,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 0.9333333333333333,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    0.011191571729063376,
+    0.5459621287722927,
+    1.1885256493087137
+   ],
+   "vs_shortest_fragile_medical": [
+    0.011191571729063376,
+    0.5459621287722927,
+    -10.122003007035529
+   ],
+   "norm_fragile_medical": [
+    0.0010992580008477538,
+    0.05072889034953948,
+    0.09444501488859362
+   ],
+   "excess_emergency_medicine": [
+    0.011191571729063376,
+    0.5459621287722927,
+    1.1885256493087137
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.011191571729063376,
+    0.5459621287722927,
+    -10.122003007035529
+   ],
+   "norm_emergency_medicine": [
+    0.0010992580008477538,
+    0.05072889034953948,
+    0.09444501488859362
+   ],
+   "excess_disaster_relief": [
+    0.0005087078058796379,
+    0.07225597817164253,
+    2.5667398888745474
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0005087078058796379,
+    0.07225597817164253,
+    -8.897841132114436
+   ],
+   "norm_disaster_relief": [
+    4.996627276621044e-05,
+    0.006713772623771744,
+    0.20396344593900928
+   ],
+   "excess_mixed_cargo": [
+    0.011191571729063376,
+    0.5459621287722927,
+    1.1885256493087137
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.011191571729063376,
+    0.5459621287722927,
+    -10.122003007035529
+   ],
+   "norm_mixed_cargo": [
+    0.0010992580008477538,
+    0.05072889034953948,
+    0.09444501488859362
+   ]
+  },
+  {
+   "case": "anna_nagar_6000m_calm_short",
+   "area": "anna_nagar",
+   "wind": "calm",
+   "od": "short",
+   "front": 10,
+   "supported": 4,
+   "picked": 3,
+   "presets_distinct": 3,
+   "nonextreme_grid": 0.7555555555555555,
+   "nonextreme_presets": 0.5,
+   "near_0": 0.5,
+   "near_0.1": 0.5,
+   "near_1": 0.5,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.4666666666666667,
+   "cheby_same_presets": 0.5,
+   "cheby_unsupported": 0.28888888888888886,
+   "cheby_picked": 6,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.7688888888888888,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.8711111111111111,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.8444444444444444,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.8577777777777778,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.5911111111111111,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.7422222222222222,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    34.31694254226083,
+    34.72903148281663,
+    1.987545422662862
+   ],
+   "vs_shortest_fragile_medical": [
+    34.31694254226083,
+    34.72903148281663,
+    -34.47553083119057
+   ],
+   "norm_fragile_medical": [
+    0.8286174575278265,
+    0.8477377722372953,
+    0.035716366294003515
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.0,
+    55.64802999000924
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.0,
+    55.64802999000924
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_mixed_cargo": [
+    7.106247990829084,
+    7.0337659216534565,
+    27.207033034395977
+   ],
+   "vs_shortest_mixed_cargo": [
+    7.106247990829084,
+    7.0337659216534565,
+    -18.272635353906395
+   ],
+   "norm_mixed_cargo": [
+    0.17158758055067358,
+    0.1716946542494683,
+    0.4889127798285149
+   ]
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_long",
+   "area": "anna_nagar",
+   "wind": "ne_monsoon",
+   "od": "long",
+   "front": 60,
+   "supported": 14,
+   "picked": 4,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.75,
+   "near_1": 0.75,
+   "viol_linear": 0,
+   "viol_cheby": 11,
+   "cheby_same_grid": 0.30666666666666664,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.3511111111111111,
+   "cheby_picked": 12,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.044444444444444446,
+   "mult_U_0.5_grid": 0.64,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 0.7911111111111111,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.6222222222222222,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.6266666666666667,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.3244444444444444,
+   "mult_F_0.5_presets": 0.25,
+   "mult_F_1.5_grid": 0.5022222222222222,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    5.869117251341871,
+    4.79792207792209,
+    1.34383991939806
+   ],
+   "vs_shortest_fragile_medical": [
+    5.869117251341871,
+    4.79792207792209,
+    -14.29059713851072
+   ],
+   "norm_fragile_medical": [
+    0.4999547593195799,
+    0.4998917514613555,
+    0.07367052398907827
+   ],
+   "excess_emergency_medicine": [
+    0.004602812672604983,
+    0.2690216450216498,
+    10.728140188166059
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.004602812672604983,
+    0.2690216450216498,
+    -6.354024250126766
+   ],
+   "norm_emergency_medicine": [
+    0.00039208589697178127,
+    0.028029154939741886,
+    0.5881263814848531
+   ],
+   "excess_disaster_relief": [
+    0.0021243750796706706,
+    0.12827705627707076,
+    11.054494534987768
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0021243750796706706,
+    0.12827705627707076,
+    -6.078016984075019
+   ],
+   "norm_disaster_relief": [
+    0.00018096272167918064,
+    0.013365086238002807,
+    0.6060174229619041
+   ],
+   "excess_mixed_cargo": [
+    0.004602812672604983,
+    0.2690216450216498,
+    10.728140188166059
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.004602812672604983,
+    0.2690216450216498,
+    -6.354024250126766
+   ],
+   "norm_mixed_cargo": [
+    0.00039208589697178127,
+    0.028029154939741886,
+    0.5881263814848531
+   ]
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_medium",
+   "area": "anna_nagar",
+   "wind": "ne_monsoon",
+   "od": "medium",
+   "front": 12,
+   "supported": 8,
+   "picked": 3,
+   "presets_distinct": 2,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.6266666666666667,
+   "cheby_same_presets": 0.5,
+   "cheby_unsupported": 0.24,
+   "cheby_picked": 3,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.75,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.8,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.7333333333333333,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.6133333333333333,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.8666666666666667,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.015261234175989458,
+    0.6160652942296396,
+    0.28709414205014827
+   ],
+   "vs_shortest_fragile_medical": [
+    0.015261234175989458,
+    0.6160652942296396,
+    -7.5619096076956716
+   ],
+   "norm_fragile_medical": [
+    0.0036175087423097395,
+    0.16633143367974187,
+    0.03381121362668641
+   ],
+   "excess_emergency_medicine": [
+    0.015261234175989458,
+    0.6160652942296396,
+    0.28709414205014827
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.015261234175989458,
+    0.6160652942296396,
+    -7.5619096076956716
+   ],
+   "norm_emergency_medicine": [
+    0.0036175087423097395,
+    0.16633143367974187,
+    0.03381121362668641
+   ],
+   "excess_disaster_relief": [
+    0.0005087078058796379,
+    0.05959919541087544,
+    2.2297403979544272
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0005087078058796379,
+    0.05959919541087544,
+    -5.771305225947443
+   ],
+   "norm_disaster_relief": [
+    0.00012058362474455049,
+    0.016091183372445122,
+    0.2625975869410932
+   ],
+   "excess_mixed_cargo": [
+    0.015261234175989458,
+    0.6160652942296396,
+    0.28709414205014827
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.015261234175989458,
+    0.6160652942296396,
+    -7.5619096076956716
+   ],
+   "norm_mixed_cargo": [
+    0.0036175087423097395,
+    0.16633143367974187,
+    0.03381121362668641
+   ]
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_short",
+   "area": "anna_nagar",
+   "wind": "ne_monsoon",
+   "od": "short",
+   "front": 8,
+   "supported": 3,
+   "picked": 3,
+   "presets_distinct": 3,
+   "nonextreme_grid": 0.41333333333333333,
+   "nonextreme_presets": 0.25,
+   "near_0": 0.75,
+   "near_0.1": 0.75,
+   "near_1": 0.75,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.24888888888888888,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.28888888888888886,
+   "cheby_picked": 6,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.6933333333333334,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.7644444444444445,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.7777777777777778,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.8355555555555556,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.5022222222222222,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.5688888888888889,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    34.31694254226083,
+    37.530246673591265,
+    0.0
+   ],
+   "vs_shortest_fragile_medical": [
+    34.31694254226083,
+    37.530246673591265,
+    -21.24409386371886
+   ],
+   "norm_fragile_medical": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.0,
+    26.974604072179133
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.0,
+    26.974604072179133
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_mixed_cargo": [
+    7.106247990829084,
+    8.50330464855833,
+    17.17778698715293
+   ],
+   "vs_shortest_mixed_cargo": [
+    7.106247990829084,
+    8.50330464855833,
+    -7.715572067826393
+   ],
+   "norm_mixed_cargo": [
+    0.20707695570716522,
+    0.22657204261174776,
+    0.6368133130402321
+   ]
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_long",
+   "area": "anna_nagar",
+   "wind": "sw_monsoon",
+   "od": "long",
+   "front": 58,
+   "supported": 14,
+   "picked": 4,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.75,
+   "near_1": 0.75,
+   "viol_linear": 0,
+   "viol_cheby": 11,
+   "cheby_same_grid": 0.30666666666666664,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.3511111111111111,
+   "cheby_picked": 12,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.044444444444444446,
+   "mult_U_0.5_grid": 0.64,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 0.7911111111111111,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.6222222222222222,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.6266666666666667,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.3244444444444444,
+   "mult_F_0.5_presets": 0.25,
+   "mult_F_1.5_grid": 0.5022222222222222,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    5.869117251341871,
+    5.734091146139453,
+    1.34383991939806
+   ],
+   "vs_shortest_fragile_medical": [
+    5.869117251341871,
+    5.734091146139453,
+    -14.29059713851072
+   ],
+   "norm_fragile_medical": [
+    0.4999547593195799,
+    0.49992782909930794,
+    0.07367052398907827
+   ],
+   "excess_emergency_medicine": [
+    0.004602812672604983,
+    0.3210163918684783,
+    10.728140188166059
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.004602812672604983,
+    0.3210163918684783,
+    -6.354024250126766
+   ],
+   "norm_emergency_medicine": [
+    0.00039208589697178127,
+    0.027987875288684304,
+    0.5881263814848531
+   ],
+   "excess_disaster_relief": [
+    0.0021243750796706706,
+    0.15297532031277594,
+    11.054494534987768
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0021243750796706706,
+    0.15297532031277594,
+    -6.078016984075019
+   ],
+   "norm_disaster_relief": [
+    0.00018096272167918064,
+    0.013337182448037164,
+    0.6060174229619041
+   ],
+   "excess_mixed_cargo": [
+    0.004602812672604983,
+    0.3210163918684783,
+    10.728140188166059
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.004602812672604983,
+    0.3210163918684783,
+    -6.354024250126766
+   ],
+   "norm_mixed_cargo": [
+    0.00039208589697178127,
+    0.027987875288684304,
+    0.5881263814848531
+   ]
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_medium",
+   "area": "anna_nagar",
+   "wind": "sw_monsoon",
+   "od": "medium",
+   "front": 12,
+   "supported": 8,
+   "picked": 3,
+   "presets_distinct": 2,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.6266666666666667,
+   "cheby_same_presets": 0.5,
+   "cheby_unsupported": 0.24,
+   "cheby_picked": 3,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.75,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.8,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.7333333333333333,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.6133333333333333,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.8666666666666667,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.015261234175989458,
+    0.6933254870091776,
+    0.28709414205014827
+   ],
+   "vs_shortest_fragile_medical": [
+    0.015261234175989458,
+    0.6933254870091776,
+    -7.5619096076956716
+   ],
+   "norm_fragile_medical": [
+    0.0036175087423097395,
+    0.16588445636383772,
+    0.03381121362668641
+   ],
+   "excess_emergency_medicine": [
+    0.015261234175989458,
+    0.6933254870091776,
+    0.28709414205014827
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.015261234175989458,
+    0.6933254870091776,
+    -7.5619096076956716
+   ],
+   "norm_emergency_medicine": [
+    0.0036175087423097395,
+    0.16588445636383772,
+    0.03381121362668641
+   ],
+   "excess_disaster_relief": [
+    0.0005087078058796379,
+    0.06725420689073225,
+    2.2297403979544272
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0005087078058796379,
+    0.06725420689073225,
+    -5.771305225947443
+   ],
+   "norm_disaster_relief": [
+    0.00012058362474455049,
+    0.016091183372440157,
+    0.2625975869410932
+   ],
+   "excess_mixed_cargo": [
+    0.015261234175989458,
+    0.6933254870091776,
+    0.28709414205014827
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.015261234175989458,
+    0.6933254870091776,
+    -7.5619096076956716
+   ],
+   "norm_mixed_cargo": [
+    0.0036175087423097395,
+    0.16588445636383772,
+    0.03381121362668641
+   ]
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_short",
+   "area": "anna_nagar",
+   "wind": "sw_monsoon",
+   "od": "short",
+   "front": 8,
+   "supported": 3,
+   "picked": 3,
+   "presets_distinct": 3,
+   "nonextreme_grid": 0.41333333333333333,
+   "nonextreme_presets": 0.25,
+   "near_0": 0.75,
+   "near_0.1": 0.75,
+   "near_1": 0.75,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.24888888888888888,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.28888888888888886,
+   "cheby_picked": 6,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.6933333333333334,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.7644444444444445,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.7777777777777778,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.8355555555555556,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.5022222222222222,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.5688888888888889,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    34.31694254226083,
+    30.5646914280314,
+    0.0
+   ],
+   "vs_shortest_fragile_medical": [
+    34.31694254226083,
+    30.5646914280314,
+    -21.24409386371886
+   ],
+   "norm_fragile_medical": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.0,
+    26.974604072179133
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.0,
+    26.974604072179133
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_mixed_cargo": [
+    7.106247990829084,
+    6.924203761459213,
+    17.17778698715293
+   ],
+   "vs_shortest_mixed_cargo": [
+    7.106247990829084,
+    6.924203761459213,
+    -7.715572067826393
+   ],
+   "norm_mixed_cargo": [
+    0.20707695570716522,
+    0.22654257046118606,
+    0.6368133130402321
+   ]
+  },
+  {
+   "case": "guindy_6000m_calm_long",
+   "area": "guindy",
+   "wind": "calm",
+   "od": "long",
+   "front": 202,
+   "supported": 29,
+   "picked": 4,
+   "presets_distinct": 4,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.75,
+   "near_1": 0.75,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.022222222222222223,
+   "cheby_same_presets": 0.0,
+   "cheby_unsupported": 0.26666666666666666,
+   "cheby_picked": 12,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.1111111111111111,
+   "mult_U_0.5_grid": 0.8044444444444444,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 0.9244444444444444,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.48,
+   "mult_W_0.5_presets": 0.25,
+   "mult_W_1.5_grid": 0.5466666666666666,
+   "mult_W_1.5_presets": 0.25,
+   "mult_F_0.5_grid": 0.13777777777777778,
+   "mult_F_0.5_presets": 0.0,
+   "mult_F_1.5_grid": 0.4622222222222222,
+   "mult_F_1.5_presets": 0.5,
+   "excess_fragile_medical": [
+    1.6748186493011241,
+    2.1208353911567723,
+    48.385630662162285
+   ],
+   "vs_shortest_fragile_medical": [
+    1.6748186493011241,
+    2.1173572203016633,
+    -51.88641571474717
+   ],
+   "norm_fragile_medical": [
+    0.22672049137581318,
+    0.2592284207604789,
+    0.2316192396525969
+   ],
+   "excess_emergency_medicine": [
+    0.0021402521502178473,
+    0.36331227257504484,
+    87.80797597670711
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0021402521502178473,
+    0.3598939618421726,
+    -39.103841515685204
+   ],
+   "norm_emergency_medicine": [
+    0.00028972630521461413,
+    0.044407438245908926,
+    0.4203317462815007
+   ],
+   "excess_disaster_relief": [
+    0.0018548851968613889,
+    0.25758272450144837,
+    91.96579115561367
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0018548851968613889,
+    0.25416801484989815,
+    -37.755682734001795
+   ],
+   "norm_disaster_relief": [
+    0.00025109613118714255,
+    0.031484179850126956,
+    0.44023496914281723
+   ],
+   "excess_mixed_cargo": [
+    0.002853669533631198,
+    0.4329944311040723,
+    86.39478142658585
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.002853669533631198,
+    0.42957374704108986,
+    -39.56206550135889
+   ],
+   "norm_mixed_cargo": [
+    0.000386301740286724,
+    0.05292464612822722,
+    0.41356686499958234
+   ]
+  },
+  {
+   "case": "guindy_6000m_calm_medium",
+   "area": "guindy",
+   "wind": "calm",
+   "od": "medium",
+   "front": 12,
+   "supported": 8,
+   "picked": 1,
+   "presets_distinct": 1,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 1.0,
+   "cheby_same_presets": 1.0,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 1,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 1.0,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 1.0,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 1.0,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 1.0,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.008363068688677089,
+    0.541416352557067,
+    1.7493760061763286
+   ],
+   "vs_shortest_fragile_medical": [
+    0.008363068688677089,
+    0.541416352557067,
+    -22.618729900318925
+   ],
+   "norm_fragile_medical": [
+    0.0007678307359812197,
+    0.04838975599032853,
+    0.05555168619147802
+   ],
+   "excess_emergency_medicine": [
+    0.008363068688677089,
+    0.541416352557067,
+    1.7493760061763286
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.008363068688677089,
+    0.541416352557067,
+    -22.618729900318925
+   ],
+   "norm_emergency_medicine": [
+    0.0007678307359812197,
+    0.04838975599032853,
+    0.05555168619147802
+   ],
+   "excess_disaster_relief": [
+    0.008363068688677089,
+    0.541416352557067,
+    1.7493760061763286
+   ],
+   "vs_shortest_disaster_relief": [
+    0.008363068688677089,
+    0.541416352557067,
+    -22.618729900318925
+   ],
+   "norm_disaster_relief": [
+    0.0007678307359812197,
+    0.04838975599032853,
+    0.05555168619147802
+   ],
+   "excess_mixed_cargo": [
+    0.008363068688677089,
+    0.541416352557067,
+    1.7493760061763286
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.008363068688677089,
+    0.541416352557067,
+    -22.618729900318925
+   ],
+   "norm_mixed_cargo": [
+    0.0007678307359812197,
+    0.04838975599032853,
+    0.05555168619147802
+   ]
+  },
+  {
+   "case": "guindy_6000m_calm_short",
+   "area": "guindy",
+   "wind": "calm",
+   "od": "short",
+   "front": 4,
+   "supported": 3,
+   "picked": 1,
+   "presets_distinct": 1,
+   "nonextreme_grid": 0.0,
+   "nonextreme_presets": 0.0,
+   "near_0": 1.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 1.0,
+   "cheby_same_presets": 1.0,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 1,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 1.0,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 1.0,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 1.0,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 1.0,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.0,
+    0.04179291610071356,
+    18.78669361542029
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_fragile_medical": [
+    0.0,
+    0.0057316250842887285,
+    0.24793307313918853
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.04179291610071356,
+    18.78669361542029
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.0057316250842887285,
+    0.24793307313918853
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.04179291610071356,
+    18.78669361542029
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0057316250842887285,
+    0.24793307313918853
+   ],
+   "excess_mixed_cargo": [
+    0.0,
+    0.04179291610071356,
+    18.78669361542029
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_mixed_cargo": [
+    0.0,
+    0.0057316250842887285,
+    0.24793307313918853
+   ]
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_long",
+   "area": "guindy",
+   "wind": "ne_monsoon",
+   "od": "long",
+   "front": 286,
+   "supported": 31,
+   "picked": 4,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.75,
+   "near_1": 0.75,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.08888888888888889,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.3688888888888889,
+   "cheby_picked": 13,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.8888888888888888,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 0.9688888888888889,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.7377777777777778,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.6444444444444445,
+   "mult_W_1.5_presets": 0.25,
+   "mult_F_0.5_grid": 0.4666666666666667,
+   "mult_F_0.5_presets": 0.0,
+   "mult_F_1.5_grid": 0.7244444444444444,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    1.675674750161238,
+    2.3758812980568367,
+    21.378798843442336
+   ],
+   "vs_shortest_fragile_medical": [
+    1.675674750161238,
+    2.3727377128714755,
+    -36.916721870012815
+   ],
+   "norm_fragile_medical": [
+    0.22683638189790248,
+    0.278540982662288,
+    0.2312531933526906
+   ],
+   "excess_emergency_medicine": [
+    0.003139036487009861,
+    0.3821210111283113,
+    33.908146658851514
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.003139036487009861,
+    0.37903864695731926,
+    -30.404939412466213
+   ],
+   "norm_emergency_medicine": [
+    0.00042493191431591104,
+    0.0447986867115949,
+    0.3667824021804676
+   ],
+   "excess_disaster_relief": [
+    0.0021402521502400518,
+    0.23042719925321364,
+    36.59889517959065
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0021402521502400518,
+    0.2273494930388864,
+    -29.006497189203028
+   ],
+   "norm_disaster_relief": [
+    0.0002897263052163296,
+    0.02701457289326699,
+    0.3958880686160176
+   ],
+   "excess_mixed_cargo": [
+    0.003139036487009861,
+    0.3821210111283113,
+    33.908146658851514
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.003139036487009861,
+    0.37903864695731926,
+    -30.404939412466213
+   ],
+   "norm_mixed_cargo": [
+    0.00042493191431591104,
+    0.0447986867115949,
+    0.3667824021804676
+   ]
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_medium",
+   "area": "guindy",
+   "wind": "ne_monsoon",
+   "od": "medium",
+   "front": 8,
+   "supported": 5,
+   "picked": 3,
+   "presets_distinct": 3,
+   "nonextreme_grid": 0.7333333333333333,
+   "nonextreme_presets": 0.5,
+   "near_0": 0.5,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.6222222222222222,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.35555555555555557,
+   "cheby_picked": 5,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 0.8711111111111111,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.8444444444444444,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.88,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.8666666666666667,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.5911111111111111,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.8266666666666667,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.003716919417184883,
+    0.2819367535549455,
+    2.358069079962122
+   ],
+   "vs_shortest_fragile_medical": [
+    0.003716919417184883,
+    0.2819367535549455,
+    -15.185683844965613
+   ],
+   "norm_fragile_medical": [
+    0.36363636363514024,
+    0.5287200361827206,
+    0.11399956287525183
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.0,
+    20.684895805631488
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.0,
+    20.684895805631488
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_mixed_cargo": [
+    0.0030974328476762736,
+    0.19028922032069406,
+    3.4638377993128078
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0030974328476762736,
+    0.19028922032069406,
+    -14.269439345627788
+   ],
+   "norm_mixed_cargo": [
+    0.3030303030315264,
+    0.3568521031207938,
+    0.16745734819557395
+   ]
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_short",
+   "area": "guindy",
+   "wind": "ne_monsoon",
+   "od": "short",
+   "front": 3,
+   "supported": 3,
+   "picked": 1,
+   "presets_distinct": 1,
+   "nonextreme_grid": 0.0,
+   "nonextreme_presets": 0.0,
+   "near_0": 1.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 1.0,
+   "cheby_same_presets": 1.0,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 1,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 1.0,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 1.0,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 1.0,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 1.0,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.0,
+    0.042027043488857,
+    1.998324190156997
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_fragile_medical": [
+    0.0,
+    0.004658699615151432,
+    0.041636197139487956
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.042027043488857,
+    1.998324190156997
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.004658699615151432,
+    0.041636197139487956
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.042027043488857,
+    1.998324190156997
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.004658699615151432,
+    0.041636197139487956
+   ],
+   "excess_mixed_cargo": [
+    0.0,
+    0.042027043488857,
+    1.998324190156997
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_mixed_cargo": [
+    0.0,
+    0.004658699615151432,
+    0.041636197139487956
+   ]
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_long",
+   "area": "guindy",
+   "wind": "sw_monsoon",
+   "od": "long",
+   "front": 254,
+   "supported": 32,
+   "picked": 4,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.75,
+   "near_1": 0.75,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.08888888888888889,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.3688888888888889,
+   "cheby_picked": 13,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.8888888888888888,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 0.9688888888888889,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.7377777777777778,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.6444444444444445,
+   "mult_W_1.5_presets": 0.25,
+   "mult_F_0.5_grid": 0.4666666666666667,
+   "mult_F_0.5_presets": 0.0,
+   "mult_F_1.5_grid": 0.7244444444444444,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    1.675674750161238,
+    2.5080260725751424,
+    21.378798843442336
+   ],
+   "vs_shortest_fragile_medical": [
+    1.675674750161238,
+    2.5049679096385224,
+    -36.916721870012815
+   ],
+   "norm_fragile_medical": [
+    0.22683638189790248,
+    0.27846187081442997,
+    0.2312531933526906
+   ],
+   "excess_emergency_medicine": [
+    0.003139036487009861,
+    0.4026332003761679,
+    33.908146658851514
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.003139036487009861,
+    0.3996378484670826,
+    -30.404939412466213
+   ],
+   "norm_emergency_medicine": [
+    0.00042493191431591104,
+    0.04470367970043914,
+    0.3667824021804676
+   ],
+   "excess_disaster_relief": [
+    0.0021402521502400518,
+    0.2425657489379729,
+    36.59889517959065
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0021402521502400518,
+    0.23957517238517578,
+    -29.006497189203028
+   ],
+   "norm_disaster_relief": [
+    0.0002897263052163296,
+    0.02693166270612791,
+    0.3958880686160176
+   ],
+   "excess_mixed_cargo": [
+    0.003139036487009861,
+    0.4026332003761679,
+    33.908146658851514
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.003139036487009861,
+    0.3996378484670826,
+    -30.404939412466213
+   ],
+   "norm_mixed_cargo": [
+    0.00042493191431591104,
+    0.04470367970043914,
+    0.3667824021804676
+   ]
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_medium",
+   "area": "guindy",
+   "wind": "sw_monsoon",
+   "od": "medium",
+   "front": 8,
+   "supported": 5,
+   "picked": 3,
+   "presets_distinct": 3,
+   "nonextreme_grid": 0.7333333333333333,
+   "nonextreme_presets": 0.5,
+   "near_0": 0.5,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 6,
+   "cheby_same_grid": 0.6222222222222222,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.3422222222222222,
+   "cheby_picked": 5,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 0.8711111111111111,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.8444444444444444,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.88,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.8666666666666667,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.5911111111111111,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.8266666666666667,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.003716919417184883,
+    0.35587405470953737,
+    2.358069079962122
+   ],
+   "vs_shortest_fragile_medical": [
+    0.003716919417184883,
+    0.35587405470953737,
+    -15.185683844965613
+   ],
+   "norm_fragile_medical": [
+    0.36363636363514024,
+    0.5297052154194829,
+    0.11399956287525183
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.0,
+    20.684895805631488
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.0,
+    20.684895805631488
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_mixed_cargo": [
+    0.0030974328476762736,
+    0.24039779894335922,
+    3.4638377993128078
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0030974328476762736,
+    0.24039779894335922,
+    -14.269439345627788
+   ],
+   "norm_mixed_cargo": [
+    0.3030303030315264,
+    0.3578231292517123,
+    0.16745734819557395
+   ]
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_short",
+   "area": "guindy",
+   "wind": "sw_monsoon",
+   "od": "short",
+   "front": 3,
+   "supported": 3,
+   "picked": 1,
+   "presets_distinct": 1,
+   "nonextreme_grid": 0.0,
+   "nonextreme_presets": 0.0,
+   "near_0": 1.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 1.0,
+   "cheby_same_presets": 1.0,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 1,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 1.0,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 1.0,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 1.0,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 1.0,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.0,
+    0.03326984739266958,
+    1.998324190156997
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_fragile_medical": [
+    0.0,
+    0.004658699615151439,
+    0.041636197139487956
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.03326984739266958,
+    1.998324190156997
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.004658699615151439,
+    0.041636197139487956
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.03326984739266958,
+    1.998324190156997
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.004658699615151439,
+    0.041636197139487956
+   ],
+   "excess_mixed_cargo": [
+    0.0,
+    0.03326984739266958,
+    1.998324190156997
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_mixed_cargo": [
+    0.0,
+    0.004658699615151439,
+    0.041636197139487956
+   ]
+  },
+  {
+   "case": "sholinganallur_6000m_calm_long",
+   "area": "sholinganallur",
+   "wind": "calm",
+   "od": "long",
+   "front": 225,
+   "supported": 41,
+   "picked": 9,
+   "presets_distinct": 4,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.5,
+   "near_1": 0.5,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.10222222222222223,
+   "cheby_same_presets": 0.0,
+   "cheby_unsupported": 0.6266666666666667,
+   "cheby_picked": 17,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.06666666666666667,
+   "mult_U_0.5_grid": 0.3422222222222222,
+   "mult_U_0.5_presets": 0.25,
+   "mult_U_1.5_grid": 0.4711111111111111,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.4488888888888889,
+   "mult_W_0.5_presets": 0.5,
+   "mult_W_1.5_grid": 0.6222222222222222,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.1111111111111111,
+   "mult_F_0.5_presets": 0.25,
+   "mult_F_1.5_grid": 0.2222222222222222,
+   "mult_F_1.5_presets": 0.25,
+   "excess_fragile_medical": [
+    10.430403523912467,
+    10.426683269509551,
+    4.199630932193132
+   ],
+   "vs_shortest_fragile_medical": [
+    10.430403523912467,
+    10.407595617426324,
+    -53.251227055008755
+   ],
+   "norm_fragile_medical": [
+    0.3444801610250323,
+    0.3461307625942451,
+    0.03173542620275163
+   ],
+   "excess_emergency_medicine": [
+    0.0035248221386119383,
+    0.18610400807239635,
+    72.31287624351435
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0035248221386119383,
+    0.16878647719797968,
+    -22.692475444098157
+   ],
+   "norm_emergency_medicine": [
+    0.00011641268672996754,
+    0.006178026182526799,
+    0.5464480056909031
+   ],
+   "excess_disaster_relief": [
+    0.0034111181986595795,
+    0.16949363212421797,
+    72.4356055857247
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0034111181986595795,
+    0.15217897241344147,
+    -22.637413385803406
+   ],
+   "norm_disaster_relief": [
+    0.00011265743877108696,
+    0.005626617652574657,
+    0.5473754367069887
+   ],
+   "excess_mixed_cargo": [
+    2.6671533195296693,
+    2.779243583818536,
+    34.531154117701355
+   ],
+   "vs_shortest_mixed_cargo": [
+    2.6671533195296693,
+    2.7614778193780998,
+    -39.64310313182723
+   ],
+   "norm_mixed_cargo": [
+    0.08808685137479651,
+    0.09226152518849101,
+    0.26094219013333064
+   ]
+  },
+  {
+   "case": "sholinganallur_6000m_calm_medium",
+   "area": "sholinganallur",
+   "wind": "calm",
+   "od": "medium",
+   "front": 43,
+   "supported": 11,
+   "picked": 5,
+   "presets_distinct": 3,
+   "nonextreme_grid": 0.8,
+   "nonextreme_presets": 0.5,
+   "near_0": 0.5,
+   "near_0.1": 0.5,
+   "near_1": 0.5,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.035555555555555556,
+   "cheby_same_presets": 0.0,
+   "cheby_unsupported": 0.4622222222222222,
+   "cheby_picked": 14,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.08888888888888889,
+   "mult_U_0.5_grid": 0.6355555555555555,
+   "mult_U_0.5_presets": 0.25,
+   "mult_U_1.5_grid": 0.7466666666666667,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.7333333333333333,
+   "mult_W_0.5_presets": 0.5,
+   "mult_W_1.5_grid": 0.8622222222222222,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.4088888888888889,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 0.5777777777777777,
+   "mult_F_1.5_presets": 0.25,
+   "excess_fragile_medical": [
+    10.559118778906207,
+    10.739895429926571,
+    23.0309696690139
+   ],
+   "vs_shortest_fragile_medical": [
+    10.559118778906207,
+    10.739895429926571,
+    -32.697027927913624
+   ],
+   "norm_fragile_medical": [
+    0.22655859404590525,
+    0.22890482046974855,
+    0.27814613394832804
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.041049266156423236,
+    72.50663681845604
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.041049266156423236,
+    -5.6318145644413615
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.0008749037605865172,
+    0.8756661576339327
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.041049266156423236,
+    72.50663681845604
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.041049266156423236,
+    -5.6318145644413615
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0008749037605865172,
+    0.8756661576339327
+   ],
+   "excess_mixed_cargo": [
+    6.660468619443827,
+    6.939202518313836,
+    31.36191062955429
+   ],
+   "vs_shortest_mixed_cargo": [
+    6.660468619443827,
+    6.939202518313836,
+    -28.1396625075656
+   ],
+   "norm_mixed_cargo": [
+    0.14290836552786423,
+    0.14789873113957452,
+    0.37875931062424073
+   ]
+  },
+  {
+   "case": "sholinganallur_6000m_calm_short",
+   "area": "sholinganallur",
+   "wind": "calm",
+   "od": "short",
+   "front": 33,
+   "supported": 9,
+   "picked": 2,
+   "presets_distinct": 2,
+   "nonextreme_grid": 0.022222222222222223,
+   "nonextreme_presets": 0.25,
+   "near_0": 0.75,
+   "near_0.1": 0.75,
+   "near_1": 0.75,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.2311111111111111,
+   "cheby_same_presets": 0.5,
+   "cheby_unsupported": 0.6133333333333333,
+   "cheby_picked": 9,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.75,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 0.9244444444444444,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 0.9777777777777777,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.9466666666666667,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.9777777777777777,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.9777777777777777,
+   "mult_F_0.5_presets": 0.75,
+   "mult_F_1.5_grid": 0.9155555555555556,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    10.20107874677314,
+    10.304419212157722,
+    26.012199771254284
+   ],
+   "vs_shortest_fragile_medical": [
+    10.20107874677314,
+    10.304419212157722,
+    -57.06621983217728
+   ],
+   "norm_fragile_medical": [
+    0.25545344540013787,
+    0.25720433828220485,
+    0.13442745685239182
+   ],
+   "excess_emergency_medicine": [
+    2.220446049250313e-14,
+    0.11826731879758245,
+    51.92527640106748
+   ],
+   "vs_shortest_emergency_medicine": [
+    2.220446049250313e-14,
+    0.11826731879758245,
+    -48.237341854363144
+   ],
+   "norm_emergency_medicine": [
+    4.841211911459188e-16,
+    0.002952021540025432,
+    0.2683426589959807
+   ],
+   "excess_disaster_relief": [
+    2.220446049250313e-14,
+    0.11826731879758245,
+    51.92527640106748
+   ],
+   "vs_shortest_disaster_relief": [
+    2.220446049250313e-14,
+    0.11826731879758245,
+    -48.237341854363144
+   ],
+   "norm_disaster_relief": [
+    4.841211911459188e-16,
+    0.002952021540025432,
+    0.2683426589959807
+   ],
+   "excess_mixed_cargo": [
+    2.220446049250313e-14,
+    0.11826731879758245,
+    51.92527640106748
+   ],
+   "vs_shortest_mixed_cargo": [
+    2.220446049250313e-14,
+    0.11826731879758245,
+    -48.237341854363144
+   ],
+   "norm_mixed_cargo": [
+    4.841211911459188e-16,
+    0.002952021540025432,
+    0.2683426589959807
+   ]
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_long",
+   "area": "sholinganallur",
+   "wind": "ne_monsoon",
+   "od": "long",
+   "front": 198,
+   "supported": 33,
+   "picked": 6,
+   "presets_distinct": 4,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.5,
+   "near_1": 0.5,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.08,
+   "cheby_same_presets": 0.0,
+   "cheby_unsupported": 0.4088888888888889,
+   "cheby_picked": 13,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.044444444444444446,
+   "mult_U_0.5_grid": 0.36,
+   "mult_U_0.5_presets": 0.5,
+   "mult_U_1.5_grid": 0.5777777777777777,
+   "mult_U_1.5_presets": 0.5,
+   "mult_W_0.5_grid": 0.44,
+   "mult_W_0.5_presets": 0.5,
+   "mult_W_1.5_grid": 0.5688888888888889,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.24444444444444444,
+   "mult_F_0.5_presets": 0.25,
+   "mult_F_1.5_grid": 0.19111111111111112,
+   "mult_F_1.5_presets": 0.5,
+   "excess_fragile_medical": [
+    6.4331415147866,
+    5.765601560633082,
+    6.323718183906024
+   ],
+   "vs_shortest_fragile_medical": [
+    6.4331415147866,
+    5.7513806784061705,
+    -28.259083122855554
+   ],
+   "norm_fragile_medical": [
+    0.3333588654320916,
+    0.3316278534994573,
+    0.12178573067217223
+   ],
+   "excess_emergency_medicine": [
+    0.003183710318754862,
+    0.12057289844706887,
+    28.44720212779135
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.003183710318754862,
+    0.10711102752996027,
+    -13.331472898523112
+   ],
+   "norm_emergency_medicine": [
+    0.00016497663812967096,
+    0.00693515344092241,
+    0.5478522596925903
+   ],
+   "excess_disaster_relief": [
+    0.0030700063788025034,
+    0.1072162925151332,
+    28.50638156346157
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0030700063788025034,
+    0.09375621748171081,
+    -13.291542137562418
+   ],
+   "norm_disaster_relief": [
+    0.00015908461533954983,
+    0.0061669035872569476,
+    0.548991970635467
+   ],
+   "excess_mixed_cargo": [
+    1.3349979590142835,
+    1.4397876027072876,
+    20.79361433876745
+   ],
+   "vs_shortest_mixed_cargo": [
+    1.3349979590142835,
+    1.4261483546782916,
+    -18.49565841388071
+   ],
+   "norm_mixed_cargo": [
+    0.06917823958143171,
+    0.08281419851158031,
+    0.4004551502638219
+   ]
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_medium",
+   "area": "sholinganallur",
+   "wind": "ne_monsoon",
+   "od": "medium",
+   "front": 39,
+   "supported": 10,
+   "picked": 5,
+   "presets_distinct": 4,
+   "nonextreme_grid": 0.88,
+   "nonextreme_presets": 0.75,
+   "near_0": 0.25,
+   "near_0.1": 0.25,
+   "near_1": 0.25,
+   "viol_linear": 0,
+   "viol_cheby": 5,
+   "cheby_same_grid": 0.40444444444444444,
+   "cheby_same_presets": 0.0,
+   "cheby_unsupported": 0.48444444444444446,
+   "cheby_picked": 11,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.06666666666666667,
+   "mult_U_0.5_grid": 0.6577777777777778,
+   "mult_U_0.5_presets": 0.0,
+   "mult_U_1.5_grid": 0.7022222222222222,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.7822222222222223,
+   "mult_W_0.5_presets": 0.25,
+   "mult_W_1.5_grid": 0.8355555555555556,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.3022222222222222,
+   "mult_F_0.5_presets": 0.75,
+   "mult_F_1.5_grid": 0.6311111111111111,
+   "mult_F_1.5_presets": 0.0,
+   "excess_fragile_medical": [
+    10.560060254433745,
+    9.64694641783912,
+    5.53178160577843
+   ],
+   "vs_shortest_fragile_medical": [
+    10.560060254433745,
+    9.64694641783912,
+    -22.843005558742103
+   ],
+   "norm_fragile_medical": [
+    0.24083179456349013,
+    0.2378622792601946,
+    0.1504207380067979
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.0333251144226443,
+    34.84484416260511
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0333251144226443,
+    -1.4114730825626198
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.0008216887841856878,
+    0.9475043572211584
+   ],
+   "excess_disaster_relief": [
+    3.902416061572489,
+    3.4276710175525027,
+    20.5591091608577
+   ],
+   "vs_shortest_disaster_relief": [
+    3.902416061572489,
+    3.4276710175525027,
+    -11.85614064476318
+   ],
+   "norm_disaster_relief": [
+    0.08899815347618843,
+    0.08451520361733027,
+    0.559045275668173
+   ],
+   "excess_mixed_cargo": [
+    6.660468619443827,
+    6.455440662033229,
+    10.548334752036315
+   ],
+   "vs_shortest_mixed_cargo": [
+    6.660468619443827,
+    6.455440662033229,
+    -19.17527478294613
+   ],
+   "norm_mixed_cargo": [
+    0.1518980547086359,
+    0.15917014182443356,
+    0.28683133413774287
+   ]
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_short",
+   "area": "sholinganallur",
+   "wind": "ne_monsoon",
+   "od": "short",
+   "front": 6,
+   "supported": 4,
+   "picked": 1,
+   "presets_distinct": 1,
+   "nonextreme_grid": 0.0,
+   "nonextreme_presets": 0.0,
+   "near_0": 1.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 1.0,
+   "cheby_same_presets": 1.0,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 1,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 1.0,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 1.0,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 1.0,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 1.0,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    2.220446049250313e-14,
+    0.11604577219321843,
+    2.2959687777887483
+   ],
+   "vs_shortest_fragile_medical": [
+    2.220446049250313e-14,
+    0.11604577219321843,
+    -30.176861343404383
+   ],
+   "norm_fragile_medical": [
+    2.6800797214849928e-15,
+    0.01623936708107859,
+    0.04936796260888035
+   ],
+   "excess_emergency_medicine": [
+    2.220446049250313e-14,
+    0.11604577219321843,
+    2.2959687777887483
+   ],
+   "vs_shortest_emergency_medicine": [
+    2.220446049250313e-14,
+    0.11604577219321843,
+    -30.176861343404383
+   ],
+   "norm_emergency_medicine": [
+    2.6800797214849928e-15,
+    0.01623936708107859,
+    0.04936796260888035
+   ],
+   "excess_disaster_relief": [
+    2.220446049250313e-14,
+    0.11604577219321843,
+    2.2959687777887483
+   ],
+   "vs_shortest_disaster_relief": [
+    2.220446049250313e-14,
+    0.11604577219321843,
+    -30.176861343404383
+   ],
+   "norm_disaster_relief": [
+    2.6800797214849928e-15,
+    0.01623936708107859,
+    0.04936796260888035
+   ],
+   "excess_mixed_cargo": [
+    2.220446049250313e-14,
+    0.11604577219321843,
+    2.2959687777887483
+   ],
+   "vs_shortest_mixed_cargo": [
+    2.220446049250313e-14,
+    0.11604577219321843,
+    -30.176861343404383
+   ],
+   "norm_mixed_cargo": [
+    2.6800797214849928e-15,
+    0.01623936708107859,
+    0.04936796260888035
+   ]
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_long",
+   "area": "sholinganallur",
+   "wind": "sw_monsoon",
+   "od": "long",
+   "front": 198,
+   "supported": 33,
+   "picked": 6,
+   "presets_distinct": 4,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.5,
+   "near_1": 0.5,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.08,
+   "cheby_same_presets": 0.0,
+   "cheby_unsupported": 0.4088888888888889,
+   "cheby_picked": 13,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.044444444444444446,
+   "mult_U_0.5_grid": 0.36,
+   "mult_U_0.5_presets": 0.5,
+   "mult_U_1.5_grid": 0.5777777777777777,
+   "mult_U_1.5_presets": 0.5,
+   "mult_W_0.5_grid": 0.44,
+   "mult_W_0.5_presets": 0.5,
+   "mult_W_1.5_grid": 0.5688888888888889,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.24444444444444444,
+   "mult_F_0.5_presets": 0.25,
+   "mult_F_1.5_grid": 0.19111111111111112,
+   "mult_F_1.5_presets": 0.5,
+   "excess_fragile_medical": [
+    6.4331415147866,
+    6.754010905789354,
+    6.323718183906024
+   ],
+   "vs_shortest_fragile_medical": [
+    6.4331415147866,
+    6.736287815660402,
+    -28.259083122855554
+   ],
+   "norm_fragile_medical": [
+    0.3333588654320916,
+    0.3316260935915794,
+    0.12178573067217223
+   ],
+   "excess_emergency_medicine": [
+    0.003183710318754862,
+    0.1408194349979075,
+    28.44720212779135
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.003183710318754862,
+    0.12419425386067662,
+    -13.331472898523112
+   ],
+   "norm_emergency_medicine": [
+    0.00016497663812967096,
+    0.006914320954101312,
+    0.5478522596925903
+   ],
+   "excess_disaster_relief": [
+    0.0030700063788025034,
+    0.1251728311092437,
+    28.50638156346157
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0030700063788025034,
+    0.10855024759031107,
+    -13.291542137562418
+   ],
+   "norm_disaster_relief": [
+    0.00015908461533954983,
+    0.00614606307031238,
+    0.548991970635467
+   ],
+   "excess_mixed_cargo": [
+    1.3349979590142835,
+    1.6863207170614736,
+    20.79361433876745
+   ],
+   "vs_shortest_mixed_cargo": [
+    1.3349979590142835,
+    1.6694389548526534,
+    -18.49565841388071
+   ],
+   "norm_mixed_cargo": [
+    0.06917823958143171,
+    0.08279938539369168,
+    0.4004551502638219
+   ]
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_medium",
+   "area": "sholinganallur",
+   "wind": "sw_monsoon",
+   "od": "medium",
+   "front": 41,
+   "supported": 12,
+   "picked": 4,
+   "presets_distinct": 3,
+   "nonextreme_grid": 0.8222222222222222,
+   "nonextreme_presets": 0.5,
+   "near_0": 0.5,
+   "near_0.1": 0.5,
+   "near_1": 0.5,
+   "viol_linear": 0,
+   "viol_cheby": 8,
+   "cheby_same_grid": 0.3466666666666667,
+   "cheby_same_presets": 0.0,
+   "cheby_unsupported": 0.4666666666666667,
+   "cheby_picked": 11,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 0.6,
+   "mult_U_0.5_presets": 0.0,
+   "mult_U_1.5_grid": 0.7555555555555555,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.7777777777777778,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.8,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.35555555555555557,
+   "mult_F_0.5_presets": 0.75,
+   "mult_F_1.5_grid": 0.6133333333333333,
+   "mult_F_1.5_presets": 0.25,
+   "excess_fragile_medical": [
+    10.560060254433745,
+    10.700574072926683,
+    5.53178160577843
+   ],
+   "vs_shortest_fragile_medical": [
+    10.560060254433745,
+    10.700574072926683,
+    -26.990143211858243
+   ],
+   "norm_fragile_medical": [
+    0.24083179456349013,
+    0.23788263791588452,
+    0.12418532577202775
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.03802939373025449,
+    34.84484416260511
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.03802939373025449,
+    -6.710541496325639
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.0008454249685336756,
+    0.7822467754852237
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.03802939373025449,
+    34.84484416260511
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.03802939373025449,
+    -6.710541496325639
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0008454249685336756,
+    0.7822467754852237
+   ],
+   "excess_mixed_cargo": [
+    6.660468619443827,
+    7.160635731820109,
+    10.548334752036315
+   ],
+   "vs_shortest_mixed_cargo": [
+    6.660468619443827,
+    7.160635731820109,
+    -23.51955055052546
+   ],
+   "norm_mixed_cargo": [
+    0.1518980547086359,
+    0.15918687216509503,
+    0.23680406799966086
+   ]
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_short",
+   "area": "sholinganallur",
+   "wind": "sw_monsoon",
+   "od": "short",
+   "front": 7,
+   "supported": 5,
+   "picked": 1,
+   "presets_distinct": 1,
+   "nonextreme_grid": 0.0,
+   "nonextreme_presets": 0.0,
+   "near_0": 1.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 1.0,
+   "cheby_same_presets": 1.0,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 1,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 1.0,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 1.0,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 1.0,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 1.0,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    2.220446049250313e-14,
+    0.0924603983955441,
+    2.2959687777887483
+   ],
+   "vs_shortest_fragile_medical": [
+    2.220446049250313e-14,
+    0.0924603983955441,
+    -30.176861343404383
+   ],
+   "norm_fragile_medical": [
+    2.6800797214849928e-15,
+    0.016181807365102375,
+    0.04936796260888035
+   ],
+   "excess_emergency_medicine": [
+    2.220446049250313e-14,
+    0.0924603983955441,
+    2.2959687777887483
+   ],
+   "vs_shortest_emergency_medicine": [
+    2.220446049250313e-14,
+    0.0924603983955441,
+    -30.176861343404383
+   ],
+   "norm_emergency_medicine": [
+    2.6800797214849928e-15,
+    0.016181807365102375,
+    0.04936796260888035
+   ],
+   "excess_disaster_relief": [
+    2.220446049250313e-14,
+    0.0924603983955441,
+    2.2959687777887483
+   ],
+   "vs_shortest_disaster_relief": [
+    2.220446049250313e-14,
+    0.0924603983955441,
+    -30.176861343404383
+   ],
+   "norm_disaster_relief": [
+    2.6800797214849928e-15,
+    0.016181807365102375,
+    0.04936796260888035
+   ],
+   "excess_mixed_cargo": [
+    2.220446049250313e-14,
+    0.0924603983955441,
+    2.2959687777887483
+   ],
+   "vs_shortest_mixed_cargo": [
+    2.220446049250313e-14,
+    0.0924603983955441,
+    -30.176861343404383
+   ],
+   "norm_mixed_cargo": [
+    2.6800797214849928e-15,
+    0.016181807365102375,
+    0.04936796260888035
+   ]
+  },
+  {
+   "case": "t_nagar_6000m_calm_long",
+   "area": "t_nagar",
+   "wind": "calm",
+   "od": "long",
+   "front": 41,
+   "supported": 16,
+   "picked": 1,
+   "presets_distinct": 1,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 1.0,
+   "cheby_same_presets": 1.0,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 1,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 1.0,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 1.0,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 1.0,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 1.0,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.003619923295694605,
+    0.3123501505838622,
+    0.9944984888218267
+   ],
+   "vs_shortest_fragile_medical": [
+    0.003619923295694605,
+    0.3123501505838622,
+    -17.70312422350916
+   ],
+   "norm_fragile_medical": [
+    0.00038218610451409287,
+    0.03209160126964434,
+    0.043772473032361814
+   ],
+   "excess_emergency_medicine": [
+    0.003619923295694605,
+    0.3123501505838622,
+    0.9944984888218267
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.003619923295694605,
+    0.3123501505838622,
+    -17.70312422350916
+   ],
+   "norm_emergency_medicine": [
+    0.00038218610451409287,
+    0.03209160126964434,
+    0.043772473032361814
+   ],
+   "excess_disaster_relief": [
+    0.003619923295694605,
+    0.3123501505838622,
+    0.9944984888218267
+   ],
+   "vs_shortest_disaster_relief": [
+    0.003619923295694605,
+    0.3123501505838622,
+    -17.70312422350916
+   ],
+   "norm_disaster_relief": [
+    0.00038218610451409287,
+    0.03209160126964434,
+    0.043772473032361814
+   ],
+   "excess_mixed_cargo": [
+    0.003619923295694605,
+    0.3123501505838622,
+    0.9944984888218267
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.003619923295694605,
+    0.3123501505838622,
+    -17.70312422350916
+   ],
+   "norm_mixed_cargo": [
+    0.00038218610451409287,
+    0.03209160126964434,
+    0.043772473032361814
+   ]
+  },
+  {
+   "case": "t_nagar_6000m_calm_medium",
+   "area": "t_nagar",
+   "wind": "calm",
+   "od": "medium",
+   "front": 42,
+   "supported": 17,
+   "picked": 5,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.5,
+   "near_1": 0.5,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.13333333333333333,
+   "cheby_same_presets": 0.0,
+   "cheby_unsupported": 0.15555555555555556,
+   "cheby_picked": 10,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.0,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.9244444444444444,
+   "mult_U_0.5_presets": 0.5,
+   "mult_U_1.5_grid": 0.9111111111111111,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.6,
+   "mult_W_0.5_presets": 0.5,
+   "mult_W_1.5_grid": 0.6844444444444444,
+   "mult_W_1.5_presets": 0.5,
+   "mult_F_0.5_grid": 0.29333333333333333,
+   "mult_F_0.5_presets": 0.25,
+   "mult_F_1.5_grid": 0.6977777777777778,
+   "mult_F_1.5_presets": 0.5,
+   "excess_fragile_medical": [
+    2.9508516838405496,
+    3.752964402339254,
+    4.004094045823603
+   ],
+   "vs_shortest_fragile_medical": [
+    2.9508516838405496,
+    3.745493191366811,
+    -26.636451823227258
+   ],
+   "norm_fragile_medical": [
+    0.1354812013655025,
+    0.16677149887995085,
+    0.0876233984716114
+   ],
+   "excess_emergency_medicine": [
+    0.018525750793618734,
+    0.8909969083301217,
+    28.752330517549684
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.018525750793618734,
+    0.8837317865337146,
+    -9.179269436890724
+   ],
+   "norm_emergency_medicine": [
+    0.0008505649360356861,
+    0.03959347171185454,
+    0.629200234833274
+   ],
+   "excess_disaster_relief": [
+    0.011766355233788772,
+    0.6272737431554987,
+    29.832653622531737
+   ],
+   "vs_shortest_disaster_relief": [
+    0.011766355233788772,
+    0.6200276119625592,
+    -8.41721928025062
+   ],
+   "norm_disaster_relief": [
+    0.0005402236755904123,
+    0.027874333763697474,
+    0.6528414332723232
+   ],
+   "excess_mixed_cargo": [
+    2.9508516838405496,
+    3.752964402339254,
+    4.004094045823603
+   ],
+   "vs_shortest_mixed_cargo": [
+    2.9508516838405496,
+    3.745493191366811,
+    -26.636451823227258
+   ],
+   "norm_mixed_cargo": [
+    0.1354812013655025,
+    0.16677149887995085,
+    0.0876233984716114
+   ]
+  },
+  {
+   "case": "t_nagar_6000m_calm_short",
+   "area": "t_nagar",
+   "wind": "calm",
+   "od": "short",
+   "front": 11,
+   "supported": 5,
+   "picked": 2,
+   "presets_distinct": 2,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.75,
+   "near_1": 0.75,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.6622222222222223,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.1111111111111111,
+   "cheby_picked": 4,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.75,
+   "p_changes": 0.044444444444444446,
+   "mult_U_0.5_grid": 0.7733333333333333,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.8933333333333333,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.88,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.9244444444444444,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.8355555555555556,
+   "mult_F_0.5_presets": 0.75,
+   "mult_F_1.5_grid": 0.7466666666666667,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    9.868077014499633,
+    11.066390066017728,
+    1.108622832008077
+   ],
+   "vs_shortest_fragile_medical": [
+    9.868077014499633,
+    11.066390066017728,
+    -19.625517115756928
+   ],
+   "norm_fragile_medical": [
+    0.36997593797344247,
+    0.3993856917367008,
+    0.04297500984405165
+   ],
+   "excess_emergency_medicine": [
+    0.0053482291419104655,
+    0.4846421626860886,
+    10.441086842515546
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0053482291419104655,
+    0.4846421626860886,
+    -12.206842547054475
+   ],
+   "norm_emergency_medicine": [
+    0.00020051688797822283,
+    0.017490721385606384,
+    0.40474162797725327
+   ],
+   "excess_disaster_relief": [
+    0.0053482291419104655,
+    0.4846421626860886,
+    10.441086842515546
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0053482291419104655,
+    0.4846421626860886,
+    -12.206842547054475
+   ],
+   "norm_disaster_relief": [
+    0.00020051688797822283,
+    0.017490721385606384,
+    0.40474162797725327
+   ],
+   "excess_mixed_cargo": [
+    0.0053482291419104655,
+    0.4846421626860886,
+    10.441086842515546
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0053482291419104655,
+    0.4846421626860886,
+    -12.206842547054475
+   ],
+   "norm_mixed_cargo": [
+    0.00020051688797822283,
+    0.017490721385606384,
+    0.40474162797725327
+   ]
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_long",
+   "area": "t_nagar",
+   "wind": "ne_monsoon",
+   "od": "long",
+   "front": 42,
+   "supported": 12,
+   "picked": 6,
+   "presets_distinct": 4,
+   "nonextreme_grid": 0.7333333333333333,
+   "nonextreme_presets": 0.5,
+   "near_0": 0.5,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.08888888888888889,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.38666666666666666,
+   "cheby_picked": 13,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.044444444444444446,
+   "mult_U_0.5_grid": 0.4533333333333333,
+   "mult_U_0.5_presets": 0.5,
+   "mult_U_1.5_grid": 0.5244444444444445,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.7688888888888888,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.7244444444444444,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.23555555555555555,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.4444444444444444,
+   "mult_F_1.5_presets": 0.5,
+   "excess_fragile_medical": [
+    0.001905222787179639,
+    0.09731691028629363,
+    1.8219689201639522
+   ],
+   "vs_shortest_fragile_medical": [
+    0.001905222787179639,
+    0.09731691028629363,
+    -9.038471266520709
+   ],
+   "norm_fragile_medical": [
+    0.5555555555489765,
+    0.33110571081410695,
+    0.15259885919374586
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.013749361636761215,
+    11.306767225679248
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.013749361636761215,
+    -0.5653317000009483
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.04678007290396946,
+    0.9469973723001991
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.0,
+    11.93959725380842
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_mixed_cargo": [
+    0.000952611393567615,
+    0.035891190766124126,
+    5.220962513812077
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.000952611393567615,
+    0.035891190766124126,
+    -6.002017967567575
+   ],
+   "norm_mixed_cargo": [
+    0.2777777777695539,
+    0.12211421628181565,
+    0.43728129205922045
+   ]
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_medium",
+   "area": "t_nagar",
+   "wind": "ne_monsoon",
+   "od": "medium",
+   "front": 28,
+   "supported": 12,
+   "picked": 5,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.5,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.022222222222222223,
+   "cheby_same_presets": 0.0,
+   "cheby_unsupported": 0.7555555555555555,
+   "cheby_picked": 5,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.8133333333333334,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.8355555555555556,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.5911111111111111,
+   "mult_W_0.5_presets": 0.5,
+   "mult_W_1.5_grid": 0.6088888888888889,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.3022222222222222,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.6133333333333333,
+   "mult_F_1.5_presets": 0.5,
+   "excess_fragile_medical": [
+    2.954106207628615,
+    4.118108052181335,
+    0.3593824069992868
+   ],
+   "vs_shortest_fragile_medical": [
+    2.954106207628615,
+    4.1119199452331,
+    -15.663476843350388
+   ],
+   "norm_fragile_medical": [
+    0.2947421006619207,
+    0.37708883468725335,
+    0.01619272006782508
+   ],
+   "excess_emergency_medicine": [
+    0.014019487087058025,
+    0.5457203111860487,
+    13.018126096755678
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.014019487087058025,
+    0.5397445238603638,
+    -5.025762613546824
+   ],
+   "norm_emergency_medicine": [
+    0.0013987760709382143,
+    0.049970771432601827,
+    0.5865586839726267
+   ],
+   "excess_disaster_relief": [
+    0.003504871771764506,
+    0.17632995936263107,
+    14.709312963132358
+   ],
+   "vs_shortest_disaster_relief": [
+    0.003504871771764506,
+    0.1703761262103809,
+    -3.604581883876945
+   ],
+   "norm_disaster_relief": [
+    0.0003496940177345536,
+    0.016146263782778822,
+    0.6627586174592833
+   ],
+   "excess_mixed_cargo": [
+    2.954106207628615,
+    4.118108052181335,
+    0.3593824069992868
+   ],
+   "vs_shortest_mixed_cargo": [
+    2.954106207628615,
+    4.1119199452331,
+    -15.663476843350388
+   ],
+   "norm_mixed_cargo": [
+    0.2947421006619207,
+    0.37708883468725335,
+    0.01619272006782508
+   ]
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_short",
+   "area": "t_nagar",
+   "wind": "ne_monsoon",
+   "od": "short",
+   "front": 10,
+   "supported": 4,
+   "picked": 2,
+   "presets_distinct": 1,
+   "nonextreme_grid": 0.9911111111111112,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.9244444444444444,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.07555555555555556,
+   "cheby_picked": 4,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.9555555555555556,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 0.9911111111111112,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.9688888888888889,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.9911111111111112,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.9911111111111112,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 0.9555555555555556,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    0.0053482291419104655,
+    0.4499714999780746,
+    8.561825607964213
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0053482291419104655,
+    0.4499714999780746,
+    -8.666731106703162
+   ],
+   "norm_fragile_medical": [
+    0.0005417444170236905,
+    0.04254106430385016,
+    0.45388568144189295
+   ],
+   "excess_emergency_medicine": [
+    0.0053482291419104655,
+    0.4499714999780746,
+    8.561825607964213
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0053482291419104655,
+    0.4499714999780746,
+    -8.666731106703162
+   ],
+   "norm_emergency_medicine": [
+    0.0005417444170236905,
+    0.04254106430385016,
+    0.45388568144189295
+   ],
+   "excess_disaster_relief": [
+    0.0053482291419104655,
+    0.4499714999780746,
+    8.561825607964213
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0053482291419104655,
+    0.4499714999780746,
+    -8.666731106703162
+   ],
+   "norm_disaster_relief": [
+    0.0005417444170236905,
+    0.04254106430385016,
+    0.45388568144189295
+   ],
+   "excess_mixed_cargo": [
+    0.0053482291419104655,
+    0.4499714999780746,
+    8.561825607964213
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0053482291419104655,
+    0.4499714999780746,
+    -8.666731106703162
+   ],
+   "norm_mixed_cargo": [
+    0.0005417444170236905,
+    0.04254106430385016,
+    0.45388568144189295
+   ]
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_long",
+   "area": "t_nagar",
+   "wind": "sw_monsoon",
+   "od": "long",
+   "front": 42,
+   "supported": 13,
+   "picked": 6,
+   "presets_distinct": 4,
+   "nonextreme_grid": 0.7333333333333333,
+   "nonextreme_presets": 0.5,
+   "near_0": 0.5,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.08888888888888889,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.38666666666666666,
+   "cheby_picked": 13,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.4533333333333333,
+   "mult_U_0.5_presets": 0.5,
+   "mult_U_1.5_grid": 0.5244444444444445,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.7555555555555555,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.6977777777777778,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.23555555555555555,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.4311111111111111,
+   "mult_F_1.5_presets": 0.5,
+   "excess_fragile_medical": [
+    0.001905222787179639,
+    0.08193736343771185,
+    1.8219689201639522
+   ],
+   "vs_shortest_fragile_medical": [
+    0.001905222787179639,
+    0.08193736343771185,
+    -9.038471266520709
+   ],
+   "norm_fragile_medical": [
+    0.5555555555489765,
+    0.3325257419745018,
+    0.15259885919374586
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.011342877270070773,
+    11.306767225679248
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.011342877270070773,
+    -0.5653317000009483
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.04603270745000839,
+    0.9469973723001991
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.0,
+    11.93959725380842
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_mixed_cargo": [
+    0.000952611393567615,
+    0.03044667056701922,
+    5.220962513812077
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.000952611393567615,
+    0.03044667056701922,
+    -6.002017967567575
+   ],
+   "norm_mixed_cargo": [
+    0.2777777777695539,
+    0.12356147789218724,
+    0.43728129205922045
+   ]
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_medium",
+   "area": "t_nagar",
+   "wind": "sw_monsoon",
+   "od": "medium",
+   "front": 28,
+   "supported": 12,
+   "picked": 5,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.5,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.022222222222222223,
+   "cheby_same_presets": 0.0,
+   "cheby_unsupported": 0.7555555555555555,
+   "cheby_picked": 5,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.25,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.8133333333333334,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.8355555555555556,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.5911111111111111,
+   "mult_W_0.5_presets": 0.5,
+   "mult_W_1.5_grid": 0.6088888888888889,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.3022222222222222,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.6133333333333333,
+   "mult_F_1.5_presets": 0.5,
+   "excess_fragile_medical": [
+    2.954106207628615,
+    4.2280641486919235,
+    0.3593824069992868
+   ],
+   "vs_shortest_fragile_medical": [
+    2.954106207628615,
+    4.221704455829278,
+    -15.663476843350388
+   ],
+   "norm_fragile_medical": [
+    0.2947421006619207,
+    0.3770861888252842,
+    0.01619272006782508
+   ],
+   "excess_emergency_medicine": [
+    0.014019487087058025,
+    0.5602614402719475,
+    13.018126096755678
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.014019487087058025,
+    0.5541255460464578,
+    -5.025762613546824
+   ],
+   "norm_emergency_medicine": [
+    0.0013987760709382143,
+    0.049967749737968824,
+    0.5865586839726267
+   ],
+   "excess_disaster_relief": [
+    0.003504871771764506,
+    0.1812544070585398,
+    14.709312963132358
+   ],
+   "vs_shortest_disaster_relief": [
+    0.003504871771764506,
+    0.17514163873817434,
+    -3.604581883876945
+   ],
+   "norm_disaster_relief": [
+    0.0003496940177345536,
+    0.016165443844233233,
+    0.6627586174592833
+   ],
+   "excess_mixed_cargo": [
+    2.954106207628615,
+    4.2280641486919235,
+    0.3593824069992868
+   ],
+   "vs_shortest_mixed_cargo": [
+    2.954106207628615,
+    4.221704455829278,
+    -15.663476843350388
+   ],
+   "norm_mixed_cargo": [
+    0.2947421006619207,
+    0.3770861888252842,
+    0.01619272006782508
+   ]
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_short",
+   "area": "t_nagar",
+   "wind": "sw_monsoon",
+   "od": "short",
+   "front": 10,
+   "supported": 4,
+   "picked": 2,
+   "presets_distinct": 1,
+   "nonextreme_grid": 0.9911111111111112,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.9244444444444444,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.07555555555555556,
+   "cheby_picked": 4,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.9555555555555556,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 0.9911111111111112,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.9688888888888889,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.9911111111111112,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.9911111111111112,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 0.9555555555555556,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    0.0053482291419104655,
+    0.3915161964820779,
+    8.561825607964213
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0053482291419104655,
+    0.3915161964820779,
+    -8.666731106703162
+   ],
+   "norm_fragile_medical": [
+    0.0005417444170236905,
+    0.04257523178121973,
+    0.45388568144189295
+   ],
+   "excess_emergency_medicine": [
+    0.0053482291419104655,
+    0.3915161964820779,
+    8.561825607964213
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0053482291419104655,
+    0.3915161964820779,
+    -8.666731106703162
+   ],
+   "norm_emergency_medicine": [
+    0.0005417444170236905,
+    0.04257523178121973,
+    0.45388568144189295
+   ],
+   "excess_disaster_relief": [
+    0.0053482291419104655,
+    0.3915161964820779,
+    8.561825607964213
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0053482291419104655,
+    0.3915161964820779,
+    -8.666731106703162
+   ],
+   "norm_disaster_relief": [
+    0.0005417444170236905,
+    0.04257523178121973,
+    0.45388568144189295
+   ],
+   "excess_mixed_cargo": [
+    0.0053482291419104655,
+    0.3915161964820779,
+    8.561825607964213
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0053482291419104655,
+    0.3915161964820779,
+    -8.666731106703162
+   ],
+   "norm_mixed_cargo": [
+    0.0005417444170236905,
+    0.04257523178121973,
+    0.45388568144189295
+   ]
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_long",
+   "area": "thiruvanmiyur",
+   "wind": "calm",
+   "od": "long",
+   "front": 71,
+   "supported": 21,
+   "picked": 4,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.75,
+   "near_1": 0.75,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.27555555555555555,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.4711111111111111,
+   "cheby_picked": 6,
+   "payoff_same_grid": 0.9777777777777777,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    0.9762213211157339
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.8133333333333334,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.9333333333333333,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.7111111111111111,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.7466666666666667,
+   "mult_W_1.5_presets": 0.5,
+   "mult_F_0.5_grid": 0.5377777777777778,
+   "mult_F_0.5_presets": 0.25,
+   "mult_F_1.5_grid": 0.68,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    5.250444458039261,
+    5.718686855627264,
+    2.0642242684381973
+   ],
+   "vs_shortest_fragile_medical": [
+    5.250444458039261,
+    5.692332975719827,
+    -31.74054115864552
+   ],
+   "norm_fragile_medical": [
+    0.3259335980205993,
+    0.34367091417661916,
+    0.04069022416486707
+   ],
+   "excess_emergency_medicine": [
+    0.0027807593697692923,
+    0.23364572289801266,
+    13.14495876894577
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0027807593697692923,
+    0.2086591709398622,
+    -24.32986473416141
+   ],
+   "norm_emergency_medicine": [
+    0.0001726221301577058,
+    0.014041202326510484,
+    0.2591149261853351
+   ],
+   "excess_disaster_relief": [
+    0.0020392235378308143,
+    0.14517433849634553,
+    13.470710812688091
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0020392235378308143,
+    0.12020984095739706,
+    -24.112005260073456
+   ],
+   "norm_disaster_relief": [
+    0.00012658956211551465,
+    0.00872441504240206,
+    0.2655361876173924
+   ],
+   "excess_mixed_cargo": [
+    0.0027807593697692923,
+    0.23364572289801266,
+    13.14495876894577
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0027807593697692923,
+    0.2086591709398622,
+    -24.32986473416141
+   ],
+   "norm_mixed_cargo": [
+    0.0001726221301577058,
+    0.014041202326510484,
+    0.2591149261853351
+   ]
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_medium",
+   "area": "thiruvanmiyur",
+   "wind": "calm",
+   "od": "medium",
+   "front": 28,
+   "supported": 5,
+   "picked": 4,
+   "presets_distinct": 2,
+   "nonextreme_grid": 0.9777777777777777,
+   "nonextreme_presets": 0.75,
+   "near_0": 0.25,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 10,
+   "cheby_same_grid": 0.1111111111111111,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.5555555555555556,
+   "cheby_picked": 7,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.75,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.5422222222222223,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 0.7244444444444444,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.7244444444444444,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.7555555555555555,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.6355555555555555,
+   "mult_F_0.5_presets": 0.75,
+   "mult_F_1.5_grid": 0.47555555555555556,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    17.990871795150266,
+    17.67428351678493,
+    0.0
+   ],
+   "vs_shortest_fragile_medical": [
+    17.990871795150266,
+    17.67428351678493,
+    -22.663037286255694
+   ],
+   "norm_fragile_medical": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "excess_emergency_medicine": [
+    0.000814533448822985,
+    0.09170339732851307,
+    26.773387954185203
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.000814533448822985,
+    0.09170339732851307,
+    -1.9573122269213816
+   ],
+   "norm_emergency_medicine": [
+    4.527481814644372e-05,
+    0.005188521347494202,
+    0.9136341611144759
+   ],
+   "excess_disaster_relief": [
+    0.000814533448822985,
+    0.09170339732851307,
+    26.773387954185203
+   ],
+   "vs_shortest_disaster_relief": [
+    0.000814533448822985,
+    0.09170339732851307,
+    -1.9573122269213816
+   ],
+   "norm_disaster_relief": [
+    4.527481814644372e-05,
+    0.005188521347494202,
+    0.9136341611144759
+   ],
+   "excess_mixed_cargo": [
+    0.000814533448822985,
+    0.09170339732851307,
+    26.773387954185203
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.000814533448822985,
+    0.09170339732851307,
+    -1.9573122269213816
+   ],
+   "norm_mixed_cargo": [
+    4.527481814644372e-05,
+    0.005188521347494202,
+    0.9136341611144759
+   ]
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_short",
+   "area": "thiruvanmiyur",
+   "wind": "calm",
+   "od": "short",
+   "front": 12,
+   "supported": 4,
+   "picked": 1,
+   "presets_distinct": 1,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.24444444444444444,
+   "cheby_same_presets": 0.5,
+   "cheby_unsupported": 0.7555555555555555,
+   "cheby_picked": 3,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 1.0,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 1.0,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 1.0,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 1.0,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.0024853982850459033,
+    0.2815947677875519,
+    11.062567132961831
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0024853982850459033,
+    0.2815947677875519,
+    -25.768657470567437
+   ],
+   "norm_fragile_medical": [
+    5.5407289751964555e-05,
+    0.006196113347082532,
+    0.22296006145368413
+   ],
+   "excess_emergency_medicine": [
+    0.0024853982850459033,
+    0.2815947677875519,
+    11.062567132961831
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0024853982850459033,
+    0.2815947677875519,
+    -25.768657470567437
+   ],
+   "norm_emergency_medicine": [
+    5.5407289751964555e-05,
+    0.006196113347082532,
+    0.22296006145368413
+   ],
+   "excess_disaster_relief": [
+    0.0024853982850459033,
+    0.2815947677875519,
+    11.062567132961831
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0024853982850459033,
+    0.2815947677875519,
+    -25.768657470567437
+   ],
+   "norm_disaster_relief": [
+    5.5407289751964555e-05,
+    0.006196113347082532,
+    0.22296006145368413
+   ],
+   "excess_mixed_cargo": [
+    0.0024853982850459033,
+    0.2815947677875519,
+    11.062567132961831
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0024853982850459033,
+    0.2815947677875519,
+    -25.768657470567437
+   ],
+   "norm_mixed_cargo": [
+    5.5407289751964555e-05,
+    0.006196113347082532,
+    0.22296006145368413
+   ]
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_long",
+   "area": "thiruvanmiyur",
+   "wind": "ne_monsoon",
+   "od": "long",
+   "front": 52,
+   "supported": 20,
+   "picked": 3,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.13333333333333333,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 2,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    0.9825388367422223
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.64,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.76,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.7244444444444444,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.8,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    0.0024099914538000533,
+    0.22709700620335838,
+    4.719905096469956
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0024099914538000533,
+    0.20295388686353277,
+    -16.24569661759573
+   ],
+   "norm_fragile_medical": [
+    0.0007837463073515861,
+    0.0689147159927961,
+    0.18526048284625174
+   ],
+   "excess_emergency_medicine": [
+    0.0016684556218615754,
+    0.1409691629955967,
+    4.9200922301911865
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0016684556218615754,
+    0.11684679048828972,
+    -16.08558824168098
+   ],
+   "norm_emergency_medicine": [
+    0.0005425935973964282,
+    0.04277841436132413,
+    0.19311800631225123
+   ],
+   "excess_disaster_relief": [
+    0.0009269197899453019,
+    0.051784590488157534,
+    6.428649003136999
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0009269197899453019,
+    0.02768370113104268,
+    -14.879054283170511
+   ],
+   "norm_disaster_relief": [
+    0.00030144088744662485,
+    0.015714519561299378,
+    0.25233020453334415
+   ],
+   "excess_mixed_cargo": [
+    0.0016684556218615754,
+    0.1409691629955967,
+    4.9200922301911865
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0016684556218615754,
+    0.11684679048828972,
+    -16.08558824168098
+   ],
+   "norm_mixed_cargo": [
+    0.0005425935973964282,
+    0.04277841436132413,
+    0.19311800631225123
+   ]
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_medium",
+   "area": "thiruvanmiyur",
+   "wind": "ne_monsoon",
+   "od": "medium",
+   "front": 32,
+   "supported": 7,
+   "picked": 4,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.5,
+   "near_1": 0.5,
+   "viol_linear": 0,
+   "viol_cheby": 20,
+   "cheby_same_grid": 0.06666666666666667,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.4,
+   "cheby_picked": 11,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.044444444444444446,
+   "mult_U_0.5_grid": 0.4577777777777778,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 0.6711111111111111,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.6311111111111111,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.72,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.4666666666666667,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.3688888888888889,
+   "mult_F_1.5_presets": 0.5,
+   "excess_fragile_medical": [
+    17.994129928945533,
+    14.244752322479016,
+    2.2873963777204187
+   ],
+   "vs_shortest_fragile_medical": [
+    17.994129928945533,
+    14.244752322479016,
+    -14.713810923331094
+   ],
+   "norm_fragile_medical": [
+    0.6666867857717694,
+    0.6673527167583633,
+    0.11474674504526865
+   ],
+   "excess_emergency_medicine": [
+    0.000814533448822985,
+    0.07286208707020236,
+    17.86432805231297
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.000814533448822985,
+    0.07286208707020236,
+    -1.7259239785127778
+   ],
+   "norm_emergency_medicine": [
+    3.0178657653505318e-05,
+    0.0034135175294165627,
+    0.8961601567572033
+   ],
+   "excess_disaster_relief": [
+    0.000814533448822985,
+    0.07286208707020236,
+    17.86432805231297
+   ],
+   "vs_shortest_disaster_relief": [
+    0.000814533448822985,
+    0.07286208707020236,
+    -1.7259239785127778
+   ],
+   "norm_disaster_relief": [
+    3.0178657653505318e-05,
+    0.0034135175294165627,
+    0.8961601567572033
+   ],
+   "excess_mixed_cargo": [
+    4.498125215511983,
+    3.5693850654151538,
+    11.922297702720863
+   ],
+   "vs_shortest_mixed_cargo": [
+    4.498125215511983,
+    3.5693850654151538,
+    -6.680328351298225
+   ],
+   "norm_mixed_cargo": [
+    0.16665660711411617,
+    0.1672221999116508,
+    0.5980794881782878
+   ]
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_short",
+   "area": "thiruvanmiyur",
+   "wind": "ne_monsoon",
+   "od": "short",
+   "front": 3,
+   "supported": 3,
+   "picked": 1,
+   "presets_distinct": 1,
+   "nonextreme_grid": 0.0,
+   "nonextreme_presets": 0.0,
+   "near_0": 1.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.9688888888888889,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 2,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 0.9688888888888889,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.9911111111111112,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.9333333333333333,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.9066666666666666,
+   "mult_F_0.5_presets": 0.75,
+   "mult_F_1.5_grid": 0.9688888888888889,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    0.0,
+    0.03926942834930891,
+    8.976301582231617
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0,
+    0.03926942834930891,
+    -12.096628496828965
+   ],
+   "norm_fragile_medical": [
+    0.0,
+    0.1436950146627249,
+    0.37443638342987534
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.03926942834930891,
+    8.976301582231617
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.03926942834930891,
+    -12.096628496828965
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.1436950146627249,
+    0.37443638342987534
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.03926942834930891,
+    8.976301582231617
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.03926942834930891,
+    -12.096628496828965
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.1436950146627249,
+    0.37443638342987534
+   ],
+   "excess_mixed_cargo": [
+    0.0,
+    0.03926942834930891,
+    8.976301582231617
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0,
+    0.03926942834930891,
+    -12.096628496828965
+   ],
+   "norm_mixed_cargo": [
+    0.0,
+    0.1436950146627249,
+    0.37443638342987534
+   ]
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_long",
+   "area": "thiruvanmiyur",
+   "wind": "sw_monsoon",
+   "od": "long",
+   "front": 42,
+   "supported": 20,
+   "picked": 3,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.13333333333333333,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 2,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    0.9825388367422223
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.64,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.76,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.7244444444444444,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.8,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    0.0024099914538000533,
+    0.18340802558722835,
+    4.719905096469956
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0024099914538000533,
+    0.16423836451637808,
+    -16.24569661759573
+   ],
+   "norm_fragile_medical": [
+    0.0007837463073515861,
+    0.06902007856830988,
+    0.18526048284625174
+   ],
+   "excess_emergency_medicine": [
+    0.0016684556218615754,
+    0.11366947988964426,
+    4.9200922301911865
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0016684556218615754,
+    0.09451316298736412,
+    -16.08558824168098
+   ],
+   "norm_emergency_medicine": [
+    0.0005425935973964282,
+    0.042776080314272436,
+    0.19311800631225123
+   ],
+   "excess_disaster_relief": [
+    0.0009269197899453019,
+    0.04161114888816542,
+    6.428649003136999
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0009269197899453019,
+    0.022468620035320797,
+    -14.879054283170511
+   ],
+   "norm_disaster_relief": [
+    0.00030144088744662485,
+    0.015659100829330575,
+    0.25233020453334415
+   ],
+   "excess_mixed_cargo": [
+    0.0016684556218615754,
+    0.11366947988964426,
+    4.9200922301911865
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0016684556218615754,
+    0.09451316298736412,
+    -16.08558824168098
+   ],
+   "norm_mixed_cargo": [
+    0.0005425935973964282,
+    0.042776080314272436,
+    0.19311800631225123
+   ]
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_medium",
+   "area": "thiruvanmiyur",
+   "wind": "sw_monsoon",
+   "od": "medium",
+   "front": 34,
+   "supported": 7,
+   "picked": 4,
+   "presets_distinct": 3,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.5,
+   "near_1": 0.5,
+   "viol_linear": 0,
+   "viol_cheby": 5,
+   "cheby_same_grid": 0.06666666666666667,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.4,
+   "cheby_picked": 10,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.044444444444444446,
+   "mult_U_0.5_grid": 0.4577777777777778,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 0.6711111111111111,
+   "mult_U_1.5_presets": 0.75,
+   "mult_W_0.5_grid": 0.6311111111111111,
+   "mult_W_0.5_presets": 0.75,
+   "mult_W_1.5_grid": 0.72,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.4666666666666667,
+   "mult_F_0.5_presets": 0.5,
+   "mult_F_1.5_grid": 0.3688888888888889,
+   "mult_F_1.5_presets": 0.5,
+   "excess_fragile_medical": [
+    17.994129928945533,
+    16.623650105290544,
+    2.2873963777204187
+   ],
+   "vs_shortest_fragile_medical": [
+    17.994129928945533,
+    16.623650105290544,
+    -14.713810923331094
+   ],
+   "norm_fragile_medical": [
+    0.6666867857717694,
+    0.6673192377969202,
+    0.11474674504526865
+   ],
+   "excess_emergency_medicine": [
+    0.000814533448822985,
+    0.08528283389104274,
+    17.86432805231297
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.000814533448822985,
+    0.08528283389104274,
+    -1.7259239785127778
+   ],
+   "norm_emergency_medicine": [
+    3.0178657653505318e-05,
+    0.003423488544866465,
+    0.8961601567572033
+   ],
+   "excess_disaster_relief": [
+    0.000814533448822985,
+    0.08528283389104274,
+    17.86432805231297
+   ],
+   "vs_shortest_disaster_relief": [
+    0.000814533448822985,
+    0.08528283389104274,
+    -1.7259239785127778
+   ],
+   "norm_disaster_relief": [
+    3.0178657653505318e-05,
+    0.003423488544866465,
+    0.8961601567572033
+   ],
+   "excess_mixed_cargo": [
+    4.498125215511983,
+    4.165353661159554,
+    11.922297702720863
+   ],
+   "vs_shortest_mixed_cargo": [
+    4.498125215511983,
+    4.165353661159554,
+    -6.680328351298225
+   ],
+   "norm_mixed_cargo": [
+    0.16665660711411617,
+    0.1672088026825693,
+    0.5980794881782878
+   ]
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_short",
+   "area": "thiruvanmiyur",
+   "wind": "sw_monsoon",
+   "od": "short",
+   "front": 3,
+   "supported": 3,
+   "picked": 1,
+   "presets_distinct": 1,
+   "nonextreme_grid": 0.0,
+   "nonextreme_presets": 0.0,
+   "near_0": 1.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.9688888888888889,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 2,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 0.9688888888888889,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.9911111111111112,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.9333333333333333,
+   "mult_W_1.5_presets": 0.75,
+   "mult_F_0.5_grid": 0.9066666666666666,
+   "mult_F_0.5_presets": 0.75,
+   "mult_F_1.5_grid": 0.9688888888888889,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    0.0,
+    0.03176867219918389,
+    8.976301582231617
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0,
+    0.03176867219918389,
+    -12.096628496828965
+   ],
+   "norm_fragile_medical": [
+    0.0,
+    0.14327485380119084,
+    0.37443638342987534
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.03176867219918389,
+    8.976301582231617
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.03176867219918389,
+    -12.096628496828965
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.14327485380119084,
+    0.37443638342987534
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.03176867219918389,
+    8.976301582231617
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.03176867219918389,
+    -12.096628496828965
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.14327485380119084,
+    0.37443638342987534
+   ],
+   "excess_mixed_cargo": [
+    0.0,
+    0.03176867219918389,
+    8.976301582231617
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0,
+    0.03176867219918389,
+    -12.096628496828965
+   ],
+   "norm_mixed_cargo": [
+    0.0,
+    0.14327485380119084,
+    0.37443638342987534
+   ]
+  },
+  {
+   "case": "velachery_6000m_calm_long",
+   "area": "velachery",
+   "wind": "calm",
+   "od": "long",
+   "front": 67,
+   "supported": 21,
+   "picked": 5,
+   "presets_distinct": 3,
+   "nonextreme_grid": 0.96,
+   "nonextreme_presets": 0.75,
+   "near_0": 0.25,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.1511111111111111,
+   "cheby_same_presets": 0.25,
+   "cheby_unsupported": 0.6133333333333333,
+   "cheby_picked": 22,
+   "payoff_same_grid": 0.9511111111111111,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    0.8823529411709387,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.5,
+   "p_changes": 0.1111111111111111,
+   "mult_U_0.5_grid": 0.8044444444444444,
+   "mult_U_0.5_presets": 0.5,
+   "mult_U_1.5_grid": 0.8755555555555555,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.6311111111111111,
+   "mult_W_0.5_presets": 0.5,
+   "mult_W_1.5_grid": 0.8533333333333334,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.6666666666666666,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 0.7555555555555555,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    0.0006508679324168654,
+    0.08742957062366497,
+    9.143702377844875
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0006508679324168654,
+    -0.056424193530135724,
+    -24.28298938669077
+   ],
+   "norm_fragile_medical": [
+    0.23529411765289807,
+    0.45416316232129283,
+    0.11531250783777668
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.1439349783045163,
+    44.14687200904899
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.7476871320437843,
+    0.556742369140478
+   ],
+   "excess_disaster_relief": [
+    0.0006508679324168654,
+    0.036752800984363176,
+    45.77817553541903
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0006508679324168654,
+    -0.10702812640962511,
+    1.1316954045784922
+   ],
+   "norm_disaster_relief": [
+    0.23529411765289807,
+    0.19091673675345464,
+    0.5773149657645903
+   ],
+   "excess_mixed_cargo": [
+    0.0006508679324168654,
+    0.08742957062366497,
+    9.143702377844875
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0006508679324168654,
+    -0.056424193530135724,
+    -24.28298938669077
+   ],
+   "norm_mixed_cargo": [
+    0.23529411765289807,
+    0.45416316232129283,
+    0.11531250783777668
+   ]
+  },
+  {
+   "case": "velachery_6000m_calm_medium",
+   "area": "velachery",
+   "wind": "calm",
+   "od": "medium",
+   "front": 18,
+   "supported": 5,
+   "picked": 2,
+   "presets_distinct": 2,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.75,
+   "near_1": 0.75,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.4666666666666667,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.5333333333333333,
+   "cheby_picked": 4,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.75,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.7644444444444445,
+   "mult_U_0.5_presets": 0.75,
+   "mult_U_1.5_grid": 0.88,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.8444444444444444,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.9066666666666666,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.7466666666666667,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 0.7422222222222222,
+   "mult_F_1.5_presets": 0.75,
+   "excess_fragile_medical": [
+    3.0922020210539802,
+    3.458773406739435,
+    1.747905398453442
+   ],
+   "vs_shortest_fragile_medical": [
+    3.0922020210539802,
+    3.458773406739435,
+    -13.307377612761274
+   ],
+   "norm_fragile_medical": [
+    0.33364616215908804,
+    0.3590163040514725,
+    0.10064938836677091
+   ],
+   "excess_emergency_medicine": [
+    0.0023721290649314497,
+    0.2802636106463696,
+    8.608797225623842
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0023721290649314497,
+    0.2802636106463696,
+    -7.46166804180417
+   ],
+   "norm_emergency_medicine": [
+    0.0002559508574383117,
+    0.029091008233821488,
+    0.49571914824409624
+   ],
+   "excess_disaster_relief": [
+    0.0023721290649314497,
+    0.2802636106463696,
+    8.608797225623842
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0023721290649314497,
+    0.2802636106463696,
+    -7.46166804180417
+   ],
+   "norm_disaster_relief": [
+    0.0002559508574383117,
+    0.029091008233821488,
+    0.49571914824409624
+   ],
+   "excess_mixed_cargo": [
+    0.0023721290649314497,
+    0.2802636106463696,
+    8.608797225623842
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0023721290649314497,
+    0.2802636106463696,
+    -7.46166804180417
+   ],
+   "norm_mixed_cargo": [
+    0.0002559508574383117,
+    0.029091008233821488,
+    0.49571914824409624
+   ]
+  },
+  {
+   "case": "velachery_6000m_calm_short",
+   "area": "velachery",
+   "wind": "calm",
+   "od": "short",
+   "front": 2,
+   "supported": 2,
+   "picked": 2,
+   "presets_distinct": 2,
+   "nonextreme_grid": 0.0,
+   "nonextreme_presets": 0.0,
+   "near_0": 1.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.7733333333333333,
+   "cheby_same_presets": 1.0,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 2,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.75,
+   "p_changes": 0.044444444444444446,
+   "mult_U_0.5_grid": 0.7733333333333333,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.8933333333333333,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.8711111111111111,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.9244444444444444,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.8355555555555556,
+   "mult_F_0.5_presets": 0.75,
+   "mult_F_1.5_grid": 0.7466666666666667,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.0012389884897823222,
+    0.14294075968084297,
+    0.0
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0012389884897823222,
+    0.14294075968084297,
+    -8.794896528245
+   ],
+   "norm_fragile_medical": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.0,
+    9.642987281921855
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.0,
+    9.642987281921855
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_mixed_cargo": [
+    0.0,
+    0.0,
+    9.642987281921855
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_mixed_cargo": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_long",
+   "area": "velachery",
+   "wind": "ne_monsoon",
+   "od": "long",
+   "front": 54,
+   "supported": 16,
+   "picked": 1,
+   "presets_distinct": 1,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.8666666666666667,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.06666666666666667,
+   "cheby_picked": 3,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 1.0,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 1.0,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.9733333333333334,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 1.0,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.0011390188817017588,
+    0.13034921879573336,
+    1.1171325972734625
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0011390188817017588,
+    0.018055499043811984,
+    -21.80457598229274
+   ],
+   "norm_fragile_medical": [
+    0.00021114864865404986,
+    0.029655372140166614,
+    0.0312297204177345
+   ],
+   "excess_emergency_medicine": [
+    0.0011390188817017588,
+    0.13034921879573336,
+    1.1171325972734625
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0011390188817017588,
+    0.018055499043811984,
+    -21.80457598229274
+   ],
+   "norm_emergency_medicine": [
+    0.00021114864865404986,
+    0.029655372140166614,
+    0.0312297204177345
+   ],
+   "excess_disaster_relief": [
+    0.0011390188817017588,
+    0.13034921879573336,
+    1.1171325972734625
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0011390188817017588,
+    0.018055499043811984,
+    -21.80457598229274
+   ],
+   "norm_disaster_relief": [
+    0.00021114864865404986,
+    0.029655372140166614,
+    0.0312297204177345
+   ],
+   "excess_mixed_cargo": [
+    0.0011390188817017588,
+    0.13034921879573336,
+    1.1171325972734625
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0011390188817017588,
+    0.018055499043811984,
+    -21.80457598229274
+   ],
+   "norm_mixed_cargo": [
+    0.00021114864865404986,
+    0.029655372140166614,
+    0.0312297204177345
+   ]
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_medium",
+   "area": "velachery",
+   "wind": "ne_monsoon",
+   "od": "medium",
+   "front": 15,
+   "supported": 4,
+   "picked": 2,
+   "presets_distinct": 2,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.75,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 10,
+   "cheby_same_grid": 0.72,
+   "cheby_same_presets": 1.0,
+   "cheby_unsupported": 0.15555555555555556,
+   "cheby_picked": 6,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.75,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.8444444444444444,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.9555555555555556,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.8888888888888888,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.9688888888888889,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.9244444444444444,
+   "mult_F_0.5_presets": 0.75,
+   "mult_F_1.5_grid": 0.8,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    3.0922020210539802,
+    4.080522177010382,
+    0.4620574934814048
+   ],
+   "vs_shortest_fragile_medical": [
+    3.0922020210539802,
+    4.080522177010382,
+    -6.842534265387301
+   ],
+   "norm_fragile_medical": [
+    0.5003411804844776,
+    0.5209469546936425,
+    0.058927461708115275
+   ],
+   "excess_emergency_medicine": [
+    0.0023721290649314497,
+    0.25536078660668426,
+    3.491897273421274
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0023721290649314497,
+    0.25536078660668426,
+    -4.032994001895995
+   ],
+   "norm_emergency_medicine": [
+    0.0003838280450402324,
+    0.03260107857773971,
+    0.4453312537317062
+   ],
+   "excess_disaster_relief": [
+    0.0023721290649314497,
+    0.25536078660668426,
+    3.491897273421274
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0023721290649314497,
+    0.25536078660668426,
+    -4.032994001895995
+   ],
+   "norm_disaster_relief": [
+    0.0003838280450402324,
+    0.03260107857773971,
+    0.4453312537317062
+   ],
+   "excess_mixed_cargo": [
+    0.0023721290649314497,
+    0.25536078660668426,
+    3.491897273421274
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0023721290649314497,
+    0.25536078660668426,
+    -4.032994001895995
+   ],
+   "norm_mixed_cargo": [
+    0.0003838280450402324,
+    0.03260107857773971,
+    0.4453312537317062
+   ]
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_short",
+   "area": "velachery",
+   "wind": "ne_monsoon",
+   "od": "short",
+   "front": 2,
+   "supported": 2,
+   "picked": 2,
+   "presets_distinct": 2,
+   "nonextreme_grid": 0.0,
+   "nonextreme_presets": 0.0,
+   "near_0": 1.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.7733333333333333,
+   "cheby_same_presets": 1.0,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 2,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.75,
+   "p_changes": 0.044444444444444446,
+   "mult_U_0.5_grid": 0.7733333333333333,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.8933333333333333,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.8711111111111111,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.9244444444444444,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.8355555555555556,
+   "mult_F_0.5_presets": 0.75,
+   "mult_F_1.5_grid": 0.7466666666666667,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.0012389884897823222,
+    0.1305263629641118,
+    0.0
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0012389884897823222,
+    0.1305263629641118,
+    -5.540536534756191
+   ],
+   "norm_fragile_medical": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.0,
+    5.865517685048904
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.0,
+    5.865517685048904
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_mixed_cargo": [
+    0.0,
+    0.0,
+    5.865517685048904
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_mixed_cargo": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_long",
+   "area": "velachery",
+   "wind": "sw_monsoon",
+   "od": "long",
+   "front": 58,
+   "supported": 17,
+   "picked": 1,
+   "presets_distinct": 1,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.8666666666666667,
+   "cheby_same_presets": 0.75,
+   "cheby_unsupported": 0.06666666666666667,
+   "cheby_picked": 3,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 1.0,
+   "p_changes": 0.0,
+   "mult_U_0.5_grid": 1.0,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 1.0,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 1.0,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 1.0,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.9733333333333334,
+   "mult_F_0.5_presets": 1.0,
+   "mult_F_1.5_grid": 1.0,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.0011390188817017588,
+    0.15943318166222742,
+    1.1171325972734625
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0011390188817017588,
+    0.02154888418637313,
+    -21.80457598229274
+   ],
+   "norm_fragile_medical": [
+    0.00021114864865404986,
+    0.029738808131115294,
+    0.03181266782068253
+   ],
+   "excess_emergency_medicine": [
+    0.0011390188817017588,
+    0.15943318166222742,
+    1.1171325972734625
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0011390188817017588,
+    0.02154888418637313,
+    -21.80457598229274
+   ],
+   "norm_emergency_medicine": [
+    0.00021114864865404986,
+    0.029738808131115294,
+    0.03181266782068253
+   ],
+   "excess_disaster_relief": [
+    0.0011390188817017588,
+    0.15943318166222742,
+    1.1171325972734625
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0011390188817017588,
+    0.02154888418637313,
+    -21.80457598229274
+   ],
+   "norm_disaster_relief": [
+    0.00021114864865404986,
+    0.029738808131115294,
+    0.03181266782068253
+   ],
+   "excess_mixed_cargo": [
+    0.0011390188817017588,
+    0.15943318166222742,
+    1.1171325972734625
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0011390188817017588,
+    0.02154888418637313,
+    -21.80457598229274
+   ],
+   "norm_mixed_cargo": [
+    0.00021114864865404986,
+    0.029738808131115294,
+    0.03181266782068253
+   ]
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_medium",
+   "area": "velachery",
+   "wind": "sw_monsoon",
+   "od": "medium",
+   "front": 18,
+   "supported": 4,
+   "picked": 2,
+   "presets_distinct": 2,
+   "nonextreme_grid": 1.0,
+   "nonextreme_presets": 1.0,
+   "near_0": 0.0,
+   "near_0.1": 0.75,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 10,
+   "cheby_same_grid": 0.72,
+   "cheby_same_presets": 1.0,
+   "cheby_unsupported": 0.15555555555555556,
+   "cheby_picked": 6,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.75,
+   "p_changes": 0.022222222222222223,
+   "mult_U_0.5_grid": 0.8444444444444444,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.9555555555555556,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.8888888888888888,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.9688888888888889,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.9244444444444444,
+   "mult_F_0.5_presets": 0.75,
+   "mult_F_1.5_grid": 0.8,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    3.0922020210539802,
+    4.005434909925731,
+    0.4620574934814048
+   ],
+   "vs_shortest_fragile_medical": [
+    3.0922020210539802,
+    4.005434909925731,
+    -6.842534265387301
+   ],
+   "norm_fragile_medical": [
+    0.5003411804844776,
+    0.5209469546936425,
+    0.058927461708115275
+   ],
+   "excess_emergency_medicine": [
+    0.0023721290649314497,
+    0.2501932672710705,
+    3.491897273421274
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0023721290649314497,
+    0.2501932672710705,
+    -4.032994001895995
+   ],
+   "norm_emergency_medicine": [
+    0.0003838280450402324,
+    0.0325401419822669,
+    0.4453312537317062
+   ],
+   "excess_disaster_relief": [
+    0.0023721290649314497,
+    0.2501932672710705,
+    3.491897273421274
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0023721290649314497,
+    0.2501932672710705,
+    -4.032994001895995
+   ],
+   "norm_disaster_relief": [
+    0.0003838280450402324,
+    0.0325401419822669,
+    0.4453312537317062
+   ],
+   "excess_mixed_cargo": [
+    0.0023721290649314497,
+    0.2501932672710705,
+    3.491897273421274
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0023721290649314497,
+    0.2501932672710705,
+    -4.032994001895995
+   ],
+   "norm_mixed_cargo": [
+    0.0003838280450402324,
+    0.0325401419822669,
+    0.4453312537317062
+   ]
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_short",
+   "area": "velachery",
+   "wind": "sw_monsoon",
+   "od": "short",
+   "front": 2,
+   "supported": 2,
+   "picked": 2,
+   "presets_distinct": 2,
+   "nonextreme_grid": 0.0,
+   "nonextreme_presets": 0.0,
+   "near_0": 1.0,
+   "near_0.1": 1.0,
+   "near_1": 1.0,
+   "viol_linear": 0,
+   "viol_cheby": 0,
+   "cheby_same_grid": 0.7733333333333333,
+   "cheby_same_presets": 1.0,
+   "cheby_unsupported": 0.0,
+   "cheby_picked": 2,
+   "payoff_same_grid": 1.0,
+   "payoff_same_presets": 1.0,
+   "payoff_range_ratio": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "equal_same_presets": 0.75,
+   "p_changes": 0.044444444444444446,
+   "mult_U_0.5_grid": 0.7733333333333333,
+   "mult_U_0.5_presets": 1.0,
+   "mult_U_1.5_grid": 0.8933333333333333,
+   "mult_U_1.5_presets": 1.0,
+   "mult_W_0.5_grid": 0.8711111111111111,
+   "mult_W_0.5_presets": 1.0,
+   "mult_W_1.5_grid": 0.9244444444444444,
+   "mult_W_1.5_presets": 1.0,
+   "mult_F_0.5_grid": 0.8355555555555556,
+   "mult_F_0.5_presets": 0.75,
+   "mult_F_1.5_grid": 0.7466666666666667,
+   "mult_F_1.5_presets": 1.0,
+   "excess_fragile_medical": [
+    0.0012389884897823222,
+    0.12771532090529725,
+    0.0
+   ],
+   "vs_shortest_fragile_medical": [
+    0.0012389884897823222,
+    0.12771532090529725,
+    -5.540536534756191
+   ],
+   "norm_fragile_medical": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "excess_emergency_medicine": [
+    0.0,
+    0.0,
+    5.865517685048904
+   ],
+   "vs_shortest_emergency_medicine": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_emergency_medicine": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_disaster_relief": [
+    0.0,
+    0.0,
+    5.865517685048904
+   ],
+   "vs_shortest_disaster_relief": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_disaster_relief": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "excess_mixed_cargo": [
+    0.0,
+    0.0,
+    5.865517685048904
+   ],
+   "vs_shortest_mixed_cargo": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "norm_mixed_cargo": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "dijkstra": [
+  {
+   "case": "anna_nagar_6000m_calm_long",
+   "preset": "fragile_medical",
+   "seconds": 0.007392499945126474,
+   "three_s": 0.006356700090691447,
+   "namoa_s": 0.08160249993670732,
+   "gap": 8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_calm_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.007126800017431378,
+   "three_s": 0.006356700090691447,
+   "namoa_s": 0.08160249993670732,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_calm_long",
+   "preset": "disaster_relief",
+   "seconds": 0.007377199945040047,
+   "three_s": 0.006356700090691447,
+   "namoa_s": 0.08160249993670732,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_calm_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.007219800027087331,
+   "three_s": 0.006356700090691447,
+   "namoa_s": 0.08160249993670732,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_calm_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.006226500030606985,
+   "three_s": 0.004034999990835786,
+   "namoa_s": 0.018437999999150634,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_calm_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.005635200068354607,
+   "three_s": 0.004034999990835786,
+   "namoa_s": 0.018437999999150634,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_calm_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.006108300061896443,
+   "three_s": 0.004034999990835786,
+   "namoa_s": 0.018437999999150634,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_calm_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.006190999993123114,
+   "three_s": 0.004034999990835786,
+   "namoa_s": 0.018437999999150634,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_calm_short",
+   "preset": "fragile_medical",
+   "seconds": 0.006484299898147583,
+   "three_s": 0.0034117999020963907,
+   "namoa_s": 0.017029899987392128,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_calm_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.006731600034981966,
+   "three_s": 0.0034117999020963907,
+   "namoa_s": 0.017029899987392128,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_calm_short",
+   "preset": "disaster_relief",
+   "seconds": 0.006062199943698943,
+   "three_s": 0.0034117999020963907,
+   "namoa_s": 0.017029899987392128,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_calm_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.006140400073491037,
+   "three_s": 0.0034117999020963907,
+   "namoa_s": 0.017029899987392128,
+   "gap": -4.440892098500626e-16,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_long",
+   "preset": "fragile_medical",
+   "seconds": 0.007489299983717501,
+   "three_s": 0.006950399954803288,
+   "namoa_s": 0.09817469993140548,
+   "gap": 8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.006772499997168779,
+   "three_s": 0.006950399954803288,
+   "namoa_s": 0.09817469993140548,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_long",
+   "preset": "disaster_relief",
+   "seconds": 0.009792300057597458,
+   "three_s": 0.006950399954803288,
+   "namoa_s": 0.09817469993140548,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.007463600020855665,
+   "three_s": 0.006950399954803288,
+   "namoa_s": 0.09817469993140548,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.006643899949267507,
+   "three_s": 0.004450600012205541,
+   "namoa_s": 0.019274699967354536,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.005873700021766126,
+   "three_s": 0.004450600012205541,
+   "namoa_s": 0.019274699967354536,
+   "gap": 3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.005780700012110174,
+   "three_s": 0.004450600012205541,
+   "namoa_s": 0.019274699967354536,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.006549300043843687,
+   "three_s": 0.004450600012205541,
+   "namoa_s": 0.019274699967354536,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_short",
+   "preset": "fragile_medical",
+   "seconds": 0.0064968999940901995,
+   "three_s": 0.00306560005992651,
+   "namoa_s": 0.013715500012040138,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.005646300036460161,
+   "three_s": 0.00306560005992651,
+   "namoa_s": 0.013715500012040138,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_short",
+   "preset": "disaster_relief",
+   "seconds": 0.005647700047120452,
+   "three_s": 0.00306560005992651,
+   "namoa_s": 0.013715500012040138,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_sw_monsoon_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.005436899955384433,
+   "three_s": 0.00306560005992651,
+   "namoa_s": 0.013715500012040138,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_long",
+   "preset": "fragile_medical",
+   "seconds": 0.010983899934217334,
+   "three_s": 0.007064000004902482,
+   "namoa_s": 0.12019950000103563,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.007758700056001544,
+   "three_s": 0.007064000004902482,
+   "namoa_s": 0.12019950000103563,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_long",
+   "preset": "disaster_relief",
+   "seconds": 0.009655000059865415,
+   "three_s": 0.007064000004902482,
+   "namoa_s": 0.12019950000103563,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.008856800035573542,
+   "three_s": 0.007064000004902482,
+   "namoa_s": 0.12019950000103563,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.006551500060595572,
+   "three_s": 0.006304499926045537,
+   "namoa_s": 0.02874900004826486,
+   "gap": 3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.01834240008611232,
+   "three_s": 0.006304499926045537,
+   "namoa_s": 0.02874900004826486,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.04092180007137358,
+   "three_s": 0.006304499926045537,
+   "namoa_s": 0.02874900004826486,
+   "gap": -7.105427357601002e-15,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.02938319998793304,
+   "three_s": 0.006304499926045537,
+   "namoa_s": 0.02874900004826486,
+   "gap": -3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_short",
+   "preset": "fragile_medical",
+   "seconds": 0.0075177999678999186,
+   "three_s": 0.003931300016120076,
+   "namoa_s": 0.019252099911682308,
+   "gap": 4.440892098500626e-16,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.005527000059373677,
+   "three_s": 0.003931300016120076,
+   "namoa_s": 0.019252099911682308,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_short",
+   "preset": "disaster_relief",
+   "seconds": 0.005535400006920099,
+   "three_s": 0.003931300016120076,
+   "namoa_s": 0.019252099911682308,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "anna_nagar_6000m_ne_monsoon_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.007879000040702522,
+   "three_s": 0.003931300016120076,
+   "namoa_s": 0.019252099911682308,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_calm_long",
+   "preset": "fragile_medical",
+   "seconds": 0.0066170000936836,
+   "three_s": 0.007085800054483116,
+   "namoa_s": 0.6466423999518156,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_calm_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.006620600004680455,
+   "three_s": 0.007085800054483116,
+   "namoa_s": 0.6466423999518156,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_calm_long",
+   "preset": "disaster_relief",
+   "seconds": 0.006778299924917519,
+   "three_s": 0.007085800054483116,
+   "namoa_s": 0.6466423999518156,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_calm_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.012239699950441718,
+   "three_s": 0.007085800054483116,
+   "namoa_s": 0.6466423999518156,
+   "gap": 3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_calm_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.004596299957484007,
+   "three_s": 0.002926000044681132,
+   "namoa_s": 0.017524000024423003,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_calm_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.0053937999764457345,
+   "three_s": 0.002926000044681132,
+   "namoa_s": 0.017524000024423003,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_calm_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.0050793999107554555,
+   "three_s": 0.002926000044681132,
+   "namoa_s": 0.017524000024423003,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_calm_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.004308199975639582,
+   "three_s": 0.002926000044681132,
+   "namoa_s": 0.017524000024423003,
+   "gap": 2.6645352591003757e-15,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_calm_short",
+   "preset": "fragile_medical",
+   "seconds": 0.004709900007583201,
+   "three_s": 0.0028014000272378325,
+   "namoa_s": 0.011144199990667403,
+   "gap": 8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_calm_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.004694000002928078,
+   "three_s": 0.0028014000272378325,
+   "namoa_s": 0.011144199990667403,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_calm_short",
+   "preset": "disaster_relief",
+   "seconds": 0.004633400007151067,
+   "three_s": 0.0028014000272378325,
+   "namoa_s": 0.011144199990667403,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_calm_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.0046610001008957624,
+   "three_s": 0.0028014000272378325,
+   "namoa_s": 0.011144199990667403,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_long",
+   "preset": "fragile_medical",
+   "seconds": 0.006540899979881942,
+   "three_s": 0.007423899951390922,
+   "namoa_s": 1.149021500023082,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.0064530998934060335,
+   "three_s": 0.007423899951390922,
+   "namoa_s": 1.149021500023082,
+   "gap": 5.329070518200751e-15,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_long",
+   "preset": "disaster_relief",
+   "seconds": 0.006518600042909384,
+   "three_s": 0.007423899951390922,
+   "namoa_s": 1.149021500023082,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.006212700041942298,
+   "three_s": 0.007423899951390922,
+   "namoa_s": 1.149021500023082,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.006404200103133917,
+   "three_s": 0.001485200016759336,
+   "namoa_s": 0.012944099958986044,
+   "gap": 6.821210263296962e-13,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.004793099942617118,
+   "three_s": 0.001485200016759336,
+   "namoa_s": 0.012944099958986044,
+   "gap": 9.094947017729282e-13,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.004593699937686324,
+   "three_s": 0.001485200016759336,
+   "namoa_s": 0.012944099958986044,
+   "gap": 4.547473508864641e-13,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.0045665999641641974,
+   "three_s": 0.001485200016759336,
+   "namoa_s": 0.012944099958986044,
+   "gap": -4.547473508864641e-13,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_short",
+   "preset": "fragile_medical",
+   "seconds": 0.004673799965530634,
+   "three_s": 0.0019510999554768205,
+   "namoa_s": 0.009638800052925944,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.0046033000107854605,
+   "three_s": 0.0019510999554768205,
+   "namoa_s": 0.009638800052925944,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_short",
+   "preset": "disaster_relief",
+   "seconds": 0.005445800023153424,
+   "three_s": 0.0019510999554768205,
+   "namoa_s": 0.009638800052925944,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_sw_monsoon_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.00491579994559288,
+   "three_s": 0.0019510999554768205,
+   "namoa_s": 0.009638800052925944,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_long",
+   "preset": "fragile_medical",
+   "seconds": 0.006693199975416064,
+   "three_s": 0.013722500065341592,
+   "namoa_s": 1.4771766000194475,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.006693099974654615,
+   "three_s": 0.013722500065341592,
+   "namoa_s": 1.4771766000194475,
+   "gap": 5.329070518200751e-15,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_long",
+   "preset": "disaster_relief",
+   "seconds": 0.008570400066673756,
+   "three_s": 0.013722500065341592,
+   "namoa_s": 1.4771766000194475,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.009516000049188733,
+   "three_s": 0.013722500065341592,
+   "namoa_s": 1.4771766000194475,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.004668000037781894,
+   "three_s": 0.0019579000072553754,
+   "namoa_s": 0.01226889993995428,
+   "gap": 4.547473508864641e-13,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.004510099999606609,
+   "three_s": 0.0019579000072553754,
+   "namoa_s": 0.01226889993995428,
+   "gap": 9.094947017729282e-13,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.004535899963229895,
+   "three_s": 0.0019579000072553754,
+   "namoa_s": 0.01226889993995428,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.004539099987596273,
+   "three_s": 0.0019579000072553754,
+   "namoa_s": 0.01226889993995428,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_short",
+   "preset": "fragile_medical",
+   "seconds": 0.005772000062279403,
+   "three_s": 0.0015444000018760562,
+   "namoa_s": 0.012219200027175248,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.004352399962954223,
+   "three_s": 0.0015444000018760562,
+   "namoa_s": 0.012219200027175248,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_short",
+   "preset": "disaster_relief",
+   "seconds": 0.0044689999194815755,
+   "three_s": 0.0015444000018760562,
+   "namoa_s": 0.012219200027175248,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "guindy_6000m_ne_monsoon_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.004666299908421934,
+   "three_s": 0.0015444000018760562,
+   "namoa_s": 0.012219200027175248,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_calm_long",
+   "preset": "fragile_medical",
+   "seconds": 0.006049199961125851,
+   "three_s": 0.010677899932488799,
+   "namoa_s": 1.7816885999636725,
+   "gap": 2.220446049250313e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_calm_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.006551700062118471,
+   "three_s": 0.010677899932488799,
+   "namoa_s": 1.7816885999636725,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_calm_long",
+   "preset": "disaster_relief",
+   "seconds": 0.0065061000641435385,
+   "three_s": 0.010677899932488799,
+   "namoa_s": 1.7816885999636725,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_calm_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.007517700083553791,
+   "three_s": 0.010677899932488799,
+   "namoa_s": 1.7816885999636725,
+   "gap": -4.440892098500626e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_calm_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.004877499886788428,
+   "three_s": 0.0036907000467181206,
+   "namoa_s": 0.11315679992549121,
+   "gap": -2.220446049250313e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_calm_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.005148000083863735,
+   "three_s": 0.0036907000467181206,
+   "namoa_s": 0.11315679992549121,
+   "gap": -4.440892098500626e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_calm_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.005108899902552366,
+   "three_s": 0.0036907000467181206,
+   "namoa_s": 0.11315679992549121,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_calm_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.004924800014123321,
+   "three_s": 0.0036907000467181206,
+   "namoa_s": 0.11315679992549121,
+   "gap": -4.440892098500626e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_calm_short",
+   "preset": "fragile_medical",
+   "seconds": 0.004923100001178682,
+   "three_s": 0.0031471000984311104,
+   "namoa_s": 0.03228570008650422,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_calm_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.0047244998859241605,
+   "three_s": 0.0031471000984311104,
+   "namoa_s": 0.03228570008650422,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_calm_short",
+   "preset": "disaster_relief",
+   "seconds": 0.006022799992933869,
+   "three_s": 0.0031471000984311104,
+   "namoa_s": 0.03228570008650422,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_calm_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.004864499904215336,
+   "three_s": 0.0031471000984311104,
+   "namoa_s": 0.03228570008650422,
+   "gap": 2.220446049250313e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_long",
+   "preset": "fragile_medical",
+   "seconds": 0.007075199973769486,
+   "three_s": 0.006802799995057285,
+   "namoa_s": 1.1933467000490054,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.00695760000962764,
+   "three_s": 0.006802799995057285,
+   "namoa_s": 1.1933467000490054,
+   "gap": 8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_long",
+   "preset": "disaster_relief",
+   "seconds": 0.00627439992967993,
+   "three_s": 0.006802799995057285,
+   "namoa_s": 1.1933467000490054,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.006187299964949489,
+   "three_s": 0.006802799995057285,
+   "namoa_s": 1.1933467000490054,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.005206000059843063,
+   "three_s": 0.0036630999529734254,
+   "namoa_s": 0.06987960007973015,
+   "gap": -4.440892098500626e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.0048701000632718205,
+   "three_s": 0.0036630999529734254,
+   "namoa_s": 0.06987960007973015,
+   "gap": -4.440892098500626e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.005273799994029105,
+   "three_s": 0.0036630999529734254,
+   "namoa_s": 0.06987960007973015,
+   "gap": 8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.005046699894592166,
+   "three_s": 0.0036630999529734254,
+   "namoa_s": 0.06987960007973015,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_short",
+   "preset": "fragile_medical",
+   "seconds": 0.004241600050590932,
+   "three_s": 0.0020730000687763095,
+   "namoa_s": 0.010342800058424473,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.004712600028142333,
+   "three_s": 0.0020730000687763095,
+   "namoa_s": 0.010342800058424473,
+   "gap": -3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_short",
+   "preset": "disaster_relief",
+   "seconds": 0.004301999928429723,
+   "three_s": 0.0020730000687763095,
+   "namoa_s": 0.010342800058424473,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_sw_monsoon_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.004708100110292435,
+   "three_s": 0.0020730000687763095,
+   "namoa_s": 0.010342800058424473,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_long",
+   "preset": "fragile_medical",
+   "seconds": 0.006923999986611307,
+   "three_s": 0.007081200019456446,
+   "namoa_s": 1.1895457999780774,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.007765999995172024,
+   "three_s": 0.007081200019456446,
+   "namoa_s": 1.1895457999780774,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_long",
+   "preset": "disaster_relief",
+   "seconds": 0.008866599993780255,
+   "three_s": 0.007081200019456446,
+   "namoa_s": 1.1895457999780774,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.008804899989627302,
+   "three_s": 0.007081200019456446,
+   "namoa_s": 1.1895457999780774,
+   "gap": 8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.005547399981878698,
+   "three_s": 0.005086499964818358,
+   "namoa_s": 0.0728540999116376,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.00479439995251596,
+   "three_s": 0.005086499964818358,
+   "namoa_s": 0.0728540999116376,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.005195099976845086,
+   "three_s": 0.005086499964818358,
+   "namoa_s": 0.0728540999116376,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.00518720003310591,
+   "three_s": 0.005086499964818358,
+   "namoa_s": 0.0728540999116376,
+   "gap": 4.440892098500626e-16,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_short",
+   "preset": "fragile_medical",
+   "seconds": 0.004591699922457337,
+   "three_s": 0.0021160999312996864,
+   "namoa_s": 0.013544199988245964,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.0047082999954000115,
+   "three_s": 0.0021160999312996864,
+   "namoa_s": 0.013544199988245964,
+   "gap": -3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_short",
+   "preset": "disaster_relief",
+   "seconds": 0.004819299909286201,
+   "three_s": 0.0021160999312996864,
+   "namoa_s": 0.013544199988245964,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "sholinganallur_6000m_ne_monsoon_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.004705600091256201,
+   "three_s": 0.0021160999312996864,
+   "namoa_s": 0.013544199988245964,
+   "gap": -3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_calm_long",
+   "preset": "fragile_medical",
+   "seconds": 0.008215400041081011,
+   "three_s": 0.011699799913913012,
+   "namoa_s": 0.07064120005816221,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_calm_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.008869400015100837,
+   "three_s": 0.011699799913913012,
+   "namoa_s": 0.07064120005816221,
+   "gap": 3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_calm_long",
+   "preset": "disaster_relief",
+   "seconds": 0.00841979996766895,
+   "three_s": 0.011699799913913012,
+   "namoa_s": 0.07064120005816221,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_calm_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.008054599980823696,
+   "three_s": 0.011699799913913012,
+   "namoa_s": 0.07064120005816221,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_calm_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.00748649996239692,
+   "three_s": 0.009432299993932247,
+   "namoa_s": 0.039654800086282194,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_calm_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.007972999941557646,
+   "three_s": 0.009432299993932247,
+   "namoa_s": 0.039654800086282194,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_calm_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.007326500024646521,
+   "three_s": 0.009432299993932247,
+   "namoa_s": 0.039654800086282194,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_calm_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.007165799965150654,
+   "three_s": 0.009432299993932247,
+   "namoa_s": 0.039654800086282194,
+   "gap": 4.440892098500626e-16,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_calm_short",
+   "preset": "fragile_medical",
+   "seconds": 0.005176200065761805,
+   "three_s": 0.0017851999728009105,
+   "namoa_s": 0.014665400027297437,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_calm_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.0067677999613806605,
+   "three_s": 0.0017851999728009105,
+   "namoa_s": 0.014665400027297437,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_calm_short",
+   "preset": "disaster_relief",
+   "seconds": 0.00690419995225966,
+   "three_s": 0.0017851999728009105,
+   "namoa_s": 0.014665400027297437,
+   "gap": 4.440892098500626e-16,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_calm_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.005245000007562339,
+   "three_s": 0.0017851999728009105,
+   "namoa_s": 0.014665400027297437,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_long",
+   "preset": "fragile_medical",
+   "seconds": 0.008775700000114739,
+   "three_s": 0.008991000009700656,
+   "namoa_s": 0.08094939996954054,
+   "gap": 9.094947017729282e-13,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.00817849999293685,
+   "three_s": 0.008991000009700656,
+   "namoa_s": 0.08094939996954054,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_long",
+   "preset": "disaster_relief",
+   "seconds": 0.009694500011391938,
+   "three_s": 0.008991000009700656,
+   "namoa_s": 0.08094939996954054,
+   "gap": 9.094947017729282e-13,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.008536399924196303,
+   "three_s": 0.008991000009700656,
+   "namoa_s": 0.08094939996954054,
+   "gap": 3.637978807091713e-12,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.007717799977399409,
+   "three_s": 0.008086199988611042,
+   "namoa_s": 0.024220800027251244,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.007964399992488325,
+   "three_s": 0.008086199988611042,
+   "namoa_s": 0.024220800027251244,
+   "gap": 3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.007854000083170831,
+   "three_s": 0.008086199988611042,
+   "namoa_s": 0.024220800027251244,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.008086199988611042,
+   "three_s": 0.008086199988611042,
+   "namoa_s": 0.024220800027251244,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_short",
+   "preset": "fragile_medical",
+   "seconds": 0.005338600021786988,
+   "three_s": 0.0016892000567167997,
+   "namoa_s": 0.017880500061437488,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.004840199952013791,
+   "three_s": 0.0016892000567167997,
+   "namoa_s": 0.017880500061437488,
+   "gap": -3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_short",
+   "preset": "disaster_relief",
+   "seconds": 0.004534900072030723,
+   "three_s": 0.0016892000567167997,
+   "namoa_s": 0.017880500061437488,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_sw_monsoon_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.004544400027953088,
+   "three_s": 0.0016892000567167997,
+   "namoa_s": 0.017880500061437488,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_long",
+   "preset": "fragile_medical",
+   "seconds": 0.010555799934081733,
+   "three_s": 0.008470700006000698,
+   "namoa_s": 0.06787839997559786,
+   "gap": 9.094947017729282e-13,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.008251399965956807,
+   "three_s": 0.008470700006000698,
+   "namoa_s": 0.06787839997559786,
+   "gap": 7.275957614183426e-12,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_long",
+   "preset": "disaster_relief",
+   "seconds": 0.007854399969801307,
+   "three_s": 0.008470700006000698,
+   "namoa_s": 0.06787839997559786,
+   "gap": -9.094947017729282e-13,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.008142100065015256,
+   "three_s": 0.008470700006000698,
+   "namoa_s": 0.06787839997559786,
+   "gap": 5.4569682106375694e-12,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.008259200025349855,
+   "three_s": 0.00842160009779036,
+   "namoa_s": 0.02665280003566295,
+   "gap": 8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.007949499995447695,
+   "three_s": 0.00842160009779036,
+   "namoa_s": 0.02665280003566295,
+   "gap": 3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.007911300053820014,
+   "three_s": 0.00842160009779036,
+   "namoa_s": 0.02665280003566295,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.007894600043073297,
+   "three_s": 0.00842160009779036,
+   "namoa_s": 0.02665280003566295,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_short",
+   "preset": "fragile_medical",
+   "seconds": 0.005200299900025129,
+   "three_s": 0.0010878999019041657,
+   "namoa_s": 0.013676200062036514,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.005218900041654706,
+   "three_s": 0.0010878999019041657,
+   "namoa_s": 0.013676200062036514,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_short",
+   "preset": "disaster_relief",
+   "seconds": 0.005364499986171722,
+   "three_s": 0.0010878999019041657,
+   "namoa_s": 0.013676200062036514,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "t_nagar_6000m_ne_monsoon_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.007407399942167103,
+   "three_s": 0.0010878999019041657,
+   "namoa_s": 0.013676200062036514,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_long",
+   "preset": "fragile_medical",
+   "seconds": 0.008199100033380091,
+   "three_s": 0.007826599990949035,
+   "namoa_s": 0.10735310008749366,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.008131499984301627,
+   "three_s": 0.007826599990949035,
+   "namoa_s": 0.10735310008749366,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_long",
+   "preset": "disaster_relief",
+   "seconds": 0.008099300088360906,
+   "three_s": 0.007826599990949035,
+   "namoa_s": 0.10735310008749366,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.009562600054778159,
+   "three_s": 0.007826599990949035,
+   "namoa_s": 0.10735310008749366,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.007505399989895523,
+   "three_s": 0.006494599976576865,
+   "namoa_s": 0.061525800032541156,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.007134699961170554,
+   "three_s": 0.006494599976576865,
+   "namoa_s": 0.061525800032541156,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.006733400048688054,
+   "three_s": 0.006494599976576865,
+   "namoa_s": 0.061525800032541156,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.006746400031261146,
+   "three_s": 0.006494599976576865,
+   "namoa_s": 0.061525800032541156,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_short",
+   "preset": "fragile_medical",
+   "seconds": 0.00815299991518259,
+   "three_s": 0.0029838000191375613,
+   "namoa_s": 0.02105649991426617,
+   "gap": -4.440892098500626e-16,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.00572479993570596,
+   "three_s": 0.0029838000191375613,
+   "namoa_s": 0.02105649991426617,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_short",
+   "preset": "disaster_relief",
+   "seconds": 0.005780300009064376,
+   "three_s": 0.0029838000191375613,
+   "namoa_s": 0.02105649991426617,
+   "gap": -4.440892098500626e-16,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_calm_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.005728499963879585,
+   "three_s": 0.0029838000191375613,
+   "namoa_s": 0.02105649991426617,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_long",
+   "preset": "fragile_medical",
+   "seconds": 0.008903200039640069,
+   "three_s": 0.009645499987527728,
+   "namoa_s": 0.06426690006628633,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.008140399935655296,
+   "three_s": 0.009645499987527728,
+   "namoa_s": 0.06426690006628633,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_long",
+   "preset": "disaster_relief",
+   "seconds": 0.008250400074757636,
+   "three_s": 0.009645499987527728,
+   "namoa_s": 0.06426690006628633,
+   "gap": -1.0658141036401503e-14,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.00886139995418489,
+   "three_s": 0.009645499987527728,
+   "namoa_s": 0.06426690006628633,
+   "gap": -3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.007668799953535199,
+   "three_s": 0.006027299910783768,
+   "namoa_s": 0.058446899987757206,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.009723199997097254,
+   "three_s": 0.006027299910783768,
+   "namoa_s": 0.058446899987757206,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.0070164999924600124,
+   "three_s": 0.006027299910783768,
+   "namoa_s": 0.058446899987757206,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.00730429997202009,
+   "three_s": 0.006027299910783768,
+   "namoa_s": 0.058446899987757206,
+   "gap": 8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_short",
+   "preset": "fragile_medical",
+   "seconds": 0.00588039995636791,
+   "three_s": 0.0026595001108944416,
+   "namoa_s": 0.01658789999783039,
+   "gap": -2.7284841053187847e-12,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.005816700053401291,
+   "three_s": 0.0026595001108944416,
+   "namoa_s": 0.01658789999783039,
+   "gap": -7.275957614183426e-12,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_short",
+   "preset": "disaster_relief",
+   "seconds": 0.005642100004479289,
+   "three_s": 0.0026595001108944416,
+   "namoa_s": 0.01658789999783039,
+   "gap": -1.8189894035458565e-12,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_sw_monsoon_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.005545699968934059,
+   "three_s": 0.0026595001108944416,
+   "namoa_s": 0.01658789999783039,
+   "gap": -5.4569682106375694e-12,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_long",
+   "preset": "fragile_medical",
+   "seconds": 0.00767319998703897,
+   "three_s": 0.017800600035116076,
+   "namoa_s": 0.09748300001956522,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.0074362000450491905,
+   "three_s": 0.017800600035116076,
+   "namoa_s": 0.09748300001956522,
+   "gap": -3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_long",
+   "preset": "disaster_relief",
+   "seconds": 0.007846400025300682,
+   "three_s": 0.017800600035116076,
+   "namoa_s": 0.09748300001956522,
+   "gap": 3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.00925110001116991,
+   "three_s": 0.017800600035116076,
+   "namoa_s": 0.09748300001956522,
+   "gap": -3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.006673199939541519,
+   "three_s": 0.005793199990876019,
+   "namoa_s": 0.051555799902416766,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.008028700016438961,
+   "three_s": 0.005793199990876019,
+   "namoa_s": 0.051555799902416766,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.006478700088337064,
+   "three_s": 0.005793199990876019,
+   "namoa_s": 0.051555799902416766,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.009252500021830201,
+   "three_s": 0.005793199990876019,
+   "namoa_s": 0.051555799902416766,
+   "gap": -8.881784197001252e-16,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_short",
+   "preset": "fragile_medical",
+   "seconds": 0.005582400015555322,
+   "three_s": 0.003317599999718368,
+   "namoa_s": 0.011287799919955432,
+   "gap": -9.094947017729282e-13,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.005594000103883445,
+   "three_s": 0.003317599999718368,
+   "namoa_s": 0.011287799919955432,
+   "gap": -7.275957614183426e-12,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_short",
+   "preset": "disaster_relief",
+   "seconds": 0.005665400065481663,
+   "three_s": 0.003317599999718368,
+   "namoa_s": 0.011287799919955432,
+   "gap": -1.8189894035458565e-12,
+   "same_path": true
+  },
+  {
+   "case": "thiruvanmiyur_6000m_ne_monsoon_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.005798800033517182,
+   "three_s": 0.003317599999718368,
+   "namoa_s": 0.011287799919955432,
+   "gap": -5.4569682106375694e-12,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_calm_long",
+   "preset": "fragile_medical",
+   "seconds": 0.006861200090497732,
+   "three_s": 0.00671620003413409,
+   "namoa_s": 0.09717710001859814,
+   "gap": -1.8189894035458565e-12,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_calm_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.0067659999476745725,
+   "three_s": 0.00671620003413409,
+   "namoa_s": 0.09717710001859814,
+   "gap": -7.275957614183426e-12,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_calm_long",
+   "preset": "disaster_relief",
+   "seconds": 0.006596699939109385,
+   "three_s": 0.00671620003413409,
+   "namoa_s": 0.09717710001859814,
+   "gap": -1.8189894035458565e-12,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_calm_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.006565700052306056,
+   "three_s": 0.00671620003413409,
+   "namoa_s": 0.09717710001859814,
+   "gap": -7.275957614183426e-12,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_calm_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.009537399979308248,
+   "three_s": 0.007229699986055493,
+   "namoa_s": 0.023987900000065565,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_calm_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.011171499965712428,
+   "three_s": 0.007229699986055493,
+   "namoa_s": 0.023987900000065565,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_calm_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.012462800019420683,
+   "three_s": 0.007229699986055493,
+   "namoa_s": 0.023987900000065565,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_calm_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.012966600013896823,
+   "three_s": 0.007229699986055493,
+   "namoa_s": 0.023987900000065565,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_calm_short",
+   "preset": "fragile_medical",
+   "seconds": 0.004814099986106157,
+   "three_s": 0.0015118999872356653,
+   "namoa_s": 0.009178699925541878,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_calm_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.004803700023330748,
+   "three_s": 0.0015118999872356653,
+   "namoa_s": 0.009178699925541878,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_calm_short",
+   "preset": "disaster_relief",
+   "seconds": 0.004950399976223707,
+   "three_s": 0.0015118999872356653,
+   "namoa_s": 0.009178699925541878,
+   "gap": -3.637978807091713e-12,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_calm_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.00489680003374815,
+   "three_s": 0.0015118999872356653,
+   "namoa_s": 0.009178699925541878,
+   "gap": 3.637978807091713e-12,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_long",
+   "preset": "fragile_medical",
+   "seconds": 0.006486699916422367,
+   "three_s": 0.010932500008493662,
+   "namoa_s": 0.06801010004710406,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.006213100044988096,
+   "three_s": 0.010932500008493662,
+   "namoa_s": 0.06801010004710406,
+   "gap": -7.105427357601002e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_long",
+   "preset": "disaster_relief",
+   "seconds": 0.006053999997675419,
+   "three_s": 0.010932500008493662,
+   "namoa_s": 0.06801010004710406,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.006513800006359816,
+   "three_s": 0.010932500008493662,
+   "namoa_s": 0.06801010004710406,
+   "gap": 1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.0098676000488922,
+   "three_s": 0.0068131000734865665,
+   "namoa_s": 0.021358400001190603,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.007228400092571974,
+   "three_s": 0.0068131000734865665,
+   "namoa_s": 0.021358400001190603,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.006974100018851459,
+   "three_s": 0.0068131000734865665,
+   "namoa_s": 0.021358400001190603,
+   "gap": -3.552713678800501e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.007411900092847645,
+   "three_s": 0.0068131000734865665,
+   "namoa_s": 0.021358400001190603,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_short",
+   "preset": "fragile_medical",
+   "seconds": 0.005729599972255528,
+   "three_s": 0.0019812999526038766,
+   "namoa_s": 0.009158100001513958,
+   "gap": 1.8189894035458565e-12,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.005530499969609082,
+   "three_s": 0.0019812999526038766,
+   "namoa_s": 0.009158100001513958,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_short",
+   "preset": "disaster_relief",
+   "seconds": 0.005629300023429096,
+   "three_s": 0.0019812999526038766,
+   "namoa_s": 0.009158100001513958,
+   "gap": 3.637978807091713e-12,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_sw_monsoon_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.005364299984648824,
+   "three_s": 0.0019812999526038766,
+   "namoa_s": 0.009158100001513958,
+   "gap": -3.637978807091713e-12,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_long",
+   "preset": "fragile_medical",
+   "seconds": 0.00691170000936836,
+   "three_s": 0.007347700069658458,
+   "namoa_s": 0.06122140004299581,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_long",
+   "preset": "emergency_medicine",
+   "seconds": 0.006789900013245642,
+   "three_s": 0.007347700069658458,
+   "namoa_s": 0.06122140004299581,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_long",
+   "preset": "disaster_relief",
+   "seconds": 0.01030760002322495,
+   "three_s": 0.007347700069658458,
+   "namoa_s": 0.06122140004299581,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_long",
+   "preset": "mixed_cargo",
+   "seconds": 0.0074319998966529965,
+   "three_s": 0.007347700069658458,
+   "namoa_s": 0.06122140004299581,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_medium",
+   "preset": "fragile_medical",
+   "seconds": 0.011760300025343895,
+   "three_s": 0.010877700056880713,
+   "namoa_s": 0.030030999914743006,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_medium",
+   "preset": "emergency_medicine",
+   "seconds": 0.010596000007353723,
+   "three_s": 0.010877700056880713,
+   "namoa_s": 0.030030999914743006,
+   "gap": -1.7763568394002505e-15,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_medium",
+   "preset": "disaster_relief",
+   "seconds": 0.007724600029177964,
+   "three_s": 0.010877700056880713,
+   "namoa_s": 0.030030999914743006,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_medium",
+   "preset": "mixed_cargo",
+   "seconds": 0.007418000022880733,
+   "three_s": 0.010877700056880713,
+   "namoa_s": 0.030030999914743006,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_short",
+   "preset": "fragile_medical",
+   "seconds": 0.004575499915517867,
+   "three_s": 0.0018605999648571014,
+   "namoa_s": 0.00875609996728599,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_short",
+   "preset": "emergency_medicine",
+   "seconds": 0.004688900080509484,
+   "three_s": 0.0018605999648571014,
+   "namoa_s": 0.00875609996728599,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_short",
+   "preset": "disaster_relief",
+   "seconds": 0.00454229989554733,
+   "three_s": 0.0018605999648571014,
+   "namoa_s": 0.00875609996728599,
+   "gap": 0.0,
+   "same_path": true
+  },
+  {
+   "case": "velachery_6000m_ne_monsoon_short",
+   "preset": "mixed_cargo",
+   "seconds": 0.00445230002515018,
+   "three_s": 0.0018605999648571014,
+   "namoa_s": 0.00875609996728599,
+   "gap": -3.637978807091713e-12,
+   "same_path": true
+  }
+ ]
+}

@@ -14,6 +14,18 @@ SSN College of Engineering, Dept. of CSE. Agent-facing canonical context: why, n
 
 **Guide:** Dr. Sujaudeen N, Asst. Professor, CSE
 
+## Status (2027-01-01)
+
+- RAIRO-OR paper draft done → `Sem_8/RAIRO_Paper/` (15 pp, `amsart`, cover letter, checklist). Not submitted. Team must rewrite in own words: EDP AI policy allows AI for language only + disclosure.
+- New findings (54 main cases, `data/selection_analysis.json`). Panel may ask, know them:
+  - Linear score picks supported routes only. Supported = 611 / 2,566 front routes (23.8 %). All 225 tags together reach 167 (6.5 %), 83 distinct weight vectors.
+  - Tier 2 pick = one Dijkstra on weighted arc cost (proved; 216 / 216). Ranges from 3 single-objective searches → same preset picks 100 %, grid 99.9 %. So claim "no single-objective search gives this pick" = FALSE. Front buys: all alternatives, exact ranges, no search per parcel (pays back from ~4th parcel), battery filter.
+  - "81.5 % compromise picks" weak: counts ties as compromise (69.4 % without), 82 % of picks within 0.1 % of best in ≥ 1 objective. Don't lead with it.
+  - Monotonicity (F, W, U) now proved, holds with battery filter too (ranges = full front). Chebyshev score reaches 354 routes but breaks it 109 / 25,920.
+  - P ≥ 4 changes pick in 2.6 % of (F, W, U) only.
+- Eval report wording bug: distance cost = 3-D length in code, report says horizontal. Not fixed yet.
+- OPEN before submission: repo clean-up + licence + archived DOI, see paper checklist.
+
 ## Status (2026-12-19)
 
 - Eval report (full + short), Review I report + deck moved to `_v3` results + new method suite 2026-12-19. Weighted A* text gone. All planner times = measured one at a time, pinned to P-cores (`Sem_8/Evaluation_Report/data/planner_times.csv`, 81 cases), not logged ones. Quote these (54 main cases, medians): NAMOA* 0.013 s (max 0.88), LTMOA* 0.006, EMOA* 0.006, T-MDA 0.007; Tuned run 6.9 s (≈ 530× NAMOA*), pymoo run 18.7 s (≈ 1,400×). Share found per run 70.8 / 71.6 %, pooled 83.8 / 83.5 %; front > 100: 27.2 / 24.1 % per run. 100 parcels: two-tier 0.016 s vs LTMOA* re-run 0.59 s vs Tuned ≈ 690 s → amortization gain vs exact planner < 1 s, say so. Supersedes scaled 400× / 1,000× estimate below.
