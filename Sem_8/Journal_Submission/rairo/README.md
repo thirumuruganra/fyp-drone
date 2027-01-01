@@ -1,6 +1,6 @@
 # RAIRO-OR submission
 
-Written from scratch in January 2027. Only the author and college details come from `Sem_8/RAIRO_Paper/`.
+Written from scratch in January 2027.
 
 | File | Content |
 |---|---|
@@ -15,15 +15,18 @@ Written from scratch in January 2027. Only the author and college details come f
 
 1. **AI policy.** EDP Sciences allows AI tools only to improve language, grammar or clarity, under human oversight and with disclosure.
    This draft was written by an AI assistant, which goes beyond that. Rewrite the text in your own words, check each proof and number yourselves,
+   read each cited paper far enough to support its sentence,
    and then correct the declaration in the paper. The policy also bars AI-generated figures: redraw the concept diagram yourselves or ask the
    editorial office whether a diagram from AI-written PlantUML code is allowed. If in doubt, ask the editorial office first. The publisher can reject or retract a paper over this.
 2. Settle the red notes in the PDF: funding, AI declaration, conflict of interest, licence and DOI.
-3. Add a licence to the repository, archive a release (for example on Zenodo) and put the DOI in the Data Availability Statement and in the
+3. Check the repository and its whole history for secrets before giving reviewers the link. `.env` is tracked in git and holds the OpenTopography
+   key: create a new key, disable the old one, and stop tracking the file. Removing the file alone does not remove it from the history.
+4. Add a licence to the repository, archive a release (for example on Zenodo) and put the DOI in the Data Availability Statement and in the
    repository reference. `Implementation/outputs/benchmarks_real_full_v3/cases/` is ignored by git but the scripts need it, so include it in the archive.
-4. All authors: confirm the order, the spelling of names and the corresponding author. Each author links their ORCID in the submission system.
-5. Submit at https://www.editorialmanager.com/ro. The page showed an "under development, do not use for live manuscript submission" banner when
+5. All authors, including the guide: agree to be an author, and confirm the order, the spelling of names and the corresponding author. Each author links their ORCID in the submission system.
+6. Submit at https://www.editorialmanager.com/ro. The page showed an "under development, do not use for live manuscript submission" banner when
    we looked. If it is still there, start from the link on https://www.rairo-ro.org.
-6. Optional: the journal's own macro package (`macro-latex-ro.zip` on the instructions page). It was not downloaded; `amsart` is accepted.
+7. Optional: the journal's own macro package (`macro-latex-ro.zip` on the instructions page). It was not downloaded; `amsart` is accepted.
 
 ## Rebuild
 
