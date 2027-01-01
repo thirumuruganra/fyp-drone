@@ -384,8 +384,8 @@ def build_page(G, front, link_default: str) -> None:
                     with end_in[key].add_slot("append"):
                         ui.button(icon="place", on_click=lambda _e, k=key: place(k)) \
                             .props(f'flat dense round title="Pick {name.lower()} on the map" aria-label="Pick {name.lower()} on the map"')
-                    end_in[key].on("keydown.enter", lambda _e, k=key: on_typed(k))
-                where_note = ui.label("Type latitude, longitude and press Enter, or press the pin and click inside "
+                    end_in[key].on("keydown.enter", lambda _e: on_typed())
+                where_note = ui.label("Type latitude, longitude in both and press Enter, or press the pin and click inside "
                                       "the dashed area.").classes("status")
 
             # 2 payload
@@ -513,6 +513,7 @@ def build_page(G, front, link_default: str) -> None:
             lat, lon = latlon([state["ends"][key]])[0]
             on = state["placing"] == key
             end_in[key].value = f"{lat:.5f}, {lon:.5f}"
+            m.run_layer_method(pins[key].id, "setLatLng", [lat, lon])
             end_in[key].props(f'label="{name}: click the map…"' if on else f'label="{name}"')
             end_in[key].classes(add="on") if on else end_in[key].classes(remove="on")
         map_wrap.classes(add="placing") if state["placing"] else map_wrap.classes(remove="placing")
@@ -532,32 +533,36 @@ def build_page(G, front, link_default: str) -> None:
 
     async def on_map_click(e) -> None:
         if state["placing"] is not None:
-            await set_end(state["placing"], e.args["latlng"]["lat"], e.args["latlng"]["lng"])
+            await set_ends({state["placing"]: (e.args["latlng"]["lat"], e.args["latlng"]["lng"])})
 
-    async def on_typed(key: str) -> None:
-        nums = re.findall(r"-?\d+(?:\.\d+)?", end_in[key].value or "")
-        if len(nums) != 2:
-            ui.notify("Type latitude, longitude, for example 12.98570, 80.24371", type="warning")
-            return
-        await set_end(key, float(nums[0]), float(nums[1]), fit=True)
+    async def on_typed() -> None:
+        """Enter in either field applies both, so text typed in the other one is never dropped."""
+        points = {}
+        for key, inp in end_in.items():
+            nums = re.findall(r"-?\d+(?:\.\d+)?", inp.value or "")
+            if len(nums) != 2:
+                ui.notify("Type latitude, longitude, for example 12.98570, 80.24371", type="warning")
+                return
+            points[key] = (float(nums[0]), float(nums[1]))
+        await set_ends(points, fit=True)
 
-    async def set_end(key: str, lat: float, lon: float, fit: bool = False) -> None:
-        """Snap a clicked or typed point to the lattice, re-run Tier 1, redraw; old pair kept on failure."""
+    async def set_ends(points: dict, fit: bool = False) -> None:
+        """Snap clicked or typed points to the lattice, re-run Tier 1, redraw; old pair kept on failure."""
         if state["planning"]:
+            ui.notify("Still planning the last pair. Try again in a moment.", type="warning")
             return
+        old = state["ends"]
         try:
-            node = snap_click(G, lat, lon, reachable)
+            ends = old | {key: snap_click(G, lat, lon, reachable) for key, (lat, lon) in points.items()}
         except ValueError as exc:
             ui.notify(f"Pick a point inside the dashed area: that point is {exc}.", type="warning")
             show_ends()
             return
-        if node == state["ends"]["dest" if key == "start" else "start"]:
+        if ends["start"] == ends["dest"]:
             ui.notify("Start and destination must be different points.", type="warning")
             show_ends()
             return
-        old = dict(state["ends"])
-        state["ends"][key], state["placing"], state["planning"] = node, None, True
-        m.run_layer_method(pins[key].id, "setLatLng", latlon([node])[0])
+        state["ends"], state["placing"], state["planning"] = ends, None, True
         show_ends()
         where_note.text = "Planning routes…"
         new, truncated, problem = [], False, "No route between those points. Try another spot."
@@ -569,7 +574,6 @@ def build_page(G, front, link_default: str) -> None:
             state["planning"] = False
         if not new:                                     # keep the previous pair and its routes
             state["ends"] = old
-            m.run_layer_method(pins[key].id, "setLatLng", latlon([old[key]])[0])
             show_ends()
             where_note.text = problem
             return
