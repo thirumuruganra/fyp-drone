@@ -17,6 +17,7 @@ SSN College of Engineering, Dept. of CSE. Agent-facing canonical context: why, n
 ## Status (2027-01-01)
 
 - RAIRO-OR paper draft done → `Sem_8/RAIRO_Paper/` (15 pp, `amsart`, cover letter, checklist). Not submitted. Team must rewrite in own words: EDP AI policy allows AI for language only + disclosure.
+- RAIRO-OR manuscript v2 from scratch → `Sem_8/Journal_Submission/rairo/` (17 pp, 2027-01-02). Not submitted. Same AI policy problem. New findings: swarms miss ~29 % of routes, same pick 97 %; old front after ±10 km/h wind → same pick 61–72 %; cause = outdated cost ranges, not missing routes (new costs + payoff-table ranges → loss ≤ 0.0006); linear pick = one scalar Dijkstra if ranges known. Raising F/W/U never worsens own objective (proved, battery filter too). Planner refresh thresholds (10 km/h, 45°) too loose → rebuild each weather update (ms).
 - New findings (54 main cases, `data/selection_analysis.json`). Panel may ask, know them:
   - Linear score picks supported routes only. Supported = 611 / 2,566 front routes (23.8 %). All 225 tags together reach 167 (6.5 %), 83 distinct weight vectors.
   - Tier 2 pick = one Dijkstra on weighted arc cost (proved; 216 / 216). Ranges from 3 single-objective searches → same preset picks 100 %, grid 99.9 %. So claim "no single-objective search gives this pick" = FALSE. Front buys: all alternatives, exact ranges, no search per parcel (pays back from ~4th parcel), battery filter.
@@ -159,7 +160,7 @@ Common root cause: planner blind to cargo.
 
 Post-Review-0 set. Datsko (2024) + Ntakolia (2023) dropped; replaced by Tsoutsouras + Ren.
 
-- **Chokkalingam & Ganesan (2026), `r1`** — RAIRO Operations Research, DOI 10.1051/ro/2025159. POPSO + dynamic parameter adaptation + Pareto-entropy archive. Final route via weighted-sum scalarisation, weights set empirically per mission. Gain: front diversity, adaptability. Limit: final pick manually re-tuned, payload ignored.
+- **Chokkalingam & Ganesan (2026), `r1`** — RAIRO Operations Research, DOI 10.1051/ro/2025159. POPSO + dynamic parameter adaptation + Pareto-entropy archive. Final route via weighted-sum scalarisation, weights set empirically per mission. Gain: front diversity, adaptability. Limit: final pick manually re-tuned, payload ignored. Code public: github.com/dcekayal79-alt/POPSO_UAV (never run by us). **Not our base work, no POPSO comparison done** (user, 2027-01-02): cite only as related work + Gap 1/4 + Eq. 7 (same weighted-sum form as Tier 2 score; ours = weights from tags). Column removed from all comparison tables; never write "builds on" / "starting point", "code not public" (Deng `r11` code public too), or "re-run per mission" (no reviewed paper says it → "not discussed").
 - **Tsoutsouras et al. (2020), `r10`** — arXiv:2001.02531. Flight speed + energy model adapt to instantaneous payload mass, multi-user delivery. Gain: less energy vs mass-agnostic. Limit: mass only physical parameter in energy model; no Pareto front; no discrete metadata (fragility/weight class/urgency) selecting among precomputed trade-offs.
 - **Ren et al. (2019), `r3`** — IEEE SOSE, DOI 10.1109/SOSE.2019.00059. CDNSGA-II, distance + safety, octree urban env. Gain: well-spread collision-free Pareto paths. Limit: crowding distance = geometric spread only; no urgency/fragility/weight; mission context absent.
 

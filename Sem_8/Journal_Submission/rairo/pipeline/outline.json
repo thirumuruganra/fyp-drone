@@ -1,0 +1,262 @@
+{
+ "plotting_plan": [
+  {
+   "figure_id": "example",
+   "title": "Efficient routes and three chosen routes",
+   "plot_type": "plot",
+   "data_source": "experimental_log.md",
+   "objective": "Line map plus scatter plot for one case",
+   "aspect_ratio": "16:9"
+  },
+  {
+   "figure_id": "runtime",
+   "title": "Run time against front size",
+   "plot_type": "plot",
+   "data_source": "experimental_log.md",
+   "objective": "Log-log scatter of exact and swarm methods",
+   "aspect_ratio": "3:2"
+  },
+  {
+   "figure_id": "coverage",
+   "title": "Routes found and decisions kept",
+   "plot_type": "plot",
+   "data_source": "experimental_log.md",
+   "objective": "Line plot with 5-95 % ranges by front size",
+   "aspect_ratio": "21:9"
+  },
+  {
+   "figure_id": "wind",
+   "title": "Loss after a wind change",
+   "plot_type": "plot",
+   "data_source": "experimental_log.md",
+   "objective": "Line small multiples: same route share and mean loss",
+   "aspect_ratio": "3:2"
+  }
+ ],
+ "intro_related_work_plan": {
+  "introduction_strategy": {
+   "hook_hypothesis": "One pair of points, many parcels: the best route depends on the load",
+   "problem_gap_hypothesis": "Front quality is measured, the decision taken from the front is not",
+   "search_directions": [
+    "UAV multi-objective path planning in RAIRO-OR and elsewhere",
+    "exact multi-objective shortest path algorithms",
+    "choice of one efficient solution from tags"
+   ]
+  },
+  "related_work_strategy": {
+   "overview": "Three streams meet in this paper",
+   "subsections": [
+    {
+     "subsection_title": "Multi-objective route planning for drones",
+     "methodology_cluster": "Multi-objective route planning for drones",
+     "sota_investigation_mission": "Map swarm, evolutionary and exact planners",
+     "limitation_hypothesis": "Approximate fronts, final choice left to hand-set weights",
+     "limitation_search_queries": [
+      "UAV MOPSO path planning"
+     ],
+     "bridge_to_our_method": "Exact front plus explicit choice"
+    },
+    {
+     "subsection_title": "Exact multi-objective shortest paths",
+     "methodology_cluster": "Exact multi-objective shortest paths",
+     "sota_investigation_mission": "Martins to EMOA*, LTMOA*, T-MDA",
+     "limitation_hypothesis": "Rarely used for drones",
+     "limitation_search_queries": [
+      "NAMOA* UAV"
+     ],
+     "bridge_to_our_method": "Used as stage 1"
+    },
+    {
+     "subsection_title": "Choosing one efficient solution",
+     "methodology_cluster": "Choosing one efficient solution",
+     "sota_investigation_mission": "Weighted sum, Chebyshev, TOPSIS, regret",
+     "limitation_hypothesis": "No link between payload and weights",
+     "limitation_search_queries": [
+      "regret weight sampling robot"
+     ],
+     "bridge_to_our_method": "Tag formula with proved monotonicity"
+    }
+   ]
+  }
+ },
+ "section_plan": [
+  {
+   "section_title": "Introduction",
+   "subsections": [
+    {
+     "subsection_title": "Motivation, gap and contributions",
+     "content_bullets": [
+      "parcel decides compromise",
+      "base method picks by weights set by hand",
+      "questions and contributions"
+     ],
+     "citation_hints": [
+      "popso"
+     ]
+    }
+   ]
+  },
+  {
+   "section_title": "Problem and cost model",
+   "subsections": [
+    {
+     "subsection_title": "Lattice",
+     "content_bullets": [
+      "nodes, altitude, removal"
+     ],
+     "citation_hints": [
+      "osm"
+     ]
+    },
+    {
+     "subsection_title": "Arc costs",
+     "content_bullets": [
+      "length, energy, risk"
+     ],
+     "citation_hints": [
+      "dorling",
+      "stolaroff"
+     ]
+    }
+   ]
+  },
+  {
+   "section_title": "Two-stage method",
+   "subsections": [
+    {
+     "subsection_title": "Stage 1",
+     "content_bullets": [
+      "label search"
+     ],
+     "citation_hints": [
+      "namoa",
+      "emoa"
+     ]
+    },
+    {
+     "subsection_title": "Stage 2",
+     "content_bullets": [
+      "tags to weights, score, battery"
+     ],
+     "citation_hints": [
+      "marler"
+     ]
+    }
+   ]
+  },
+  {
+   "section_title": "Properties of the selection step",
+   "subsections": [
+    {
+     "subsection_title": "Equivalence and monotonicity",
+     "content_bullets": [
+      "Propositions 1 to 3"
+     ],
+     "citation_hints": [
+      "geoffrion"
+     ]
+    },
+    {
+     "subsection_title": "Loss bound",
+     "content_bullets": [
+      "Proposition 4"
+     ],
+     "citation_hints": [
+      "zitzler03"
+     ]
+    }
+   ]
+  },
+  {
+   "section_title": "Experimental design",
+   "subsections": [
+    {
+     "subsection_title": "Instances",
+     "content_bullets": [
+      "54 + 18 + 18 cases"
+     ],
+     "citation_hints": [
+      "osm"
+     ]
+    },
+    {
+     "subsection_title": "Methods and measures",
+     "content_bullets": [
+      "four exact, two swarms, loss"
+     ],
+     "citation_hints": [
+      "pymoo",
+      "r2"
+     ]
+    }
+   ]
+  },
+  {
+   "section_title": "Results",
+   "subsections": [
+    {
+     "subsection_title": "Size and cost of the exact front",
+     "content_bullets": [
+      "table, run time plot"
+     ],
+     "citation_hints": []
+    },
+    {
+     "subsection_title": "Completeness and decision",
+     "content_bullets": [
+      "coverage plot"
+     ],
+     "citation_hints": []
+    },
+    {
+     "subsection_title": "Old fronts",
+     "content_bullets": [
+      "wind plot"
+     ],
+     "citation_hints": []
+    },
+    {
+     "subsection_title": "Selection rule and multipliers",
+     "content_bullets": [
+      "rule table, sensitivity"
+     ],
+     "citation_hints": []
+    },
+    {
+     "subsection_title": "Plausibility of the inputs",
+     "content_bullets": [
+      "energy data, heights, simulator"
+     ],
+     "citation_hints": [
+      "rodrigues"
+     ]
+    }
+   ]
+  },
+  {
+   "section_title": "Discussion",
+   "subsections": [
+    {
+     "subsection_title": "Implications and limits",
+     "content_bullets": [
+      "when is the front needed",
+      "limits"
+     ],
+     "citation_hints": []
+    }
+   ]
+  },
+  {
+   "section_title": "Conclusion",
+   "subsections": [
+    {
+     "subsection_title": "Conclusion",
+     "content_bullets": [
+      "findings, next steps"
+     ],
+     "citation_hints": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "pdf": "rairo_or_manuscript.pdf",
+  "body_pages": 14,
+  "total_pages": 17,
+  "ended_by": "\"References\" on page 14",
+  "page_limit": null,
+  "checks": [
+    {
+      "name": "page-limit",
+      "status": "SKIP",
+      "summary": "14 main-body pages (17 total), but no page limit is known; pass --page-limit",
+      "details": [
+        "main body ends at \"References\" on page 14"
+      ],
+      "fix": ""
+    },
+    {
+      "name": "undefined-refs",
+      "status": "PASS",
+      "summary": "all references and citations resolve",
+      "details": [],
+      "fix": ""
+    },
+    {
+      "name": "overfull-hbox",
+      "status": "PASS",
+      "summary": "no line over by more than 5pt",
+      "details": [],
+      "fix": ""
+    }
+  ]
+}

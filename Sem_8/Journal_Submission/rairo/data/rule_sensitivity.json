@@ -1,0 +1,20 @@
+{
+ "equal (1,1,1)": 0.8722,
+ "range-balanced (1,1,0.6)": 0.771,
+ "urgency x0.5": 0.8031,
+ "urgency x1.5": 0.8716,
+ "weight x0.5": 0.7988,
+ "weight x1.5": 0.8294,
+ "fragility x0.5": 0.6486,
+ "fragility x1.5": 0.7278,
+ "gamma 1.0": 0.987,
+ "gamma 1.5": 0.9401,
+ "gamma 2.0": 0.887,
+ "gamma 3.0": 0.8198,
+ "priority changes pick, share": {
+  "1.07": 0.0259,
+  "1.5": 0.1416,
+  "2.0": 0.2457,
+  "3.0": 0.3749
+ }
+}
