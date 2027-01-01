@@ -185,7 +185,7 @@ Keep the algorithm mostly the same.
 - **Calm vs windy:** compare the fronts (observed snapshot vs `--wind-override` presets such as 30 km/h E and 30 km/h SW). Report the HV shift, the front shift, and how far each preset's pick moves.
 - **Risk-component contribution table:** mean share of each component across front routes and across the selected routes.
 - **Tier 2 evidence:** extend `module5_evaluation.tier2_evidence` with:
-  - **payload-alignment score** `A = Σ_k w_k·(1 − (rank_k−1)/(K−1))`, rank-based so it is independent of the min-max utility. Compare it with the pickers for A* shortest, knee point, crowding distance (Ren) and fixed weights (Chokkalingam-style).
+  - **payload-alignment score** `A = Σ_k w_k·(1 − (rank_k−1)/(K−1))`, rank-based so it is independent of the min-max utility. Compare it with the pickers for A* shortest, knee point, crowding distance (Ren) and fixed equal weights.
   - selected objective ranks, point type, and unique selected routes, which already exist
   - a sweep over all 225 tag combinations: non-extreme count, distinct points, monotonicity violations (target 0)
   - latency median and p95
