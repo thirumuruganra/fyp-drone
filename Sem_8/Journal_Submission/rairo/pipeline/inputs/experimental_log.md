@@ -14,8 +14,8 @@
 ## 2. Raw Numeric Data
 | area | nodes | arcs | buildings | mean risk | front min | front median | front max | routes | supported | EMOA* max s |
 |---|---|---|---|---|---|---|---|---|---|---|
-| A Thiruvanmiyur | 891 | 6686 | 30977 | 0.344 | 3 | 32 | 71 | 277 | 87 | 0.015 |
-| B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 | 254 | 97 | 0.011 |
+| A Thiruvanmiyur | 891 | 6686 | 30977 | 0.344 | 3 | 32 | 71 | 277 | 82 | 0.015 |
+| B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 | 254 | 95 | 0.011 |
 | C Guindy | 781 | 5568 | 75540 | 0.386 | 3 | 8 | 286 | 780 | 119 | 0.103 |
 | D Anna Nagar | 890 | 6646 | 81516 | 0.284 | 8 | 12 | 60 | 229 | 76 | 0.016 |
 | E Velachery | 804 | 5900 | 59504 | 0.302 | 2 | 18 | 67 | 236 | 73 | 0.014 |
@@ -25,9 +25,9 @@
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | short | 1.59 | 2 | 6.5 | 33 | 40 | 4.1 | 6.7 | 3.2 | 18.4 | 137 | 66 |
 | medium | 3.69 | 8 | 23 | 43 | 186.5 | 5.6 | 12.8 | 6.9 | 18.8 | 428 | 148 |
-| long | 5.56 | 41 | 59 | 286 | 859.5 | 14.3 | 104 | 13.2 | 18.8 | 2001 | 396 |
+| long | 5.56 | 41 | 59 | 286 | 859.5 | 14.3 | 104 | 13.2 | 18.8 | 2001 | 389 |
 
-Main cases: 2,566 routes, 610 supported (23.8 %), front median 28, quartiles 8.5 and 49, max 286. Spread (max/min - 1)
+Main cases: 2,566 routes, 603 supported (23.5 %, exact arithmetic), front median 28, quartiles 8.5 and 49, max 286. Spread (max/min - 1)
 median 9.0 % length, 9.1 % energy, 26.4 % risk; max 46.6, 46.9, 209 %.
 
 | method | median s | mean s | max s |
@@ -98,7 +98,7 @@ Distinct preset routes per case: 1 in 14, 2 in 12, 3 in 21, 4 in 7 cases.
 Payoff table range wrong in 4 of 54 cases, smallest ratio 0.88; picks same 99.9 %.
 Multipliers, same pick as (3,2,2): equal 87.2; U x0.5 80.3, x1.5 87.2; W x0.5 79.9, x1.5 82.9; F x0.5 64.9, x1.5 72.8; exponent 1 98.7, 1.5 94.0, 2 88.7, 3 82.0 %.
 Priority changes the route in 2.6 % at 1.07, 14.2 % at 1.5, 24.6 % at 2, 37.5 % at 3.
-Risk weights x0.5 / x1.5 one at a time, 72 cases x 4 presets: pick unchanged 84.5 %; population x0.5 57.6 %, restricted x0.5 61.5 %.
+Risk weights x0.5 / x1.5 one at a time, 72 cases x 4 presets: pick unchanged 78.7 % over the 8 active weights (84.5 % over all 11; obstacle, gust and weather are zero on every route); population x0.5 57.6 %, restricted x0.5 61.5 %.
 Energy vs DJI M100 flights (186 flights, 558 legs, 56 held out): MAPE 2.9 %, refitted 2.4 %; mass exponent 1.41 (1.31-1.51); head 0.13, cross 0.05; cruise 36 % of flight energy.
 Heights: 99.1 % of 180,119 OSM buildings use a default by type; cruise altitude below tallest roof of second source in 176 of 5,766 cells.
 SITL: 16 of 16 flights landed, cross-track p95 <= 0.56 m, separate 4 km region.

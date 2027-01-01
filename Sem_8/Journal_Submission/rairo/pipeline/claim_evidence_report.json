@@ -4,7 +4,7 @@
       "claim": "The trade-off in length and energy is modest: the largest value on the front exceeds the smallest by 9 % in the median case for both.",
       "value": "9",
       "section": "Results",
-      "context": "(24 %) are supported. The trade-off in length and energy is modest: the largest value on the front exceeds the smallest by 9 % in the median case for both. For risk the median is 26 %, and the largest value over all cases is 209 %. Most of what c",
+      "context": "(23 %) are supported. The trade-off in length and energy is modest: the largest value on the front exceeds the smallest by 9 % in the median case for both. For risk the median is 26 %, and the largest value over all cases is 209 %. Most of what c",
       "evidence_snippet": "comparisons, max gap 1.4e-11; 72 x 225 saved picks reproduced; cost error max 8.9e-15.  ## 2. Raw Numeric Data | area | nodes | arcs | buildings | mean risk | fr"
     },
     {
@@ -26,21 +26,21 @@
       "value": "97",
       "section": "Abstract",
       "context": "e and 2 s on a 100 m lattice. Two swarm methods miss about 29 % of the efficient routes, yet lead to the same choice in 97 % of the settings. A front built before the wind changes by 10 km/h does so in only 61--72 %. Nearly all of this loss com",
-      "evidence_snippet": "| 87 | 0.015 | | B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 | 254 | 97 | 0.011 | | C Guindy | 781 | 5568 | 75540 | 0.386 | 3 | 8 | 286 | 780 | 119 | 0"
+      "evidence_snippet": "MOPSO | >100 | 6 | 27.2 | 94.3 | 0.00006 | 0 | | path MOPSO | all | 54 | 70.8 | 97.6 | 0.00026 | 1.5 | | MOPSO-CD | 1-10 | 18 | 96.6 | 99.7 | 0 | 0 | | MOPSO-CD |"
     },
     {
       "claim": "The fragile parcel gets a route that is 6.4 % longer and has 17 % less exposure.",
       "value": "17",
       "section": "Results",
-      "context": "arcel gets the shortest route, 8.80 km with exposure 13.5. The fragile parcel gets a route that is 6.4 % longer and has 17 % less exposure. The mixed parcel lies between them.   [t] \\includegraphics[width=.97\\textwidth]{route_example} \\caption{",
+      "context": "ractically the shortest route, 8.80 km with exposure 13.5. The fragile parcel gets a route that is 6.4 % longer and has 17 % less exposure. The mixed parcel lies between them.   [t] \\includegraphics[width=.97\\textwidth]{route_example} \\caption{",
       "evidence_snippet": "| 0.155 | | T-MDA | 0.0068 | 0.0373 | 0.361 | | path MOPSO run | 6.92 | 7.85 | 17.8 | | MOPSO-CD run | 18.7 | 18.7 | 19.6 |  | method | front size | cases | rout"
     },
     {
-      "claim": "Of the 2,566 routes in total, 610 (24 %) are supported.",
-      "value": "24",
+      "claim": "Of the 2,566 routes in total, 603 (23 %) are supported.",
+      "value": "23",
       "section": "Results",
-      "context": "of 28 (quartiles 8.5 and 49). Table   shows how size and effort grow with distance. Of the 2,566 routes in total, 610 (24 %) are supported. The trade-off in length and energy is modest: the largest value on the front exceeds the smallest by 9",
-      "evidence_snippet": "| MOPSO-CD | 51-100 | 8 | 46.5 | 90.8 | 0.0022 | 10.8 | | MOPSO-CD | >100 | 6 | 24.1 | 94.0 | 0.0002 | 1.7 | | MOPSO-CD | all | 54 | 71.6 | 97.0 | 0.00043 | 3.1 |"
+      "context": "of 28 (quartiles 8.5 and 49). Table   shows how size and effort grow with distance. Of the 2,566 routes in total, 603 (23 %) are supported. The trade-off in length and energy is modest: the largest value on the front exceeds the smallest by 9",
+      "evidence_snippet": "4, 6 km box, farthest pair). 18 cases on a 100 m lattice (3,112 to 3,571 nodes, 23,464 to 27,686 arcs). - 90 tag settings (5 x 3 x 3 x 2), 83 distinct weight vect"
     },
     {
       "claim": "For risk the median is 26 %, and the largest value over all cases is 209 %.",
@@ -58,17 +58,17 @@
     },
     {
       "claim": "Swarm times are for one run.}   \\small  {@{}lrrrrrrrrr@{}} \\toprule & Distance & \\multicolumn{3}{c}{Front size} & & \\multicolumn{2}{c}{EMOA* (ms)} & Path & MOPSO-\\\\ \\cmidrule(lr){3-5}\\cmidrule(lr){7-8} Band & (km) & min & median & max & Supported & median & max & MOPSO (s) & CD (s)\\\\ \\midrule Short ",
-      "value": "20",
+      "value": "19",
       "section": "Results",
-      "context": "% & 4.1 & 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 20 % & 14.3 & 104 & 13.2 & 18.8\\\\ \\bottomrule      All four exact methods are fast here (Table  ). EMOA* and LTMOA* have the",
-      "evidence_snippet": "| 1.41 | 2.18 | 5.15 | 5.29 | 5.51 | | mixed (3,2,2,3) | 0.00 | 0.28 | 8.79 | 1.20 | 1.44 | 12.37 | | emergency (1,1,3,5) | 0.00 | 0.14 | 11.18 | 0.00 | 0.21 | 18"
+      "context": "% & 4.1 & 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 19 % & 14.3 & 104 & 13.2 & 18.8\\\\ \\bottomrule      All four exact methods are fast here (Table  ). EMOA* and LTMOA* have the",
+      "evidence_snippet": "0.361 | | path MOPSO run | 6.92 | 7.85 | 17.8 | | MOPSO-CD run | 18.7 | 18.7 | 19.6 |  | method | front size | cases | routes found % | same pick % | mean loss |"
     },
     {
       "claim": "In terms of routes they do less well: a run finds 71 % (path MOPSO) or 72 % (MOPSO-CD) of the efficient routes on average, and about a quarter on fronts with more than 100 routes (Table  , Figure  ).",
       "value": "71",
       "section": "Results",
       "context": "volume ratio is 0.998 for both, and the mean additive error is 0.009. In terms of routes they do less well: a run finds 71 % (path MOPSO) or 72 % (MOPSO-CD) of the efficient routes on average, and about a quarter on fronts with more than 100 ro",
-      "evidence_snippet": "|---|---|---|---|---| | A Thiruvanmiyur | 891 | 6686 | 30977 | 0.344 | 3 | 32 | 71 | 277 | 87 | 0.015 | | B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 |"
+      "evidence_snippet": "|---|---|---|---|---| | A Thiruvanmiyur | 891 | 6686 | 30977 | 0.344 | 3 | 32 | 71 | 277 | 82 | 0.015 | | B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 |"
     },
     {
       "claim": "In terms of routes they do less well: a run finds 71 % (path MOPSO) or 72 % (MOPSO-CD) of the efficient routes on average, and about a quarter on fronts with more than 100 routes (Table  , Figure  ).",
@@ -92,18 +92,18 @@
       "evidence_snippet": "PSO-CD | >100 | 6 | 24.1 | 94.0 | 0.0002 | 1.7 | | MOPSO-CD | all | 54 | 71.6 | 97.0 | 0.00043 | 3.1 |  HV ratio 0.9980 / 0.9983; additive eps mean 0.0085 / 0.0092,"
     },
     {
-      "claim": "The linear rule only ever picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 89 % (path MOPSO) and 90 % (MOPSO-CD) of those.",
-      "value": "89",
-      "section": "Results",
-      "context": "The linear rule only ever picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 89 % (path MOPSO) and 90 % (MOPSO-CD) of those. And a missing route often has a neighbour with nearly the same cost. Count a",
-      "evidence_snippet": "16 of 18 below 0.25 s. Front grew in 18 of 18.  Supported routes found per run: 89 % / 90 %. Loss with exact ranges (missing routes alone): 0.00025 / 0.00036.  St"
-    },
-    {
-      "claim": "The linear rule only ever picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 89 % (path MOPSO) and 90 % (MOPSO-CD) of those.",
+      "claim": "The linear rule only ever picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 90 % (path MOPSO) and 91 % (MOPSO-CD) of those.",
       "value": "90",
       "section": "Results",
-      "context": "ver picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 89 % (path MOPSO) and 90 % (MOPSO-CD) of those. And a missing route often has a neighbour with nearly the same cost. Count and quality of a front",
+      "context": "The linear rule only ever picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 90 % (path MOPSO) and 91 % (MOPSO-CD) of those. And a missing route often has a neighbour with nearly the same cost. Count a",
       "evidence_snippet": "). 18 cases on a 100 m lattice (3,112 to 3,571 nodes, 23,464 to 27,686 arcs). - 90 tag settings (5 x 3 x 3 x 2), 83 distinct weight vectors. - Path MOPSO and pymo"
+    },
+    {
+      "claim": "The linear rule only ever picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 90 % (path MOPSO) and 91 % (MOPSO-CD) of those.",
+      "value": "91",
+      "section": "Results",
+      "context": "ver picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 90 % (path MOPSO) and 91 % (MOPSO-CD) of those. And a missing route often has a neighbour with nearly the same cost. Count and quality of a front",
+      "evidence_snippet": "| 11-50 | 22 | 73.0 | 99.0 | 0.00004 | 0.2 | | path MOPSO | 51-100 | 8 | 47.8 | 91.3 | 0.0016 | 9.6 | | path MOPSO | >100 | 6 | 27.2 | 94.3 | 0.00006 | 0 | | path"
     },
     {
       "claim": "The worst run agrees with the exact choice in 4 % (path MOPSO) and 16 % (MOPSO-CD) of the settings, and the largest single loss is 0.065 and 0.078.",
@@ -124,7 +124,7 @@
       "value": "61",
       "section": "Results",
       "context": "5^\\circ  and change speed or direction step by step. With the old front, a change of 10 km/h leaves the right choice in 61 % (weaker wind) and 72 % (stronger wind) of the settings, with mean losses of 0.014 and 0.005. A turn of  45^\\circ  leave",
-      "evidence_snippet": "ses x 4 presets: pick unchanged 84.5 %; population x0.5 57.6 %, restricted x0.5 61.5 %. Energy vs DJI M100 flights (186 flights, 558 legs, 56 held out): MAPE 2.9"
+      "evidence_snippet": "t and weather are zero on every route); population x0.5 57.6 %, restricted x0.5 61.5 %. Energy vs DJI M100 flights (186 flights, 558 legs, 56 held out): MAPE 2.9"
     },
     {
       "claim": "With the old front, a change of 10 km/h leaves the right choice in 61 % (weaker wind) and 72 % (stronger wind) of the settings, with mean losses of 0.014 and 0.005.",
@@ -138,7 +138,7 @@
       "value": "82",
       "section": "Results",
       "context": "weaker wind) and 72 % (stronger wind) of the settings, with mean losses of 0.014 and 0.005. A turn of  45^\\circ  leaves 82 % and costs 0.008. These means are 10 to 55 times those of a fresh heuristic front. They are driven by a minority of case",
-      "evidence_snippet": "irection 15 | 86.9 | 0.0086 | 96.4 | 0.0020 | 99.8 | 0.00001 | | direction 45 | 82.4 | 0.0080 | 86.5 | 0.0102 | 99.7 | 0.00001 | | direction 90 | 74.0 | 0.0178 |"
+      "evidence_snippet": "-|---|---| | A Thiruvanmiyur | 891 | 6686 | 30977 | 0.344 | 3 | 32 | 71 | 277 | 82 | 0.015 | | B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 | 254 | 95 |"
     },
     {
       "claim": "Between calm air and 25 km/h, the old front gives the right choice in 36 % of the settings, and even with new ranges a mean loss of 0.002 remains, now because routes are missing.",
@@ -173,14 +173,14 @@
       "value": "87",
       "section": "Results",
       "context": "\\ \\bottomrule      The multipliers  (3,2,2)  are a design decision. With equal multipliers the choice stays the same in 87 % of the settings. Halving or raising one multiplier by half keeps between 65 % and 87 %, and fragility is the most sensi",
-      "evidence_snippet": "-|---|---| | A Thiruvanmiyur | 891 | 6686 | 30977 | 0.344 | 3 | 32 | 71 | 277 | 87 | 0.015 | | B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 | 254 | 97 |"
+      "evidence_snippet": "mallest ratio 0.88; picks same 99.9 %. Multipliers, same pick as (3,2,2): equal 87.2; U x0.5 80.3, x1.5 87.2; W x0.5 79.9, x1.5 82.9; F x0.5 64.9, x1.5 72.8; expo"
     },
     {
       "claim": "Halving or raising one multiplier by half keeps between 65 % and 87 %, and fragility is the most sensitive.",
       "value": "87",
       "section": "Results",
       "context": "ers the choice stays the same in 87 % of the settings. Halving or raising one multiplier by half keeps between 65 % and 87 %, and fragility is the most sensitive. The monotone response does not depend on the multipliers, but the route does, so",
-      "evidence_snippet": "-|---|---| | A Thiruvanmiyur | 891 | 6686 | 30977 | 0.344 | 3 | 32 | 71 | 277 | 87 | 0.015 | | B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 | 254 | 97 |"
+      "evidence_snippet": "mallest ratio 0.88; picks same 99.9 %. Multipliers, same pick as (3,2,2): equal 87.2; U x0.5 80.3, x1.5 87.2; W x0.5 79.9, x1.5 82.9; F x0.5 64.9, x1.5 72.8; expo"
     },
     {
       "claim": "Priority is weak by design: with exponent 1.07 it changes the route in 2.6 % of the settings.",
@@ -204,18 +204,25 @@
       "evidence_snippet": "loss > 0.01 % | |---|---|---|---|---|---|---| | path MOPSO | 1-10 | 18 | 92.8 | 99.9 | 0 | 0 | | path MOPSO | 11-50 | 22 | 73.0 | 99.0 | 0.00004 | 0.2 | | path MOPS"
     },
     {
-      "claim": "The choice for the four example parcels stayed the same in 84.5 % of the comparisons.",
-      "value": "84.5",
+      "claim": "The choice for the four example parcels stayed the same in 78.7 % of the comparisons, counting only the eight coefficients whose terms are not zero in the experiments.",
+      "value": "78.7",
       "section": "Results",
-      "context": "recomputed the fronts of all 72 cases on the 200 m lattice. The choice for the four example parcels stayed the same in 84.5 % of the comparisons. Halving the coefficient for population (58 %) or for restricted zones (62 %) changes most. These tw",
-      "evidence_snippet": "3. Risk weights x0.5 / x1.5 one at a time, 72 cases x 4 presets: pick unchanged 84.5 %; population x0.5 57.6 %, restricted x0.5 61.5 %. Energy vs DJI M100 flights ("
+      "context": "recomputed the fronts of all 72 cases on the 200 m lattice. The choice for the four example parcels stayed the same in 78.7 % of the comparisons, counting only the eight coefficients whose terms are not zero in the experiments. Halving the coeff",
+      "evidence_snippet": "me pick 4.4 / 15.6 %. Complete fronts 26.7 / 30.7 % of runs; all 90 picks equal 78.7 / 85.6 %. Spearman share vs loss -0.30 / -0.31. 23 of 24 (path MOPSO) and 25 of"
     },
     {
-      "claim": "Halving the coefficient for population (58 %) or for restricted zones (62 %) changes most.",
+      "claim": "Halving the coefficient for population (58 %) or for restricted zones (61 %) changes most.",
       "value": "58",
       "section": "Results",
-      "context": "oice for the four example parcels stayed the same in 84.5 % of the comparisons. Halving the coefficient for population (58 %) or for restricted zones (62 %) changes most. These two deserve calibration first.  \\emph{Energy.} We compared \\eqref{e",
+      "context": "unting only the eight coefficients whose terms are not zero in the experiments. Halving the coefficient for population (58 %) or for restricted zones (61 %) changes most. These two deserve calibration first.  \\emph{Energy.} We compared \\eqref{e",
       "evidence_snippet": "> 100 m: Guindy long 254 -> 997, Sholinganallur long 198 -> 630, Velachery long 58 -> 262, Thiruvanmiyur long 42 -> 229, Anna Nagar long 58 -> 164, T. Nagar long"
+    },
+    {
+      "claim": "Halving the coefficient for population (58 %) or for restricted zones (61 %) changes most.",
+      "value": "61",
+      "section": "Results",
+      "context": "nts whose terms are not zero in the experiments. Halving the coefficient for population (58 %) or for restricted zones (61 %) changes most. These two deserve calibration first.  \\emph{Energy.} We compared \\eqref{eq:energy} and \\eqref{eq:batt} w",
+      "evidence_snippet": "t and weather are zero on every route); population x0.5 57.6 %, restricted x0.5 61.5 %. Energy vs DJI M100 flights (186 flights, 558 legs, 56 held out): MAPE 2.9"
     },
     {
       "claim": "After scaling to this drone, the mean absolute percentage error is 2.9 % with our constants and 2.4 % with fitted ones.",
@@ -236,7 +243,7 @@
       "value": "95",
       "section": "Results",
       "context": "ean absolute percentage error is 2.9 % with our constants and 2.4 % with fitted ones. The fitted mass exponent is 1.41 (95 % interval 1.31 to 1.51) against our 1.5. The fitted wind coefficients, 0.13 and 0.05, are about a third of ours, so the",
-      "evidence_snippet": "e from Velachery, calm, long.  100 m lattice: front 13 to 997; EMOA* 0.029 to 1.95 s, LTMOA* to 5.71 s. Front 200 -> 100 m: Guindy long 254 -> 997, Sholinganallur"
+      "evidence_snippet": "| 82 | 0.015 | | B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 | 254 | 95 | 0.011 | | C Guindy | 781 | 5568 | 75540 | 0.386 | 3 | 8 | 286 | 780 | 119 | 0"
     },
     {
       "claim": "Cruise is only 36 % of the energy of these short flights, and take-off and landing, which our routes share, are not modelled.",
@@ -253,6 +260,13 @@
       "evidence_snippet": "# Experimental log (all values from ../data and ../scripts)  ## 1. Experimental Setup - 6 areas of Chennai, lattice 200 m, box 6 km, 781 to 891 n"
     },
     {
+      "claim": "Stage 1 is repeated when the weather data change, stage 2 for each delivery.}",
+      "value": "1",
+      "section": "Two-stage method",
+      "context": "parcel and runs for each delivery.   [t] \\includegraphics[width=.97\\textwidth]{concept} \\caption{The two stages. Stage 1 is repeated when the weather data change, stage 2 for each delivery.}      \\subsection{Stage 1: all efficient routes} Stag",
+      "evidence_snippet": "# Experimental log (all values from ../data and ../scripts)  ## 1. Experimental Setup - 6 areas of Chennai, lattice 200 m, box 6 km, 781 to 891 n"
+    },
+    {
       "claim": "We estimate its energy as    B(x,W)=\\kappa f_2(x)\\Bigl(\\frac{m_0+m(W)}{m_0}\\Bigr)^{3/2},   where  m_0  is the mass without payload and  m(W)  the payload mass of class  W .",
       "value": "0",
       "section": "Two-stage method",
@@ -264,7 +278,7 @@
       "value": "10",
       "section": "Data Availability Statement",
       "context": "ones) be used for the routine transport of chemistry, hematology, and coagulation laboratory specimens? \\emph{PLOS ONE} \\textbf{10} (2015) e0134020.  \\bibitem{pymoo} J. Blank and K. Deb, Pymoo: multi-objective optimization in Python. \\emph{IEEE Access",
-      "evidence_snippet": "| 3 | 32 | 71 | 277 | 87 | 0.015 | | B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 | 254 | 97 | 0.011 | | C Guindy | 781 | 5568 | 75540 | 0.386 | 3 | 8"
+      "evidence_snippet": "| 3 | 32 | 71 | 277 | 82 | 0.015 | | B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 | 254 | 95 | 0.011 | | C Guindy | 781 | 5568 | 75540 | 0.386 | 3 | 8"
     },
     {
       "claim": "\\emph{IEEE Access} \\textbf{8} (2020) 89497--89509.",
@@ -313,7 +327,7 @@
       "value": "14",
       "section": "Data Availability Statement",
       "context": "ing weighted sums of objectives for Pareto set generation in multicriteria optimization problems. \\emph{Struct. Optim.} \\textbf{14} (1997) 63--69.  \\bibitem{deb} K. Deb, A. Pratap, S. Agarwal and T. Meyarivan, A fast and elitist multiobjective genetic",
-      "evidence_snippet": "| 5.6 | 12.8 | 6.9 | 18.8 | 428 | 148 | | long | 5.56 | 41 | 59 | 286 | 859.5 | 14.3 | 104 | 13.2 | 18.8 | 2001 | 396 |  Main cases: 2,566 routes, 610 supported ("
+      "evidence_snippet": "| 5.6 | 12.8 | 6.9 | 18.8 | 428 | 148 | | long | 5.56 | 41 | 59 | 286 | 859.5 | 14.3 | 104 | 13.2 | 18.8 | 2001 | 389 |  Main cases: 2,566 routes, 603 supported ("
     },
     {
       "claim": "Comput.} \\textbf{6} (2002) 182--197.",
@@ -362,14 +376,14 @@
       "value": "57",
       "section": "Data Availability Statement",
       "context": "bitem{mandow} L. Mandow and J.L. P\\'erez de la Cruz, Multiobjective A* search with consistent heuristics. \\emph{J. ACM} \\textbf{57} (2010) 1--25.  \\bibitem{mdlc23} P. Maristany de las Casas, L. Kraus, A. Sede\\ no-Noda and R. Bornd\\\"orfer, Targeted mul",
-      "evidence_snippet": "1.5 one at a time, 72 cases x 4 presets: pick unchanged 84.5 %; population x0.5 57.6 %, restricted x0.5 61.5 %. Energy vs DJI M100 flights (186 flights, 558 legs,"
+      "evidence_snippet": "er all 11; obstacle, gust and weather are zero on every route); population x0.5 57.6 %, restricted x0.5 61.5 %. Energy vs DJI M100 flights (186 flights, 558 legs,"
     },
     {
       "claim": "\\emph{Networks} \\textbf{82} (2023) 277--298.",
       "value": "82",
       "section": "Data Availability Statement",
       "context": "las Casas, L. Kraus, A. Sede\\ no-Noda and R. Bornd\\\"orfer, Targeted multiobjective Dijkstra algorithm. \\emph{Networks} \\textbf{82} (2023) 277--298.  \\bibitem{mdlc21} P. Maristany de las Casas, A. Sede\\ no-Noda and R. Bornd\\\"orfer, An improved multiob",
-      "evidence_snippet": "irection 15 | 86.9 | 0.0086 | 96.4 | 0.0020 | 99.8 | 0.00001 | | direction 45 | 82.4 | 0.0080 | 86.5 | 0.0102 | 99.7 | 0.00001 | | direction 90 | 74.0 | 0.0178 |"
+      "evidence_snippet": "-|---|---| | A Thiruvanmiyur | 891 | 6686 | 30977 | 0.344 | 3 | 32 | 71 | 277 | 82 | 0.015 | | B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 | 254 | 95 |"
     },
     {
       "claim": "Optim.} \\textbf{41} (2010) 853--862.",
@@ -411,7 +425,7 @@
       "value": "95",
       "section": "Data Availability Statement",
       "context": "glieri and A. Rizzo, A risk-aware path planning strategy for UAVs in urban environments. \\emph{J. Intell. Robot. Syst.} \\textbf{95} (2019) 629--643.  \\bibitem{pulido} F.-J. Pulido, L. Mandow and J.-L. P\\'erez-de-la-Cruz, Dimensionality reduction in mu",
-      "evidence_snippet": "e from Velachery, calm, long.  100 m lattice: front 13 to 997; EMOA* 0.029 to 1.95 s, LTMOA* to 5.71 s. Front 200 -> 100 m: Guindy long 254 -> 997, Sholinganallur"
+      "evidence_snippet": "| 82 | 0.015 | | B T. Nagar | 889 | 6632 | 73029 | 0.362 | 10 | 28 | 42 | 254 | 95 | 0.011 | | C Guindy | 781 | 5568 | 75540 | 0.386 | 3 | 8 | 286 | 780 | 119 | 0"
     },
     {
       "claim": "Res.} \\textbf{64} (2015) 60--70.",
@@ -487,36 +501,36 @@
       "claim": "Swarm times are for one run.}   \\small  {@{}lrrrrrrrrr@{}} \\toprule & Distance & \\multicolumn{3}{c}{Front size} & & \\multicolumn{2}{c}{EMOA* (ms)} & Path & MOPSO-\\\\ \\cmidrule(lr){3-5}\\cmidrule(lr){7-8} Band & (km) & min & median & max & Supported & median & max & MOPSO (s) & CD (s)\\\\ \\midrule Short ",
       "value": "18.4",
       "section": "Results",
-      "context": "& max & Supported & median & max & MOPSO (s) & CD (s)\\\\ \\midrule Short & 1.6 & 2 & 6.5 & 33 & 48 % & 4.1 & 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 20 % & 14.3 & 104 & 13.2 & 1",
+      "context": "& max & Supported & median & max & MOPSO (s) & CD (s)\\\\ \\midrule Short & 1.6 & 2 & 6.5 & 33 & 48 % & 4.1 & 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 19 % & 14.3 & 104 & 13.2 & 1",
       "evidence_snippet": "---|---|---|---|---|---| | short | 1.59 | 2 | 6.5 | 33 | 40 | 4.1 | 6.7 | 3.2 | 18.4 | 137 | 66 | | medium | 3.69 | 8 | 23 | 43 | 186.5 | 5.6 | 12.8 | 6.9 | 18.8 |"
     },
     {
       "claim": "Swarm times are for one run.}   \\small  {@{}lrrrrrrrrr@{}} \\toprule & Distance & \\multicolumn{3}{c}{Front size} & & \\multicolumn{2}{c}{EMOA* (ms)} & Path & MOPSO-\\\\ \\cmidrule(lr){3-5}\\cmidrule(lr){7-8} Band & (km) & min & median & max & Supported & median & max & MOPSO (s) & CD (s)\\\\ \\midrule Short ",
       "value": "12.8",
       "section": "Results",
-      "context": "D (s)\\\\ \\midrule Short & 1.6 & 2 & 6.5 & 33 & 48 % & 4.1 & 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 20 % & 14.3 & 104 & 13.2 & 18.8\\\\ \\bottomrule      All four exact methods are",
+      "context": "D (s)\\\\ \\midrule Short & 1.6 & 2 & 6.5 & 33 & 48 % & 4.1 & 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 19 % & 14.3 & 104 & 13.2 & 18.8\\\\ \\bottomrule      All four exact methods are",
       "evidence_snippet": "00, 200 iterations, 1,620 runs each on main cases. - Intel i7-14650HX, Python 3.12.8, networkx 3.5, numpy 1.26.4, pymoo 0.6.2. - Battery check not used in compariso"
     },
     {
       "claim": "Swarm times are for one run.}   \\small  {@{}lrrrrrrrrr@{}} \\toprule & Distance & \\multicolumn{3}{c}{Front size} & & \\multicolumn{2}{c}{EMOA* (ms)} & Path & MOPSO-\\\\ \\cmidrule(lr){3-5}\\cmidrule(lr){7-8} Band & (km) & min & median & max & Supported & median & max & MOPSO (s) & CD (s)\\\\ \\midrule Short ",
       "value": "18.8",
       "section": "Results",
-      "context": "ule Short & 1.6 & 2 & 6.5 & 33 & 48 % & 4.1 & 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 20 % & 14.3 & 104 & 13.2 & 18.8\\\\ \\bottomrule      All four exact methods are fast here (T",
+      "context": "ule Short & 1.6 & 2 & 6.5 & 33 & 48 % & 4.1 & 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 19 % & 14.3 & 104 & 13.2 & 18.8\\\\ \\bottomrule      All four exact methods are fast here (T",
       "evidence_snippet": "| 18.4 | 137 | 66 | | medium | 3.69 | 8 | 23 | 43 | 186.5 | 5.6 | 12.8 | 6.9 | 18.8 | 428 | 148 | | long | 5.56 | 41 | 59 | 286 | 859.5 | 14.3 | 104 | 13.2 | 18.8"
     },
     {
       "claim": "Swarm times are for one run.}   \\small  {@{}lrrrrrrrrr@{}} \\toprule & Distance & \\multicolumn{3}{c}{Front size} & & \\multicolumn{2}{c}{EMOA* (ms)} & Path & MOPSO-\\\\ \\cmidrule(lr){3-5}\\cmidrule(lr){7-8} Band & (km) & min & median & max & Supported & median & max & MOPSO (s) & CD (s)\\\\ \\midrule Short ",
       "value": "14.3",
       "section": "Results",
-      "context": "& 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 20 % & 14.3 & 104 & 13.2 & 18.8\\\\ \\bottomrule      All four exact methods are fast here (Table  ). EMOA* and LTMOA* have the lowest m",
-      "evidence_snippet": "| 5.6 | 12.8 | 6.9 | 18.8 | 428 | 148 | | long | 5.56 | 41 | 59 | 286 | 859.5 | 14.3 | 104 | 13.2 | 18.8 | 2001 | 396 |  Main cases: 2,566 routes, 610 supported (23"
+      "context": "& 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 19 % & 14.3 & 104 & 13.2 & 18.8\\\\ \\bottomrule      All four exact methods are fast here (Table  ). EMOA* and LTMOA* have the lowest m",
+      "evidence_snippet": "| 5.6 | 12.8 | 6.9 | 18.8 | 428 | 148 | | long | 5.56 | 41 | 59 | 286 | 859.5 | 14.3 | 104 | 13.2 | 18.8 | 2001 | 389 |  Main cases: 2,566 routes, 603 supported (23"
     },
     {
       "claim": "Swarm times are for one run.}   \\small  {@{}lrrrrrrrrr@{}} \\toprule & Distance & \\multicolumn{3}{c}{Front size} & & \\multicolumn{2}{c}{EMOA* (ms)} & Path & MOPSO-\\\\ \\cmidrule(lr){3-5}\\cmidrule(lr){7-8} Band & (km) & min & median & max & Supported & median & max & MOPSO (s) & CD (s)\\\\ \\midrule Short ",
       "value": "13.2",
       "section": "Results",
-      "context": "& 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 20 % & 14.3 & 104 & 13.2 & 18.8\\\\ \\bottomrule      All four exact methods are fast here (Table  ). EMOA* and LTMOA* have the lowest median times,",
-      "evidence_snippet": "| 6.9 | 18.8 | 428 | 148 | | long | 5.56 | 41 | 59 | 286 | 859.5 | 14.3 | 104 | 13.2 | 18.8 | 2001 | 396 |  Main cases: 2,566 routes, 610 supported (23.8 %), front"
+      "context": "& 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 19 % & 14.3 & 104 & 13.2 & 18.8\\\\ \\bottomrule      All four exact methods are fast here (Table  ). EMOA* and LTMOA* have the lowest median times,",
+      "evidence_snippet": "| 6.9 | 18.8 | 428 | 148 | | long | 5.56 | 41 | 59 | 286 | 859.5 | 14.3 | 104 | 13.2 | 18.8 | 2001 | 389 |  Main cases: 2,566 routes, 603 supported (23.5 %, exact a"
     },
     {
       "claim": "[t] \\caption{Run time in seconds over the 54 main cases.}   \\small  {@{}lrrr@{}} \\toprule Method & median & mean & max\\\\ \\midrule NAMOA* & 0.013 & 0.085 & 0.88\\\\ EMOA* & 0.006 & 0.016 & 0.10\\\\ LTMOA* & 0.006 & 0.020 & 0.16\\\\ T-MDA & 0.007 & 0.037 & 0.36\\\\ \\midrule Path MOPSO, one run & 6.9 & 7.9 & 1",
@@ -704,84 +718,84 @@
       "claim": "Last rows: fresh heuristic fronts from Table  .}   \\small  {@{}lrrrrrr@{}} \\toprule & \\multicolumn{2}{c}{Old} & \\multicolumn{2}{c}{New costs} & \\multicolumn{2}{c}{New costs, ranges}\\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\mi",
       "value": "88.2",
       "section": "Results",
-      "context": "){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\midrule  -10  km/h & 60.7 & 0.0142 & 78.8 & 0.0131 & 88.2 & 0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0004 &",
+      "context": "){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\midrule  -10  km/h & 60.7 & 0.0142 & 78.8 & 0.0131 & 88.2 & 0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0003 &",
       "evidence_snippet": "s | |---|---|---|---|---|---|---| | speed -10 | 60.7 | 0.0142 | 78.8 | 0.0131 | 88.2 | 0.0003 | | speed -5 | 84.0 | 0.0029 | 96.7 | 0.0025 | 99.5 | 0.00002 | | spee"
     },
     {
       "claim": "Last rows: fresh heuristic fronts from Table  .}   \\small  {@{}lrrrrrr@{}} \\toprule & \\multicolumn{2}{c}{Old} & \\multicolumn{2}{c}{New costs} & \\multicolumn{2}{c}{New costs, ranges}\\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\mi",
       "value": "84.0",
       "section": "Results",
-      "context": "& loss & same & loss & same & loss\\\\ \\midrule  -10  km/h & 60.7 & 0.0142 & 78.8 & 0.0131 & 88.2 & 0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0004 & 99.6 &  <10^{-4} \\\\  +2.5  k",
+      "context": "& loss & same & loss & same & loss\\\\ \\midrule  -10  km/h & 60.7 & 0.0142 & 78.8 & 0.0131 & 88.2 & 0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0003 & 99.6 &  <10^{-4} \\\\  +2.5  k",
       "evidence_snippet": "---| | speed -10 | 60.7 | 0.0142 | 78.8 | 0.0131 | 88.2 | 0.0003 | | speed -5 | 84.0 | 0.0029 | 96.7 | 0.0025 | 99.5 | 0.00002 | | speed -2.5 | 92.5 | 0.0005 | 97.9"
     },
     {
       "claim": "Last rows: fresh heuristic fronts from Table  .}   \\small  {@{}lrrrrrr@{}} \\toprule & \\multicolumn{2}{c}{Old} & \\multicolumn{2}{c}{New costs} & \\multicolumn{2}{c}{New costs, ranges}\\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\mi",
       "value": "96.7",
       "section": "Results",
-      "context": "loss & same & loss\\\\ \\midrule  -10  km/h & 60.7 & 0.0142 & 78.8 & 0.0131 & 88.2 & 0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0004 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0",
-      "evidence_snippet": "| 60.7 | 0.0142 | 78.8 | 0.0131 | 88.2 | 0.0003 | | speed -5 | 84.0 | 0.0029 | 96.7 | 0.0025 | 99.5 | 0.00002 | | speed -2.5 | 92.5 | 0.0005 | 97.9 | 0.0004 | 99.6"
+      "context": "loss & same & loss\\\\ \\midrule  -10  km/h & 60.7 & 0.0142 & 78.8 & 0.0131 & 88.2 & 0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0003 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0",
+      "evidence_snippet": "| 60.7 | 0.0142 | 78.8 | 0.0131 | 88.2 | 0.0003 | | speed -5 | 84.0 | 0.0029 | 96.7 | 0.0025 | 99.5 | 0.00002 | | speed -2.5 | 92.5 | 0.0005 | 97.9 | 0.0003 | 99.6"
     },
     {
       "claim": "Last rows: fresh heuristic fronts from Table  .}   \\small  {@{}lrrrrrr@{}} \\toprule & \\multicolumn{2}{c}{Old} & \\multicolumn{2}{c}{New costs} & \\multicolumn{2}{c}{New costs, ranges}\\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\mi",
       "value": "99.5",
       "section": "Results",
-      "context": "oss\\\\ \\midrule  -10  km/h & 60.7 & 0.0142 & 78.8 & 0.0131 & 88.2 & 0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0004 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0",
-      "evidence_snippet": "| 78.8 | 0.0131 | 88.2 | 0.0003 | | speed -5 | 84.0 | 0.0029 | 96.7 | 0.0025 | 99.5 | 0.00002 | | speed -2.5 | 92.5 | 0.0005 | 97.9 | 0.0004 | 99.6 | 0.00001 | | s"
+      "context": "oss\\\\ \\midrule  -10  km/h & 60.7 & 0.0142 & 78.8 & 0.0131 & 88.2 & 0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0003 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0",
+      "evidence_snippet": "| 78.8 | 0.0131 | 88.2 | 0.0003 | | speed -5 | 84.0 | 0.0029 | 96.7 | 0.0025 | 99.5 | 0.00002 | | speed -2.5 | 92.5 | 0.0005 | 97.9 | 0.0003 | 99.6 | 0.00001 | | s"
     },
     {
       "claim": "Last rows: fresh heuristic fronts from Table  .}   \\small  {@{}lrrrrrr@{}} \\toprule & \\multicolumn{2}{c}{Old} & \\multicolumn{2}{c}{New costs} & \\multicolumn{2}{c}{New costs, ranges}\\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\mi",
       "value": "92.5",
       "section": "Results",
-      "context": "0.0142 & 78.8 & 0.0131 & 88.2 & 0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0004 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/",
-      "evidence_snippet": "| | speed -5 | 84.0 | 0.0029 | 96.7 | 0.0025 | 99.5 | 0.00002 | | speed -2.5 | 92.5 | 0.0005 | 97.9 | 0.0004 | 99.6 | 0.00001 | | speed +2.5 | 88.1 | 0.0031 | 90.9"
+      "context": "0.0142 & 78.8 & 0.0131 & 88.2 & 0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0003 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/",
+      "evidence_snippet": "| | speed -5 | 84.0 | 0.0029 | 96.7 | 0.0025 | 99.5 | 0.00002 | | speed -2.5 | 92.5 | 0.0005 | 97.9 | 0.0003 | 99.6 | 0.00001 | | speed +2.5 | 88.1 | 0.0031 | 90.9"
     },
     {
       "claim": "Last rows: fresh heuristic fronts from Table  .}   \\small  {@{}lrrrrrr@{}} \\toprule & \\multicolumn{2}{c}{Old} & \\multicolumn{2}{c}{New costs} & \\multicolumn{2}{c}{New costs, ranges}\\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\mi",
       "value": "97.9",
       "section": "Results",
-      "context": "0.0131 & 88.2 & 0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0004 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.003",
-      "evidence_snippet": "84.0 | 0.0029 | 96.7 | 0.0025 | 99.5 | 0.00002 | | speed -2.5 | 92.5 | 0.0005 | 97.9 | 0.0004 | 99.6 | 0.00001 | | speed +2.5 | 88.1 | 0.0031 | 90.9 | 0.0033 | 99.4"
+      "context": "0.0131 & 88.2 & 0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0003 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.003",
+      "evidence_snippet": "84.0 | 0.0029 | 96.7 | 0.0025 | 99.5 | 0.00002 | | speed -2.5 | 92.5 | 0.0005 | 97.9 | 0.0003 | 99.6 | 0.00001 | | speed +2.5 | 88.1 | 0.0031 | 90.9 | 0.0033 | 99.4"
     },
     {
       "claim": "Last rows: fresh heuristic fronts from Table  .}   \\small  {@{}lrrrrrr@{}} \\toprule & \\multicolumn{2}{c}{Old} & \\multicolumn{2}{c}{New costs} & \\multicolumn{2}{c}{New costs, ranges}\\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\mi",
       "value": "99.6",
       "section": "Results",
-      "context": "0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0004 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.0033 & 91.1 & 0.003",
-      "evidence_snippet": "96.7 | 0.0025 | 99.5 | 0.00002 | | speed -2.5 | 92.5 | 0.0005 | 97.9 | 0.0004 | 99.6 | 0.00001 | | speed +2.5 | 88.1 | 0.0031 | 90.9 | 0.0033 | 99.4 | 0.00001 | | s"
+      "context": "0.0003\\\\  -5  km/h & 84.0 & 0.0029 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0003 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.0033 & 91.1 & 0.003",
+      "evidence_snippet": "96.7 | 0.0025 | 99.5 | 0.00002 | | speed -2.5 | 92.5 | 0.0005 | 97.9 | 0.0003 | 99.6 | 0.00001 | | speed +2.5 | 88.1 | 0.0031 | 90.9 | 0.0033 | 99.4 | 0.00001 | | s"
     },
     {
       "claim": "Last rows: fresh heuristic fronts from Table  .}   \\small  {@{}lrrrrrr@{}} \\toprule & \\multicolumn{2}{c}{Old} & \\multicolumn{2}{c}{New costs} & \\multicolumn{2}{c}{New costs, ranges}\\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\mi",
       "value": "88.1",
       "section": "Results",
-      "context": "9 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0004 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.0033 & 91.1 & 0.0033 & 99.4 & 0.0001\\\\  +10  km/h & 7",
-      "evidence_snippet": "| speed -2.5 | 92.5 | 0.0005 | 97.9 | 0.0004 | 99.6 | 0.00001 | | speed +2.5 | 88.1 | 0.0031 | 90.9 | 0.0033 | 99.4 | 0.00001 | | speed +5 | 77.1 | 0.0033 | 91.1 |"
+      "context": "9 & 96.7 & 0.0025 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0003 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.0033 & 91.1 & 0.0033 & 99.4 & 0.0001\\\\  +10  km/h & 7",
+      "evidence_snippet": "| speed -2.5 | 92.5 | 0.0005 | 97.9 | 0.0003 | 99.6 | 0.00001 | | speed +2.5 | 88.1 | 0.0031 | 90.9 | 0.0033 | 99.4 | 0.00001 | | speed +5 | 77.1 | 0.0033 | 91.1 |"
     },
     {
       "claim": "Last rows: fresh heuristic fronts from Table  .}   \\small  {@{}lrrrrrr@{}} \\toprule & \\multicolumn{2}{c}{Old} & \\multicolumn{2}{c}{New costs} & \\multicolumn{2}{c}{New costs, ranges}\\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\mi",
       "value": "90.9",
       "section": "Results",
-      "context": "5 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0004 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.0033 & 91.1 & 0.0033 & 99.4 & 0.0001\\\\  +10  km/h & 71.7 & 0.0045 & 8",
-      "evidence_snippet": "92.5 | 0.0005 | 97.9 | 0.0004 | 99.6 | 0.00001 | | speed +2.5 | 88.1 | 0.0031 | 90.9 | 0.0033 | 99.4 | 0.00001 | | speed +5 | 77.1 | 0.0033 | 91.1 | 0.0033 | 99.4 |"
+      "context": "5 & 99.5 &  <10^{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0003 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.0033 & 91.1 & 0.0033 & 99.4 & 0.0001\\\\  +10  km/h & 71.7 & 0.0045 & 8",
+      "evidence_snippet": "92.5 | 0.0005 | 97.9 | 0.0003 | 99.6 | 0.00001 | | speed +2.5 | 88.1 | 0.0031 | 90.9 | 0.0033 | 99.4 | 0.00001 | | speed +5 | 77.1 | 0.0033 | 91.1 | 0.0033 | 99.4 |"
     },
     {
       "claim": "Last rows: fresh heuristic fronts from Table  .}   \\small  {@{}lrrrrrr@{}} \\toprule & \\multicolumn{2}{c}{Old} & \\multicolumn{2}{c}{New costs} & \\multicolumn{2}{c}{New costs, ranges}\\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\mi",
       "value": "99.4",
       "section": "Results",
-      "context": "{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0004 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.0033 & 91.1 & 0.0033 & 99.4 & 0.0001\\\\  +10  km/h & 71.7 & 0.0045 & 89.8 & 0.0033 & 9",
-      "evidence_snippet": "97.9 | 0.0004 | 99.6 | 0.00001 | | speed +2.5 | 88.1 | 0.0031 | 90.9 | 0.0033 | 99.4 | 0.00001 | | speed +5 | 77.1 | 0.0033 | 91.1 | 0.0033 | 99.4 | 0.0001 | | spee"
+      "context": "{-4} \\\\  -2.5  km/h & 92.5 & 0.0005 & 97.9 & 0.0003 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.0033 & 91.1 & 0.0033 & 99.4 & 0.0001\\\\  +10  km/h & 71.7 & 0.0045 & 89.8 & 0.0033 & 9",
+      "evidence_snippet": "97.9 | 0.0003 | 99.6 | 0.00001 | | speed +2.5 | 88.1 | 0.0031 | 90.9 | 0.0033 | 99.4 | 0.00001 | | speed +5 | 77.1 | 0.0033 | 91.1 | 0.0033 | 99.4 | 0.0001 | | spee"
     },
     {
       "claim": "Last rows: fresh heuristic fronts from Table  .}   \\small  {@{}lrrrrrr@{}} \\toprule & \\multicolumn{2}{c}{Old} & \\multicolumn{2}{c}{New costs} & \\multicolumn{2}{c}{New costs, ranges}\\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\mi",
       "value": "77.1",
       "section": "Results",
-      "context": "005 & 97.9 & 0.0004 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.0033 & 91.1 & 0.0033 & 99.4 & 0.0001\\\\  +10  km/h & 71.7 & 0.0045 & 89.8 & 0.0033 & 99.2 & 0.0001\\\\  15^\\circ  & 86.9",
+      "context": "005 & 97.9 & 0.0003 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.0033 & 91.1 & 0.0033 & 99.4 & 0.0001\\\\  +10  km/h & 71.7 & 0.0045 & 89.8 & 0.0033 & 99.2 & 0.0001\\\\  15^\\circ  & 86.9",
       "evidence_snippet": "| | speed +2.5 | 88.1 | 0.0031 | 90.9 | 0.0033 | 99.4 | 0.00001 | | speed +5 | 77.1 | 0.0033 | 91.1 | 0.0033 | 99.4 | 0.0001 | | speed +10 | 71.7 | 0.0045 | 89.8 |"
     },
     {
       "claim": "Last rows: fresh heuristic fronts from Table  .}   \\small  {@{}lrrrrrr@{}} \\toprule & \\multicolumn{2}{c}{Old} & \\multicolumn{2}{c}{New costs} & \\multicolumn{2}{c}{New costs, ranges}\\\\ \\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(l){6-7} Change of wind & same & loss & same & loss & same & loss\\\\ \\mi",
       "value": "91.1",
       "section": "Results",
-      "context": "004 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.0033 & 91.1 & 0.0033 & 99.4 & 0.0001\\\\  +10  km/h & 71.7 & 0.0045 & 89.8 & 0.0033 & 99.2 & 0.0001\\\\  15^\\circ  & 86.9 & 0.0086 & 96.4",
+      "context": "003 & 99.6 &  <10^{-4} \\\\  +2.5  km/h & 88.1 & 0.0031 & 90.9 & 0.0033 & 99.4 &  <10^{-4} \\\\  +5  km/h & 77.1 & 0.0033 & 91.1 & 0.0033 & 99.4 & 0.0001\\\\  +10  km/h & 71.7 & 0.0045 & 89.8 & 0.0033 & 99.2 & 0.0001\\\\  15^\\circ  & 86.9 & 0.0086 & 96.4",
       "evidence_snippet": "| 88.1 | 0.0031 | 90.9 | 0.0033 | 99.4 | 0.00001 | | speed +5 | 77.1 | 0.0033 | 91.1 | 0.0033 | 99.4 | 0.0001 | | speed +10 | 71.7 | 0.0045 | 89.8 | 0.0033 | 99.2 |"
     },
     {
@@ -936,31 +950,31 @@
       "claim": "The fragile parcel gets a route that is 6.4 % longer and has 17 % less exposure.",
       "value": "6.4",
       "section": "Results",
-      "context": "pass. The emergency parcel gets the shortest route, 8.80 km with exposure 13.5. The fragile parcel gets a route that is 6.4 % longer and has 17 % less exposure. The mixed parcel lies between them.   [t] \\includegraphics[width=.97\\textwidth]{rout"
+      "context": "ergency parcel gets practically the shortest route, 8.80 km with exposure 13.5. The fragile parcel gets a route that is 6.4 % longer and has 17 % less exposure. The mixed parcel lies between them.   [t] \\includegraphics[width=.97\\textwidth]{rout"
     },
     {
       "claim": "Swarm times are for one run.}   \\small  {@{}lrrrrrrrrr@{}} \\toprule & Distance & \\multicolumn{3}{c}{Front size} & & \\multicolumn{2}{c}{EMOA* (ms)} & Path & MOPSO-\\\\ \\cmidrule(lr){3-5}\\cmidrule(lr){7-8} Band & (km) & min & median & max & Supported & median & max & MOPSO (s) & CD (s)\\\\ \\midrule Short ",
       "value": "48",
       "section": "Results",
-      "context": "and & (km) & min & median & max & Supported & median & max & MOPSO (s) & CD (s)\\\\ \\midrule Short & 1.6 & 2 & 6.5 & 33 & 48 % & 4.1 & 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 2"
+      "context": "and & (km) & min & median & max & Supported & median & max & MOPSO (s) & CD (s)\\\\ \\midrule Short & 1.6 & 2 & 6.5 & 33 & 48 % & 4.1 & 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 1"
     },
     {
       "claim": "Swarm times are for one run.}   \\small  {@{}lrrrrrrrrr@{}} \\toprule & Distance & \\multicolumn{3}{c}{Front size} & & \\multicolumn{2}{c}{EMOA* (ms)} & Path & MOPSO-\\\\ \\cmidrule(lr){3-5}\\cmidrule(lr){7-8} Band & (km) & min & median & max & Supported & median & max & MOPSO (s) & CD (s)\\\\ \\midrule Short ",
       "value": "35",
       "section": "Results",
-      "context": "MOPSO (s) & CD (s)\\\\ \\midrule Short & 1.6 & 2 & 6.5 & 33 & 48 % & 4.1 & 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 20 % & 14.3 & 104 & 13.2 & 18.8\\\\ \\bottomrule      All four ex"
+      "context": "MOPSO (s) & CD (s)\\\\ \\midrule Short & 1.6 & 2 & 6.5 & 33 & 48 % & 4.1 & 6.7 & 3.2 & 18.4\\\\ Medium & 3.7 & 8 & 23 & 43 & 35 % & 5.6 & 12.8 & 6.9 & 18.8\\\\ Long & 5.6 & 41 & 59 & 286 & 19 % & 14.3 & 104 & 13.2 & 18.8\\\\ \\bottomrule      All four ex"
     },
     {
-      "claim": "The fragile parcel accepts 0.9 % more length than the minimum in the median case and stays within 2.2 % of the lowest risk.",
-      "value": "0.9",
+      "claim": "The fragile parcel accepts 0.8 % more length than the minimum in the median case and stays within 2.2 % of the lowest risk.",
+      "value": "0.8",
       "section": "Results",
-      "context": "distinct routes in 12 cases, three in 21 and four in 7. Table   shows what each parcel pays. The fragile parcel accepts 0.9 % more length than the minimum in the median case and stays within 2.2 % of the lowest risk. The emergency parcel gets a"
+      "context": "distinct routes in 12 cases, three in 21 and four in 7. Table   shows what each parcel pays. The fragile parcel accepts 0.8 % more length than the minimum in the median case and stays within 2.2 % of the lowest risk. The emergency parcel gets a"
     },
     {
-      "claim": "The fragile parcel accepts 0.9 % more length than the minimum in the median case and stays within 2.2 % of the lowest risk.",
+      "claim": "The fragile parcel accepts 0.8 % more length than the minimum in the median case and stays within 2.2 % of the lowest risk.",
       "value": "2.2",
       "section": "Results",
-      "context": "hat each parcel pays. The fragile parcel accepts 0.9 % more length than the minimum in the median case and stays within 2.2 % of the lowest risk. The emergency parcel gets a route within 0.02 % of the shortest in every case and accepts 11 % more"
+      "context": "hat each parcel pays. The fragile parcel accepts 0.8 % more length than the minimum in the median case and stays within 2.2 % of the lowest risk. The emergency parcel gets a route within 0.02 % of the shortest in every case and accepts 11 % more"
     },
     {
       "claim": "The emergency parcel gets a route within 0.02 % of the shortest in every case and accepts 11 % more risk.",
@@ -973,12 +987,6 @@
       "value": "65",
       "section": "Results",
       "context": "multipliers the choice stays the same in 87 % of the settings. Halving or raising one multiplier by half keeps between 65 % and 87 %, and fragility is the most sensitive. The monotone response does not depend on the multipliers, but the route"
-    },
-    {
-      "claim": "Halving the coefficient for population (58 %) or for restricted zones (62 %) changes most.",
-      "value": "62",
-      "section": "Results",
-      "context": "ls stayed the same in 84.5 % of the comparisons. Halving the coefficient for population (58 %) or for restricted zones (62 %) changes most. These two deserve calibration first.  \\emph{Energy.} We compared \\eqref{eq:energy} and \\eqref{eq:batt} w"
     },
     {
       "claim": "Res.} \\textbf{151} (2003) 119--139.",
@@ -1031,9 +1039,9 @@
   ],
   "uncertain": [],
   "summary": {
-    "total": 149,
-    "supported": 132,
-    "unsupported": 17,
+    "total": 150,
+    "supported": 134,
+    "unsupported": 16,
     "uncertain": 0
   }
 }

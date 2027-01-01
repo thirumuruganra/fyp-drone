@@ -409,8 +409,8 @@ the number of supported routes among them, and ``time'' the longest EMOA* run.}
 \cmidrule(lr){6-7}
 Area & Centre (N, E) & Nodes & Arcs & Risk & median & max & Routes & Supp. & Time (s)\\
 \midrule
-A Thiruvanmiyur, coast & 12.983, 80.259 & 891 & 6,686 & 0.34 & 32 & 71 & 277 & 87 & 0.015\\
-B T.~Nagar, commercial & 13.042, 80.234 & 889 & 6,632 & 0.36 & 28 & 42 & 254 & 97 & 0.011\\
+A Thiruvanmiyur, coast & 12.983, 80.259 & 891 & 6,686 & 0.34 & 32 & 71 & 277 & 82 & 0.015\\
+B T.~Nagar, commercial & 13.042, 80.234 & 889 & 6,632 & 0.36 & 28 & 42 & 254 & 95 & 0.011\\
 C Guindy, park & 13.012, 80.205 & 781 & 5,568 & 0.39 & 8 & 286 & 780 & 119 & 0.103\\
 D Anna Nagar, housing & 13.085, 80.210 & 890 & 6,646 & 0.28 & 12 & 60 & 229 & 76 & 0.016\\
 E Velachery, wetland & 12.972, 80.218 & 804 & 5,900 & 0.30 & 18 & 67 & 236 & 73 & 0.014\\
@@ -462,7 +462,7 @@ nodes. Right: the front in the plane of length and risk exposure. Energy, the th
 
 \subsection{Size and cost of the exact front}\label{sec:size}
 Over the 54 main cases the front has between 2 and 286 routes, with a median of 28 (quartiles 8.5 and 49). Table~\ref{tab:bands} shows how size and effort grow with distance. Of the 2,566 routes in total,
-610 (24\,\%) are supported. The trade-off in length and energy is modest: the largest value on the front exceeds the smallest by 9\,\% in the median case for both. For risk the median is 26\,\%, and the
+603 (23\,\%) are supported. The trade-off in length and energy is modest: the largest value on the front exceeds the smallest by 9\,\% in the median case for both. For risk the median is 26\,\%, and the
 largest value over all cases is 209\,\%. Most of what can be gained by choosing among efficient routes is therefore gained in risk.
 
 \begin{table}[t]
@@ -477,7 +477,7 @@ Band & (km) & min & median & max & Supported & median & max & MOPSO (s) & CD (s)
 \midrule
 Short & 1.6 & 2 & 6.5 & 33 & 48\,\% & 4.1 & 6.7 & 3.2 & 18.4\\
 Medium & 3.7 & 8 & 23 & 43 & 35\,\% & 5.6 & 12.8 & 6.9 & 18.8\\
-Long & 5.6 & 41 & 59 & 286 & 20\,\% & 14.3 & 104 & 13.2 & 18.8\\
+Long & 5.6 & 41 & 59 & 286 & 19\,\% & 14.3 & 104 & 13.2 & 18.8\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -543,7 +543,7 @@ MOPSO-CD & 1--10 & 18 & 96.6 & 99.7 & $<10^{-5}$ & 0.0\\
 \end{table}
 
 The choice suffers little from this. In 97.6\,\% and 97.0\,\% of all settings the chosen route is the exact one, and the mean loss is below 0.0005. Two reasons explain it. The linear rule only ever picks supported routes, and the swarms, which
-repair paths with weighted shortest paths, find 89\,\% (path MOPSO) and 90\,\% (MOPSO-CD) of those. And a missing route often has a neighbour with nearly the same cost. Count and quality of a front are thus poor predictors of the decision: the rank
+repair paths with weighted shortest paths, find 90\,\% (path MOPSO) and 91\,\% (MOPSO-CD) of those. And a missing route often has a neighbour with nearly the same cost. Count and quality of a front are thus poor predictors of the decision: the rank
 correlation between the share of routes found and the mean loss is only $-0.30$ and $-0.31$. What loss there is comes from missing routes: with the exact ranges it would fall only from 0.00026 to 0.00025 and from
 0.00043 to 0.00036.
 
@@ -639,7 +639,7 @@ TOPSIS & 187 & 2.0 & 9\\
 \end{table}
 
 Do different parcels really get different routes? For the four examples, all four routes coincide in 14 of the 54 cases, mostly on small fronts. There are two distinct routes in 12 cases, three in 21 and four in 7. Table~\ref{tab:presets} shows what each parcel
-pays. The fragile parcel accepts 0.9\,\% more length than the minimum in the median case and stays within 2.2\,\% of the lowest risk. The emergency parcel gets a route within 0.02\,\% of the shortest in every case and accepts 11\,\% more risk. Emergency and relief goods get the same route in 59\,\% of the cases, since length and energy
+pays. The fragile parcel accepts 0.8\,\% more length than the minimum in the median case and stays within 2.2\,\% of the lowest risk. The emergency parcel gets a route within 0.02\,\% of the shortest in every case and accepts 11\,\% more risk. Emergency and relief goods get the same route in 59\,\% of the cases, since length and energy
 are closely linked in this model.
 
 \begin{table}[t]
@@ -650,7 +650,7 @@ are closely linked in this model.
 \toprule
 Parcel $(F,W,U,P)$ & Length & Energy & Risk exposure\\
 \midrule
-Fragile $(5,1,1,3)$ & 0.9 (5.2) & 1.4 (5.3) & 2.2 (5.5)\\
+Fragile $(5,1,1,3)$ & 0.8 (5.2) & 1.4 (5.3) & 2.2 (5.5)\\
 Mixed $(3,2,2,3)$ & 0.0 (1.2) & 0.3 (1.4) & 8.8 (12.4)\\
 Emergency $(1,1,3,5)$ & 0.0 (0.0) & 0.1 (0.2) & 11.2 (18.6)\\
 Relief goods $(1,3,1,2)$ & 0.0 (0.1) & 0.1 (0.2) & 11.5 (18.8)\\
@@ -666,8 +666,8 @@ Finally, the payoff table gives a wrong range in 4 of the 54 cases, the worst be
 \subsection{Plausibility of the inputs}\label{sec:plaus}
 The results depend on a model, and we checked its parts where data were available.
 
-\emph{Risk coefficients.} We multiplied each coefficient by 0.5 and by 1.5, one at a time, and recomputed the fronts of all 72 cases on the 200~m lattice. The choice for the four example parcels stayed the same in 84.5\,\% of the comparisons. Halving the coefficient for population (58\,\%) or for
-restricted zones (62\,\%) changes most. These two deserve calibration first.
+\emph{Risk coefficients.} We multiplied each coefficient by 0.5 and by 1.5, one at a time, and recomputed the fronts of all 72 cases on the 200~m lattice. The choice for the four example parcels stayed the same in 78.7\,\% of the comparisons, counting only the eight coefficients whose terms are not zero in the experiments. Halving the coefficient for population (58\,\%) or for
+restricted zones (61\,\%) changes most. These two deserve calibration first.
 
 \emph{Energy.} We compared~\eqref{eq:energy} and~\eqref{eq:batt} with public flight data of a DJI Matrice~100~\cite{rodrigues}: 186 flights with 558 level legs, 56 flights held out. After scaling to this drone, the mean absolute percentage error is 2.9\,\% with our constants and
 2.4\,\% with fitted ones. The fitted mass exponent is 1.41 (95\,\% interval 1.31 to 1.51) against our 1.5. The fitted wind coefficients, 0.13 and 0.05, are about a third of ours, so the model overstates the energy effect of wind. Cruise is only 36\,\% of the energy of these

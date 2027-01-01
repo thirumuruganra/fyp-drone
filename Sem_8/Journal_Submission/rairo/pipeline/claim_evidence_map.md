@@ -1,6 +1,6 @@
 # Claim-Evidence Map
 
-149 quantitative claims extracted from the draft. 
+150 quantitative claims extracted from the draft. 
 Rows marked **needs evidence** carry a number that appears nowhere in 
 `experimental_log.md` and carries no citation — verify, attribute, or remove.
 
@@ -10,11 +10,10 @@ Rows marked **needs evidence** carry a number that appears nowhere in
 | `6.4` | Results | The fragile parcel gets a route that is 6.4 % longer and has 17 % less exposure. | — | **needs evidence** |
 | `48` | Results | Swarm times are for one run.}   \small  {@{}lrrrrrrrrr@{}} \toprule & Distance & \multicolumn{3}{c}{Front size} & & \multicolumn{2}{c}{EMOA* (ms)} & Path & MOPS | — | **needs evidence** |
 | `35` | Results | Swarm times are for one run.}   \small  {@{}lrrrrrrrrr@{}} \toprule & Distance & \multicolumn{3}{c}{Front size} & & \multicolumn{2}{c}{EMOA* (ms)} & Path & MOPS | — | **needs evidence** |
-| `0.9` | Results | The fragile parcel accepts 0.9 % more length than the minimum in the median case and stays within 2.2 % of the lowest risk. | — | **needs evidence** |
-| `2.2` | Results | The fragile parcel accepts 0.9 % more length than the minimum in the median case and stays within 2.2 % of the lowest risk. | — | **needs evidence** |
+| `0.8` | Results | The fragile parcel accepts 0.8 % more length than the minimum in the median case and stays within 2.2 % of the lowest risk. | — | **needs evidence** |
+| `2.2` | Results | The fragile parcel accepts 0.8 % more length than the minimum in the median case and stays within 2.2 % of the lowest risk. | — | **needs evidence** |
 | `0.02` | Results | The emergency parcel gets a route within 0.02 % of the shortest in every case and accepts 11 % more risk. | — | **needs evidence** |
 | `65` | Results | Halving or raising one multiplier by half keeps between 65 % and 87 %, and fragility is the most sensitive. | — | **needs evidence** |
-| `62` | Results | Halving the coefficient for population (58 %) or for restricted zones (62 %) changes most. | — | **needs evidence** |
 | `151` | Data Availability Statement | Res.} \textbf{151} (2003) 119--139. | — | **needs evidence** |
 | `314` | Data Availability Statement | Intell.} \textbf{314} (2023) 103807. | — | **needs evidence** |
 | `135` | Data Availability Statement | Res.} \textbf{135} (2021) 105424. | — | **needs evidence** |
@@ -26,41 +25,43 @@ Rows marked **needs evidence** carry a number that appears nowhere in
 | `9` | Results | The trade-off in length and energy is modest: the largest value on the front exceeds the smallest by 9 % in the median case for both. | comparisons, max gap 1.4e-11; 72 x 225 saved picks reproduced; cost error max 8. | supported |
 | `25` | Results | An exponent of 2 would raise this to 25 %. | to 6,686 arcs. OSM extract December 2026, Copernicus 30 m DEM. - 3 winds: calm,  | supported |
 | `29` | Abstract | Two swarm methods miss about 29 % of the efficient routes, yet lead to the same choice in 97 % of the settings. | --\|---\|---\|---\|---\|---\|---\| \| fragile (5,1,1,3) \| 0.85 \| 1.41 \| 2.18  | supported |
-| `97` | Abstract | Two swarm methods miss about 29 % of the efficient routes, yet lead to the same choice in 97 % of the settings. | \| 87 \| 0.015 \| \| B T. Nagar \| 889 \| 6632 \| 73029 \| 0.362 \| 10 \| 28 \|  | supported |
+| `97` | Abstract | Two swarm methods miss about 29 % of the efficient routes, yet lead to the same choice in 97 % of the settings. | MOPSO \| >100 \| 6 \| 27.2 \| 94.3 \| 0.00006 \| 0 \| \| path MOPSO \| all \| 54 | supported |
 | `17` | Results | The fragile parcel gets a route that is 6.4 % longer and has 17 % less exposure. | \| 0.155 \| \| T-MDA \| 0.0068 \| 0.0373 \| 0.361 \| \| path MOPSO run \| 6.92 \ | supported |
-| `24` | Results | Of the 2,566 routes in total, 610 (24 %) are supported. | \| MOPSO-CD \| 51-100 \| 8 \| 46.5 \| 90.8 \| 0.0022 \| 10.8 \| \| MOPSO-CD \| > | supported |
+| `23` | Results | Of the 2,566 routes in total, 603 (23 %) are supported. | 4, 6 km box, farthest pair). 18 cases on a 100 m lattice (3,112 to 3,571 nodes,  | supported |
 | `26` | Results | For risk the median is 26 %, and the largest value over all cases is 209 %. | ns each on main cases. - Intel i7-14650HX, Python 3.12.8, networkx 3.5, numpy 1. | supported |
 | `209` | Results | For risk the median is 26 %, and the largest value over all cases is 209 %. | d (max/min - 1) median 9.0 % length, 9.1 % energy, 26.4 % risk; max 46.6, 46.9,  | supported |
-| `20` | Results | Swarm times are for one run.}   \small  {@{}lrrrrrrrrr@{}} \toprule & Distance & \multicolumn{3}{c}{Front size} & & \multicolumn{2}{c}{EMOA* (ms)} & Path & MOPS | \| 1.41 \| 2.18 \| 5.15 \| 5.29 \| 5.51 \| \| mixed (3,2,2,3) \| 0.00 \| 0.28 \| | supported |
+| `19` | Results | Swarm times are for one run.}   \small  {@{}lrrrrrrrrr@{}} \toprule & Distance & \multicolumn{3}{c}{Front size} & & \multicolumn{2}{c}{EMOA* (ms)} & Path & MOPS | 0.361 \| \| path MOPSO run \| 6.92 \| 7.85 \| 17.8 \| \| MOPSO-CD run \| 18.7 \| | supported |
 | `71` | Results | In terms of routes they do less well: a run finds 71 % (path MOPSO) or 72 % (MOPSO-CD) of the efficient routes on average, and about a quarter on fronts with mo | \|---\|---\|---\|---\|---\| \| A Thiruvanmiyur \| 891 \| 6686 \| 30977 \| 0.344  | supported |
 | `72` | Results | In terms of routes they do less well: a run finds 71 % (path MOPSO) or 72 % (MOPSO-CD) of the efficient routes on average, and about a quarter on fronts with mo | of 18 long. - Checks: 4,860 scalar shortest path comparisons, max gap 1.4e-11; 7 | supported |
 | `97.6` | Results | In 97.6 % and 97.0 % of all settings the chosen route is the exact one, and the mean loss is below 0.0005. | MOPSO \| >100 \| 6 \| 27.2 \| 94.3 \| 0.00006 \| 0 \| \| path MOPSO \| all \| 54 | supported |
 | `97.0` | Results | In 97.6 % and 97.0 % of all settings the chosen route is the exact one, and the mean loss is below 0.0005. | PSO-CD \| >100 \| 6 \| 24.1 \| 94.0 \| 0.0002 \| 1.7 \| \| MOPSO-CD \| all \| 54 | supported |
-| `89` | Results | The linear rule only ever picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 89 % (path MOPSO) and 90 % (MOPSO-CD) of | 16 of 18 below 0.25 s. Front grew in 18 of 18.  Supported routes found per run:  | supported |
-| `90` | Results | The linear rule only ever picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 89 % (path MOPSO) and 90 % (MOPSO-CD) of | ). 18 cases on a 100 m lattice (3,112 to 3,571 nodes, 23,464 to 27,686 arcs). -  | supported |
+| `90` | Results | The linear rule only ever picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 90 % (path MOPSO) and 91 % (MOPSO-CD) of | ). 18 cases on a 100 m lattice (3,112 to 3,571 nodes, 23,464 to 27,686 arcs). -  | supported |
+| `91` | Results | The linear rule only ever picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 90 % (path MOPSO) and 91 % (MOPSO-CD) of | \| 11-50 \| 22 \| 73.0 \| 99.0 \| 0.00004 \| 0.2 \| \| path MOPSO \| 51-100 \| 8 | supported |
 | `4` | Results | The worst run agrees with the exact choice in 4 % (path MOPSO) and 16 % (MOPSO-CD) of the settings, and the largest single loss is 0.065 and 0.078. | : calm, 25 km/h from 225 deg, 25 km/h from 45 deg. 3 distance bands: 1.5-2.5, 3- | supported |
 | `16` | Results | The worst run agrees with the exact choice in 4 % (path MOPSO) and 16 % (MOPSO-CD) of the settings, and the largest single loss is 0.065 and 0.078. | hiruvanmiyur long 42 -> 229, Anna Nagar long 58 -> 164, T. Nagar long 42 -> 55.  | supported |
-| `61` | Results | With the old front, a change of 10 km/h leaves the right choice in 61 % (weaker wind) and 72 % (stronger wind) of the settings, with mean losses of 0.014 and 0. | ses x 4 presets: pick unchanged 84.5 %; population x0.5 57.6 %, restricted x0.5  | supported |
+| `61` | Results | With the old front, a change of 10 km/h leaves the right choice in 61 % (weaker wind) and 72 % (stronger wind) of the settings, with mean losses of 0.014 and 0. | t and weather are zero on every route); population x0.5 57.6 %, restricted x0.5  | supported |
 | `72` | Results | With the old front, a change of 10 km/h leaves the right choice in 61 % (weaker wind) and 72 % (stronger wind) of the settings, with mean losses of 0.014 and 0. | of 18 long. - Checks: 4,860 scalar shortest path comparisons, max gap 1.4e-11; 7 | supported |
-| `82` | Results | A turn of  45^\circ  leaves 82 % and costs 0.008. | irection 15 \| 86.9 \| 0.0086 \| 96.4 \| 0.0020 \| 99.8 \| 0.00001 \| \| directi | supported |
+| `82` | Results | A turn of  45^\circ  leaves 82 % and costs 0.008. | -\|---\|---\| \| A Thiruvanmiyur \| 891 \| 6686 \| 30977 \| 0.344 \| 3 \| 32 \|  | supported |
 | `36` | Results | Between calm air and 25 km/h, the old front gives the right choice in 36 % of the settings, and even with new ranges a mean loss of 0.002 remains, now because r | ction 90 \| 74.0 \| 0.0178 \| 77.0 \| 0.0161 \| 99.7 \| 0.00002 \| \| calm to 25 | supported |
 | `99` | Results | Between the two opposite directions of the main cases almost nothing changes (99 % and 0.0001 with the old front). | loss > 0.01 % \| \|---\|---\|---\|---\|---\|---\|---\| \| path MOPSO \| 1-10 \|  | supported |
 | `11` | Results | The emergency parcel gets a route within 0.02 % of the shortest in every case and accepts 11 % more risk. | 1.0 kg infeasible in 18 of 18 long cases and 4 of 18   medium cases; 0.5 kg in 1 | supported |
 | `59` | Results | Emergency and relief goods get the same route in 59 % of the cases, since length and energy are closely linked in this model. | tes \| supported \| \|---\|---\|---\|---\|---\|---\|---\|---\|---\|---\|---\|--- | supported |
-| `87` | Results | With equal multipliers the choice stays the same in 87 % of the settings. | -\|---\|---\| \| A Thiruvanmiyur \| 891 \| 6686 \| 30977 \| 0.344 \| 3 \| 32 \|  | supported |
-| `87` | Results | Halving or raising one multiplier by half keeps between 65 % and 87 %, and fragility is the most sensitive. | -\|---\|---\| \| A Thiruvanmiyur \| 891 \| 6686 \| 30977 \| 0.344 \| 3 \| 32 \|  | supported |
+| `87` | Results | With equal multipliers the choice stays the same in 87 % of the settings. | mallest ratio 0.88; picks same 99.9 %. Multipliers, same pick as (3,2,2): equal  | supported |
+| `87` | Results | Halving or raising one multiplier by half keeps between 65 % and 87 %, and fragility is the most sensitive. | mallest ratio 0.88; picks same 99.9 %. Multipliers, same pick as (3,2,2): equal  | supported |
 | `2.6` | Results | Priority is weak by design: with exponent 1.07 it changes the route in 2.6 % of the settings. | 2.8; exponent 1 98.7, 1.5 94.0, 2 88.7, 3 82.0 %. Priority changes the route in  | supported |
 | `88` | Results | Finally, the payoff table gives a wrong range in 4 of the 54 cases, the worst being 88 % of the true value. | s \| \|---\|---\|---\|---\|---\|---\|---\| \| speed -10 \| 60.7 \| 0.0142 \| 78. | supported |
 | `99.9` | Results | The resulting choice is still right in 99.9 % of the settings. | loss > 0.01 % \| \|---\|---\|---\|---\|---\|---\|---\| \| path MOPSO \| 1-10 \|  | supported |
-| `84.5` | Results | The choice for the four example parcels stayed the same in 84.5 % of the comparisons. | 3. Risk weights x0.5 / x1.5 one at a time, 72 cases x 4 presets: pick unchanged  | supported |
-| `58` | Results | Halving the coefficient for population (58 %) or for restricted zones (62 %) changes most. | > 100 m: Guindy long 254 -> 997, Sholinganallur long 198 -> 630, Velachery long  | supported |
+| `78.7` | Results | The choice for the four example parcels stayed the same in 78.7 % of the comparisons, counting only the eight coefficients whose terms are not zero in the exper | me pick 4.4 / 15.6 %. Complete fronts 26.7 / 30.7 % of runs; all 90 picks equal  | supported |
+| `58` | Results | Halving the coefficient for population (58 %) or for restricted zones (61 %) changes most. | > 100 m: Guindy long 254 -> 997, Sholinganallur long 198 -> 630, Velachery long  | supported |
+| `61` | Results | Halving the coefficient for population (58 %) or for restricted zones (61 %) changes most. | t and weather are zero on every route); population x0.5 57.6 %, restricted x0.5  | supported |
 | `2.9` | Results | After scaling to this drone, the mean absolute percentage error is 2.9 % with our constants and 2.4 % with fitted ones. | 5 61.5 %. Energy vs DJI M100 flights (186 flights, 558 legs, 56 held out): MAPE  | supported |
 | `2.4` | Results | After scaling to this drone, the mean absolute percentage error is 2.9 % with our constants and 2.4 % with fitted ones. | vs DJI M100 flights (186 flights, 558 legs, 56 held out): MAPE 2.9 %, refitted 2 | supported |
-| `95` | Results | The fitted mass exponent is 1.41 (95 % interval 1.31 to 1.51) against our 1.5. | e from Velachery, calm, long.  100 m lattice: front 13 to 997; EMOA* 0.029 to 1. | supported |
+| `95` | Results | The fitted mass exponent is 1.41 (95 % interval 1.31 to 1.51) against our 1.5. | \| 82 \| 0.015 \| \| B T. Nagar \| 889 \| 6632 \| 73029 \| 0.362 \| 10 \| 28 \|  | supported |
 | `36` | Results | Cruise is only 36 % of the energy of these short flights, and take-off and landing, which our routes share, are not modelled. | ction 90 \| 74.0 \| 0.0178 \| 77.0 \| 0.0161 \| 99.7 \| 0.00002 \| \| calm to 25 | supported |
 | `1` | Results | \emph{Building heights.} Only about 1 % of the 180,119 distinct buildings carry a height or a number of floors in OpenStreetMap. | # Experimental log (all values from ../data and ../scripts)  ## 1. Experimental  | supported |
+| `1` | Two-stage method | Stage 1 is repeated when the weather data change, stage 2 for each delivery.} | # Experimental log (all values from ../data and ../scripts)  ## 1. Experimental  | supported |
 | `0` | Two-stage method | We estimate its energy as    B(x,W)=\kappa f_2(x)\Bigl(\frac{m_0+m(W)}{m_0}\Bigr)^{3/2},   where  m_0  is the mass without payload and  m(W)  the payload mass o | ain cases. - Intel i7-14650HX, Python 3.12.8, networkx 3.5, numpy 1.26.4, pymoo  | supported |
-| `10` | Data Availability Statement | \emph{PLOS ONE} \textbf{10} (2015) e0134020. | \| 3 \| 32 \| 71 \| 277 \| 87 \| 0.015 \| \| B T. Nagar \| 889 \| 6632 \| 73029  | supported |
+| `10` | Data Availability Statement | \emph{PLOS ONE} \textbf{10} (2015) e0134020. | \| 3 \| 32 \| 71 \| 277 \| 82 \| 0.015 \| \| B T. Nagar \| 889 \| 6632 \| 73029  | supported |
 | `8` | Data Availability Statement | \emph{IEEE Access} \textbf{8} (2020) 89497--89509. | 200 iterations, 1,620 runs each on main cases. - Intel i7-14650HX, Python 3.12.8 | supported |
 | `40` | Data Availability Statement | Robot.} \textbf{40} (2024) 3778--3794. | --\|---\|---\|---\|---\|---\|---\|---\|---\|---\|---\|---\| \| short \| 1.59 \|  | supported |
 | `59` | Data Availability Statement | Res.} \textbf{59} (2025) 3169--3205. | tes \| supported \| \|---\|---\|---\|---\|---\|---\|---\|---\|---\|---\|---\|--- | supported |
@@ -74,14 +75,14 @@ Rows marked **needs evidence** carry a number that appears nowhere in
 | `37` | Data Availability Statement | Appl.} \textbf{37} (2025) 5683--5697. | 5.15 \| 5.29 \| 5.51 \| \| mixed (3,2,2,3) \| 0.00 \| 0.28 \| 8.79 \| 1.20 \| 1. | supported |
 | `22` | Data Availability Statement | Appl.} \textbf{22} (1968) 618--630. | --\|---\| \| path MOPSO \| 1-10 \| 18 \| 92.8 \| 99.9 \| 0 \| 0 \| \| path MOPSO | supported |
 | `7` | Data Availability Statement | \emph{IEEE Pervasive Comput.} \textbf{7} (2008) 12--18. | CD: 30 runs, swarm 100, 200 iterations, 1,620 runs each on main cases. - Intel i | supported |
-| `57` | Data Availability Statement | ACM} \textbf{57} (2010) 1--25. | 1.5 one at a time, 72 cases x 4 presets: pick unchanged 84.5 %; population x0.5  | supported |
-| `82` | Data Availability Statement | \emph{Networks} \textbf{82} (2023) 277--298. | irection 15 \| 86.9 \| 0.0086 \| 96.4 \| 0.0020 \| 99.8 \| 0.00001 \| \| directi | supported |
+| `57` | Data Availability Statement | ACM} \textbf{57} (2010) 1--25. | er all 11; obstacle, gust and weather are zero on every route); population x0.5  | supported |
+| `82` | Data Availability Statement | \emph{Networks} \textbf{82} (2023) 277--298. | -\|---\|---\| \| A Thiruvanmiyur \| 891 \| 6686 \| 30977 \| 0.344 \| 3 \| 32 \|  | supported |
 | `41` | Data Availability Statement | Optim.} \textbf{41} (2010) 853--862. | \| 67 \| 236 \| 73 \| 0.014 \| \| F Sholinganallur \| 786 \| 5586 \| 20851 \| 0. | supported |
 | `16` | Data Availability Statement | Res.} \textbf{16} (1984) 236--245. | hiruvanmiyur long 42 -> 229, Anna Nagar long 58 -> 164, T. Nagar long 42 -> 55.  | supported |
 | `54` | Data Availability Statement | Part C} \textbf{54} (2015) 86--109. | km/h from 225 deg, 25 km/h from 45 deg. 3 distance bands: 1.5-2.5, 3-4, > 5 km.  | supported |
 | `5` | Data Availability Statement | \emph{Drones} \textbf{5} (2021) 22. | rimental Setup - 6 areas of Chennai, lattice 200 m, box 6 km, 781 to 891 nodes,  | supported |
 | `72` | Data Availability Statement | \emph{Networks} \textbf{72} (2018) 411--458. | of 18 long. - Checks: 4,860 scalar shortest path comparisons, max gap 1.4e-11; 7 | supported |
-| `95` | Data Availability Statement | Syst.} \textbf{95} (2019) 629--643. | e from Velachery, calm, long.  100 m lattice: front 13 to 997; EMOA* 0.029 to 1. | supported |
+| `95` | Data Availability Statement | Syst.} \textbf{95} (2019) 629--643. | \| 82 \| 0.015 \| \| B T. Nagar \| 889 \| 6632 \| 73029 \| 0.362 \| 10 \| 28 \|  | supported |
 | `64` | Data Availability Statement | Res.} \textbf{64} (2015) 60--70. | as (3,2,2): equal 87.2; U x0.5 80.3, x1.5 87.2; W x0.5 79.9, x1.5 82.9; F x0.5 6 | supported |
 | `36` | Data Availability Statement | Res.} \textbf{36} (2009) 1299--1331. | ction 90 \| 74.0 \| 0.0178 \| 77.0 \| 0.0161 \| 99.7 \| 0.00002 \| \| calm to 25 | supported |
 | `8` | Data Availability Statement | Data} \textbf{8} (2021) 155. | 200 iterations, 1,620 runs each on main cases. - Intel i7-14650HX, Python 3.12.8 | supported |
@@ -130,9 +131,9 @@ Rows marked **needs evidence** carry a number that appears nowhere in
 | `92.5` | Results | Last rows: fresh heuristic fronts from Table  .}   \small  {@{}lrrrrrr@{}} \toprule & \multicolumn{2}{c}{Old} & \multicolumn{2}{c}{New costs} & \multicolumn{2}{ | \| \| speed -5 \| 84.0 \| 0.0029 \| 96.7 \| 0.0025 \| 99.5 \| 0.00002 \| \| spee | supported |
 | `97.9` | Results | Last rows: fresh heuristic fronts from Table  .}   \small  {@{}lrrrrrr@{}} \toprule & \multicolumn{2}{c}{Old} & \multicolumn{2}{c}{New costs} & \multicolumn{2}{ | 84.0 \| 0.0029 \| 96.7 \| 0.0025 \| 99.5 \| 0.00002 \| \| speed -2.5 \| 92.5 \|  | supported |
 | `99.6` | Results | Last rows: fresh heuristic fronts from Table  .}   \small  {@{}lrrrrrr@{}} \toprule & \multicolumn{2}{c}{Old} & \multicolumn{2}{c}{New costs} & \multicolumn{2}{ | 96.7 \| 0.0025 \| 99.5 \| 0.00002 \| \| speed -2.5 \| 92.5 \| 0.0005 \| 97.9 \|  | supported |
-| `88.1` | Results | Last rows: fresh heuristic fronts from Table  .}   \small  {@{}lrrrrrr@{}} \toprule & \multicolumn{2}{c}{Old} & \multicolumn{2}{c}{New costs} & \multicolumn{2}{ | \| speed -2.5 \| 92.5 \| 0.0005 \| 97.9 \| 0.0004 \| 99.6 \| 0.00001 \| \| speed | supported |
-| `90.9` | Results | Last rows: fresh heuristic fronts from Table  .}   \small  {@{}lrrrrrr@{}} \toprule & \multicolumn{2}{c}{Old} & \multicolumn{2}{c}{New costs} & \multicolumn{2}{ | 92.5 \| 0.0005 \| 97.9 \| 0.0004 \| 99.6 \| 0.00001 \| \| speed +2.5 \| 88.1 \|  | supported |
-| `99.4` | Results | Last rows: fresh heuristic fronts from Table  .}   \small  {@{}lrrrrrr@{}} \toprule & \multicolumn{2}{c}{Old} & \multicolumn{2}{c}{New costs} & \multicolumn{2}{ | 97.9 \| 0.0004 \| 99.6 \| 0.00001 \| \| speed +2.5 \| 88.1 \| 0.0031 \| 90.9 \|  | supported |
+| `88.1` | Results | Last rows: fresh heuristic fronts from Table  .}   \small  {@{}lrrrrrr@{}} \toprule & \multicolumn{2}{c}{Old} & \multicolumn{2}{c}{New costs} & \multicolumn{2}{ | \| speed -2.5 \| 92.5 \| 0.0005 \| 97.9 \| 0.0003 \| 99.6 \| 0.00001 \| \| speed | supported |
+| `90.9` | Results | Last rows: fresh heuristic fronts from Table  .}   \small  {@{}lrrrrrr@{}} \toprule & \multicolumn{2}{c}{Old} & \multicolumn{2}{c}{New costs} & \multicolumn{2}{ | 92.5 \| 0.0005 \| 97.9 \| 0.0003 \| 99.6 \| 0.00001 \| \| speed +2.5 \| 88.1 \|  | supported |
+| `99.4` | Results | Last rows: fresh heuristic fronts from Table  .}   \small  {@{}lrrrrrr@{}} \toprule & \multicolumn{2}{c}{Old} & \multicolumn{2}{c}{New costs} & \multicolumn{2}{ | 97.9 \| 0.0003 \| 99.6 \| 0.00001 \| \| speed +2.5 \| 88.1 \| 0.0031 \| 90.9 \|  | supported |
 | `77.1` | Results | Last rows: fresh heuristic fronts from Table  .}   \small  {@{}lrrrrrr@{}} \toprule & \multicolumn{2}{c}{Old} & \multicolumn{2}{c}{New costs} & \multicolumn{2}{ | \| \| speed +2.5 \| 88.1 \| 0.0031 \| 90.9 \| 0.0033 \| 99.4 \| 0.00001 \| \| sp | supported |
 | `91.1` | Results | Last rows: fresh heuristic fronts from Table  .}   \small  {@{}lrrrrrr@{}} \toprule & \multicolumn{2}{c}{Old} & \multicolumn{2}{c}{New costs} & \multicolumn{2}{ | \| 88.1 \| 0.0031 \| 90.9 \| 0.0033 \| 99.4 \| 0.00001 \| \| speed +5 \| 77.1 \| | supported |
 | `71.7` | Results | Last rows: fresh heuristic fronts from Table  .}   \small  {@{}lrrrrrr@{}} \toprule & \multicolumn{2}{c}{Old} & \multicolumn{2}{c}{New costs} & \multicolumn{2}{ | 01 \| \| speed +5 \| 77.1 \| 0.0033 \| 91.1 \| 0.0033 \| 99.4 \| 0.0001 \| \| sp | supported |
