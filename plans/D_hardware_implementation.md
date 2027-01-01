@@ -11,7 +11,7 @@ Target: bench setup + first flights by Review 2 (21–22 Jan 2027), planner flig
 - Pixhawk (2.4.8 or 6C), GPS with compass (M8N/M10), power module.
 - RC transmitter and receiver, 8 or more channels.
 - Telemetry radio: **433 MHz** version, not 915 MHz (915 MHz is not licence-free in India).
-- Servo and release mechanism (on a Pixhawk AUX output), prop guards.
+- Landing gear (tall legs), payload box, prop guards. No release mechanism: the drone lands and the package is taken by hand.
 - No companion computer: Tier 1 and Tier 2 both run on the laptop, and the mission goes up over the telemetry radio. Tier 2 needs almost no compute, so a ground station is enough. Say this to the panel, because the context doc lists an RPi 5.
 
 **Weight**
@@ -36,7 +36,7 @@ Rough estimate for frame + electronics + battery: about 1.35 kg (`M_UAV_KG` 1.5 
 1. Connect the telemetry radio to the laptop (USB) and the Pixhawk TELEM1 (`SERIAL1_PROTOCOL=2`, baud 57600, the radio default).
 2. Reuse `Simulation/sitl_mission_runner.py` (pymavlink): change the connection string from SITL TCP to the radio's COM port at 57600. Same code, real flight controller.
 3. Run Tier 1 (front stored) and Tier 2 on the laptop. Measure time from tag entry to mission uploaded over the radio (latency objective). Upload is slower than a wired link, a few seconds for a short mission.
-4. Add the payload drop: a `DO_SET_SERVO` item in the mission at the destination, servo on a Pixhawk AUX output. Small change to `mission_export.py` (simulation mission was TAKEOFF → route → LAND).
+4. Payload handover by hand: after LAND, wait until the motors stop and the pilot confirms disarmed with the safety switch engaged, then unload. No mission change.
 
 ## H3: first flights (mid Jan, before Review 2)
 
@@ -68,14 +68,15 @@ Prices are in INR including GST, taken from listings in December 2026. Prices an
 | Power module, XT60 | 1 | 572 | [Robocraze](https://robocraze.com/products/5-3v-3a-apm-power-module-with-xt60-connector) |
 | FlySky FS-i6X transmitter + FS-iA10B 10-channel receiver | 1 | 5,602 | [Quartz](https://quartzcomponents.com/products/flysky-fs-i6x-2-4ghz-6ch-afhds-2a-rc-transmitter-with-fs-ia10b-2-4ghz-10ch-receiver) |
 | 3DR telemetry radio, 433 MHz 500 mW, with OTG | 1 pair | 5,534 | [Robocraze](https://robocraze.com/products/3dr-radio-telemetry-kit) |
-| MG996R servo, 180° (payload release) | 1 | 399 | [Robocraze](https://robocraze.com/products/mg996r-servo-motor) |
+| High landing gear kit, F450 (about 75 g, 150 mm clearance) | 1 | 164 | [Robocraze](https://robocraze.com/products/high-landing-gear-kit-for-quadcopter-drone) |
 | F450 prop guards, set of 4 | 1 | 384 | [Robocraze](https://robocraze.com/products/4pcs-set-diy-quadcopter-f450-550-propeller-guard) |
-| **Total** | | **about 36,800** | |
+| **Total** | | **about 36,600** | |
 
 Notes:
 
 - **Battery:** no 4S 5000 mAh LiPo was listed, so the table has the 5200 mAh pack (about 77 Wh). Either set `BATTERY_WH` to 77 or keep 74 as a conservative value. The Robu page showed it out of stock. [Neurofly 5200 mAh 4S 35C](https://robocraze.com/products/neurofly-5200mah-4s-14-8v-35c-high-discharge-lipo-battery-pack) on Robocraze is a backup (price not seen).
 - **Charger:** the plain iMAX B6 needs a 12 V DC supply (not included). Either buy a 12 V 5 A adapter or get the B6AC, which has the supply built in.
 - **Pixhawk:** cheap 2.4.8 boards are usually clones. They work with ArduCopter, but check the board before flying.
-- **Release mechanism:** the servo arm and hook are not in the table. Make them in the lab or 3D print them.
-- **Cheaper option:** [Robocraze F450 kit](https://robocraze.com/products/f450-quadcopter-frame-kit-with-a2212-kv1000-brushless-motor-and-4-30a-esc-and-2-pair-1045-propeller) at about 4,059 includes the frame, A2212 1000 KV motors, 30 A ESCs and props, against about 7,400 for those bought separately. The motors are 1000 KV, not 920 KV, so recheck hover current for Plan A.
+- **Payload box:** not in the table. Make a light box (under 100 g) and strap it under the centre of the frame. Check it clears the battery and the ground.
+- **Cheaper option:** [Robocraze F450 kit](https://robocraze.com/products/f450-quadcopter-frame-kit-with-a2212-kv1000-brushless-motor-and-4-30a-esc-and-2-pair-1045-propeller) at about 4,059 includes the frame, A2212 1000 KV motors, 30 A ESCs and props, against about 7,400 for those bought separately. The motors are 1000 KV, not 920 KV. A2212 1000 KV motors are usually meant for 2S–3S, so do not pair this kit's motors and 10-inch props with the 4S pack.
+- **Motor concern, settle before ordering:** many generic 2212 920 KV motors are meant for 3S with 10-inch props. On 4S they may run hot and have little spare thrust with a payload. Choose a motor rated for 4S with 1045 props (for example 2216, about 880 KV) whose thrust table shows at least 1 kg per motor and full-throttle current under about 25 A. If keeping 2212 920 KV, get its thrust table first. This is general hobby knowledge, not checked against a datasheet. The 920 KV black CW motor in the table showed sold out.
