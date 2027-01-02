@@ -1,0 +1,3416 @@
+{
+  "matched": [
+    {
+      "number": "91",
+      "value": 91.0,
+      "section": "(front matter)",
+      "line": 34,
+      "log_line": 46
+    },
+    {
+      "number": "90",
+      "value": 90.0,
+      "section": "(front matter)",
+      "line": 40,
+      "log_line": 7
+    },
+    {
+      "number": "90",
+      "value": 90.0,
+      "section": "(front matter)",
+      "line": 40,
+      "log_line": 7
+    },
+    {
+      "number": "90",
+      "value": 90.0,
+      "section": "(front matter)",
+      "line": 40,
+      "log_line": 7
+    },
+    {
+      "number": "54",
+      "value": 54.0,
+      "section": "Abstract",
+      "line": 48,
+      "log_line": 5
+    },
+    {
+      "number": "200",
+      "value": 200.0,
+      "section": "Abstract",
+      "line": 49,
+      "log_line": 4
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Abstract",
+      "line": 49,
+      "log_line": 3
+    },
+    {
+      "number": "97 %",
+      "value": 97.0,
+      "section": "Abstract",
+      "line": 50,
+      "log_line": 49
+    },
+    {
+      "number": "61",
+      "value": 61.0,
+      "section": "Abstract",
+      "line": 50,
+      "log_line": 70
+    },
+    {
+      "number": "72 %",
+      "value": 72.0,
+      "section": "Abstract",
+      "line": 50,
+      "log_line": 12
+    },
+    {
+      "number": "200",
+      "value": 200.0,
+      "section": "Introduction",
+      "line": 92,
+      "log_line": 4
+    },
+    {
+      "number": "200",
+      "value": 200.0,
+      "section": "Lattice",
+      "line": 165,
+      "log_line": 4
+    },
+    {
+      "number": "60",
+      "value": 60.0,
+      "section": "Lattice",
+      "line": 167,
+      "log_line": 9
+    },
+    {
+      "number": "15",
+      "value": 15.0,
+      "section": "Lattice",
+      "line": 167,
+      "log_line": 37
+    },
+    {
+      "number": "30",
+      "value": 30.0,
+      "section": "Lattice",
+      "line": 170,
+      "log_line": 4
+    },
+    {
+      "number": "36",
+      "value": 36.0,
+      "section": "Arc costs",
+      "line": 185,
+      "log_line": 18
+    },
+    {
+      "number": "0.60",
+      "value": 0.6,
+      "section": "Arc costs",
+      "line": 206,
+      "log_line": 9
+    },
+    {
+      "number": "0.50",
+      "value": 0.5,
+      "section": "Arc costs",
+      "line": 207,
+      "log_line": 11
+    },
+    {
+      "number": "0.30",
+      "value": 0.3,
+      "section": "Arc costs",
+      "line": 208,
+      "log_line": 21
+    },
+    {
+      "number": "40",
+      "value": 40.0,
+      "section": "Arc costs",
+      "line": 209,
+      "log_line": 26
+    },
+    {
+      "number": "0.30",
+      "value": 0.3,
+      "section": "Arc costs",
+      "line": 209,
+      "log_line": 21
+    },
+    {
+      "number": "0.30",
+      "value": 0.3,
+      "section": "Arc costs",
+      "line": 210,
+      "log_line": 21
+    },
+    {
+      "number": "0.30",
+      "value": 0.3,
+      "section": "Arc costs",
+      "line": 211,
+      "log_line": 21
+    },
+    {
+      "number": "40",
+      "value": 40.0,
+      "section": "Arc costs",
+      "line": 212,
+      "log_line": 26
+    },
+    {
+      "number": "0.20",
+      "value": 0.2,
+      "section": "Arc costs",
+      "line": 212,
+      "log_line": 45
+    },
+    {
+      "number": "0.20",
+      "value": 0.2,
+      "section": "Arc costs",
+      "line": 213,
+      "log_line": 45
+    },
+    {
+      "number": "0.20",
+      "value": 0.2,
+      "section": "Arc costs",
+      "line": 214,
+      "log_line": 45
+    },
+    {
+      "number": "0.8",
+      "value": 0.8,
+      "section": "Battery check",
+      "line": 277,
+      "log_line": 92
+    },
+    {
+      "number": "0.01",
+      "value": 0.01,
+      "section": "Loss from an imperfect front",
+      "line": 368,
+      "log_line": 17
+    },
+    {
+      "number": "1.5",
+      "value": 1.5,
+      "section": "Instances",
+      "line": 392,
+      "log_line": 5
+    },
+    {
+      "number": "2.5",
+      "value": 2.5,
+      "section": "Instances",
+      "line": 392,
+      "log_line": 5
+    },
+    {
+      "number": "25",
+      "value": 25.0,
+      "section": "Instances",
+      "line": 393,
+      "log_line": 5
+    },
+    {
+      "number": "225",
+      "value": 225.0,
+      "section": "Instances",
+      "line": 393,
+      "log_line": 5
+    },
+    {
+      "number": "25",
+      "value": 25.0,
+      "section": "Instances",
+      "line": 393,
+      "log_line": 5
+    },
+    {
+      "number": "45",
+      "value": 45.0,
+      "section": "Instances",
+      "line": 393,
+      "log_line": 5
+    },
+    {
+      "number": "54",
+      "value": 54.0,
+      "section": "Instances",
+      "line": 393,
+      "log_line": 5
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Instances",
+      "line": 394,
+      "log_line": 5
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Instances",
+      "line": 396,
+      "log_line": 5
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Instances",
+      "line": 397,
+      "log_line": 5
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Instances",
+      "line": 397,
+      "log_line": 3
+    },
+    {
+      "number": "3,112",
+      "value": 3112.0,
+      "section": "Instances",
+      "line": 397,
+      "log_line": 6
+    },
+    {
+      "number": "3,571",
+      "value": 3571.0,
+      "section": "Instances",
+      "line": 397,
+      "log_line": 6
+    },
+    {
+      "number": "23,464",
+      "value": 23464.0,
+      "section": "Instances",
+      "line": 397,
+      "log_line": 6
+    },
+    {
+      "number": "27,686",
+      "value": 27686.0,
+      "section": "Instances",
+      "line": 397,
+      "log_line": 6
+    },
+    {
+      "number": "225",
+      "value": 225.0,
+      "section": "Instances",
+      "line": 397,
+      "log_line": 5
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Instances",
+      "line": 398,
+      "log_line": 3
+    },
+    {
+      "number": "200",
+      "value": 200.0,
+      "section": "Instances",
+      "line": 398,
+      "log_line": 4
+    },
+    {
+      "number": "200",
+      "value": 200.0,
+      "section": "Instances",
+      "line": 401,
+      "log_line": 4
+    },
+    {
+      "number": "891",
+      "value": 891.0,
+      "section": "Instances",
+      "line": 412,
+      "log_line": 4
+    },
+    {
+      "number": "6,686",
+      "value": 6686.0,
+      "section": "Instances",
+      "line": 412,
+      "log_line": 4
+    },
+    {
+      "number": "0.34",
+      "value": 0.34,
+      "section": "Instances",
+      "line": 412,
+      "log_line": 17
+    },
+    {
+      "number": "32",
+      "value": 32.0,
+      "section": "Instances",
+      "line": 412,
+      "log_line": 17
+    },
+    {
+      "number": "71",
+      "value": 71.0,
+      "section": "Instances",
+      "line": 412,
+      "log_line": 17
+    },
+    {
+      "number": "277",
+      "value": 277.0,
+      "section": "Instances",
+      "line": 412,
+      "log_line": 17
+    },
+    {
+      "number": "82",
+      "value": 82.0,
+      "section": "Instances",
+      "line": 412,
+      "log_line": 17
+    },
+    {
+      "number": "0.015",
+      "value": 0.015,
+      "section": "Instances",
+      "line": 412,
+      "log_line": 17
+    },
+    {
+      "number": "889",
+      "value": 889.0,
+      "section": "Instances",
+      "line": 413,
+      "log_line": 18
+    },
+    {
+      "number": "6,632",
+      "value": 6632.0,
+      "section": "Instances",
+      "line": 413,
+      "log_line": 18
+    },
+    {
+      "number": "0.36",
+      "value": 0.36,
+      "section": "Instances",
+      "line": 413,
+      "log_line": 18
+    },
+    {
+      "number": "28",
+      "value": 28.0,
+      "section": "Instances",
+      "line": 413,
+      "log_line": 18
+    },
+    {
+      "number": "42",
+      "value": 42.0,
+      "section": "Instances",
+      "line": 413,
+      "log_line": 18
+    },
+    {
+      "number": "254",
+      "value": 254.0,
+      "section": "Instances",
+      "line": 413,
+      "log_line": 18
+    },
+    {
+      "number": "95",
+      "value": 95.0,
+      "section": "Instances",
+      "line": 413,
+      "log_line": 18
+    },
+    {
+      "number": "0.011",
+      "value": 0.011,
+      "section": "Instances",
+      "line": 413,
+      "log_line": 18
+    },
+    {
+      "number": "781",
+      "value": 781.0,
+      "section": "Instances",
+      "line": 414,
+      "log_line": 4
+    },
+    {
+      "number": "5,568",
+      "value": 5568.0,
+      "section": "Instances",
+      "line": 414,
+      "log_line": 4
+    },
+    {
+      "number": "0.39",
+      "value": 0.39,
+      "section": "Instances",
+      "line": 414,
+      "log_line": 19
+    },
+    {
+      "number": "286",
+      "value": 286.0,
+      "section": "Instances",
+      "line": 414,
+      "log_line": 19
+    },
+    {
+      "number": "780",
+      "value": 780.0,
+      "section": "Instances",
+      "line": 414,
+      "log_line": 19
+    },
+    {
+      "number": "119",
+      "value": 119.0,
+      "section": "Instances",
+      "line": 414,
+      "log_line": 19
+    },
+    {
+      "number": "0.103",
+      "value": 0.103,
+      "section": "Instances",
+      "line": 414,
+      "log_line": 19
+    },
+    {
+      "number": "890",
+      "value": 890.0,
+      "section": "Instances",
+      "line": 415,
+      "log_line": 20
+    },
+    {
+      "number": "6,646",
+      "value": 6646.0,
+      "section": "Instances",
+      "line": 415,
+      "log_line": 20
+    },
+    {
+      "number": "0.28",
+      "value": 0.28,
+      "section": "Instances",
+      "line": 415,
+      "log_line": 20
+    },
+    {
+      "number": "12",
+      "value": 12.0,
+      "section": "Instances",
+      "line": 415,
+      "log_line": 20
+    },
+    {
+      "number": "60",
+      "value": 60.0,
+      "section": "Instances",
+      "line": 415,
+      "log_line": 9
+    },
+    {
+      "number": "229",
+      "value": 229.0,
+      "section": "Instances",
+      "line": 415,
+      "log_line": 20
+    },
+    {
+      "number": "76",
+      "value": 76.0,
+      "section": "Instances",
+      "line": 415,
+      "log_line": 20
+    },
+    {
+      "number": "0.016",
+      "value": 0.016,
+      "section": "Instances",
+      "line": 415,
+      "log_line": 20
+    },
+    {
+      "number": "804",
+      "value": 804.0,
+      "section": "Instances",
+      "line": 416,
+      "log_line": 21
+    },
+    {
+      "number": "5,900",
+      "value": 5900.0,
+      "section": "Instances",
+      "line": 416,
+      "log_line": 21
+    },
+    {
+      "number": "0.30",
+      "value": 0.3,
+      "section": "Instances",
+      "line": 416,
+      "log_line": 21
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Instances",
+      "line": 416,
+      "log_line": 5
+    },
+    {
+      "number": "67",
+      "value": 67.0,
+      "section": "Instances",
+      "line": 416,
+      "log_line": 21
+    },
+    {
+      "number": "236",
+      "value": 236.0,
+      "section": "Instances",
+      "line": 416,
+      "log_line": 21
+    },
+    {
+      "number": "73",
+      "value": 73.0,
+      "section": "Instances",
+      "line": 416,
+      "log_line": 21
+    },
+    {
+      "number": "0.014",
+      "value": 0.014,
+      "section": "Instances",
+      "line": 416,
+      "log_line": 21
+    },
+    {
+      "number": "786",
+      "value": 786.0,
+      "section": "Instances",
+      "line": 417,
+      "log_line": 22
+    },
+    {
+      "number": "5,586",
+      "value": 5586.0,
+      "section": "Instances",
+      "line": 417,
+      "log_line": 22
+    },
+    {
+      "number": "0.22",
+      "value": 0.22,
+      "section": "Instances",
+      "line": 417,
+      "log_line": 22
+    },
+    {
+      "number": "41",
+      "value": 41.0,
+      "section": "Instances",
+      "line": 417,
+      "log_line": 22
+    },
+    {
+      "number": "225",
+      "value": 225.0,
+      "section": "Instances",
+      "line": 417,
+      "log_line": 5
+    },
+    {
+      "number": "790",
+      "value": 790.0,
+      "section": "Instances",
+      "line": 417,
+      "log_line": 22
+    },
+    {
+      "number": "158",
+      "value": 158.0,
+      "section": "Instances",
+      "line": 417,
+      "log_line": 22
+    },
+    {
+      "number": "0.104",
+      "value": 0.104,
+      "section": "Instances",
+      "line": 417,
+      "log_line": 22
+    },
+    {
+      "number": "30",
+      "value": 30.0,
+      "section": "Methods compared",
+      "line": 431,
+      "log_line": 4
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Methods compared",
+      "line": 431,
+      "log_line": 3
+    },
+    {
+      "number": "200",
+      "value": 200.0,
+      "section": "Methods compared",
+      "line": 431,
+      "log_line": 4
+    },
+    {
+      "number": "90",
+      "value": 90.0,
+      "section": "Measures",
+      "line": 437,
+      "log_line": 7
+    },
+    {
+      "number": "83",
+      "value": 83.0,
+      "section": "Measures",
+      "line": 437,
+      "log_line": 7
+    },
+    {
+      "number": "1.5",
+      "value": 1.5,
+      "section": "Measures",
+      "line": 443,
+      "log_line": 5
+    },
+    {
+      "number": "0.25",
+      "value": 0.25,
+      "section": "Measures",
+      "line": 443,
+      "log_line": 11
+    },
+    {
+      "number": "0.5",
+      "value": 0.5,
+      "section": "Measures",
+      "line": 443,
+      "log_line": 11
+    },
+    {
+      "number": "74",
+      "value": 74.0,
+      "section": "Measures",
+      "line": 443,
+      "log_line": 78
+    },
+    {
+      "number": "14650",
+      "value": 14650.0,
+      "section": "Measures",
+      "line": 446,
+      "log_line": 9
+    },
+    {
+      "number": "3.12",
+      "value": 3.12,
+      "section": "Measures",
+      "line": 446,
+      "log_line": 9
+    },
+    {
+      "number": "4,860",
+      "value": 4860.0,
+      "section": "Measures",
+      "line": 447,
+      "log_line": 12
+    },
+    {
+      "number": "54",
+      "value": 54.0,
+      "section": "Measures",
+      "line": 447,
+      "log_line": 5
+    },
+    {
+      "number": "90",
+      "value": 90.0,
+      "section": "Measures",
+      "line": 448,
+      "log_line": 7
+    },
+    {
+      "number": "1.4",
+      "value": 1.4,
+      "section": "Measures",
+      "line": 448,
+      "log_line": 12
+    },
+    {
+      "number": "11",
+      "value": 11.0,
+      "section": "Measures",
+      "line": 448,
+      "log_line": 11
+    },
+    {
+      "number": "225",
+      "value": 225.0,
+      "section": "An example",
+      "line": 453,
+      "log_line": 5
+    },
+    {
+      "number": "198",
+      "value": 198.0,
+      "section": "An example",
+      "line": 453,
+      "log_line": 59
+    },
+    {
+      "number": "25",
+      "value": 25.0,
+      "section": "An example",
+      "line": 458,
+      "log_line": 5
+    },
+    {
+      "number": "225",
+      "value": 225.0,
+      "section": "An example",
+      "line": 458,
+      "log_line": 5
+    },
+    {
+      "number": "54",
+      "value": 54.0,
+      "section": "Size and cost of the exact front",
+      "line": 464,
+      "log_line": 5
+    },
+    {
+      "number": "286",
+      "value": 286.0,
+      "section": "Size and cost of the exact front",
+      "line": 464,
+      "log_line": 19
+    },
+    {
+      "number": "28",
+      "value": 28.0,
+      "section": "Size and cost of the exact front",
+      "line": 464,
+      "log_line": 18
+    },
+    {
+      "number": "8.5",
+      "value": 8.5,
+      "section": "Size and cost of the exact front",
+      "line": 464,
+      "log_line": 30
+    },
+    {
+      "number": "49",
+      "value": 49.0,
+      "section": "Size and cost of the exact front",
+      "line": 464,
+      "log_line": 30
+    },
+    {
+      "number": "2,566",
+      "value": 2566.0,
+      "section": "Size and cost of the exact front",
+      "line": 464,
+      "log_line": 30
+    },
+    {
+      "number": "603",
+      "value": 603.0,
+      "section": "Size and cost of the exact front",
+      "line": 465,
+      "log_line": 30
+    },
+    {
+      "number": "23 %",
+      "value": 23.0,
+      "section": "Size and cost of the exact front",
+      "line": 465,
+      "log_line": 27
+    },
+    {
+      "number": "9 %",
+      "value": 9.0,
+      "section": "Size and cost of the exact front",
+      "line": 465,
+      "log_line": 12
+    },
+    {
+      "number": "26 %",
+      "value": 26.0,
+      "section": "Size and cost of the exact front",
+      "line": 465,
+      "log_line": 31
+    },
+    {
+      "number": "209 %",
+      "value": 209.0,
+      "section": "Size and cost of the exact front",
+      "line": 466,
+      "log_line": 31
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Size and cost of the exact front",
+      "line": 469,
+      "log_line": 5
+    },
+    {
+      "number": "1.6",
+      "value": 1.6,
+      "section": "Size and cost of the exact front",
+      "line": 478,
+      "log_line": 20
+    },
+    {
+      "number": "6.5",
+      "value": 6.5,
+      "section": "Size and cost of the exact front",
+      "line": 478,
+      "log_line": 26
+    },
+    {
+      "number": "33",
+      "value": 33.0,
+      "section": "Size and cost of the exact front",
+      "line": 478,
+      "log_line": 26
+    },
+    {
+      "number": "48 %",
+      "value": 48.0,
+      "section": "Size and cost of the exact front",
+      "line": 478,
+      "log_line": 46
+    },
+    {
+      "number": "4.1",
+      "value": 4.1,
+      "section": "Size and cost of the exact front",
+      "line": 478,
+      "log_line": 26
+    },
+    {
+      "number": "6.7",
+      "value": 6.7,
+      "section": "Size and cost of the exact front",
+      "line": 478,
+      "log_line": 26
+    },
+    {
+      "number": "3.2",
+      "value": 3.2,
+      "section": "Size and cost of the exact front",
+      "line": 478,
+      "log_line": 26
+    },
+    {
+      "number": "18.4",
+      "value": 18.4,
+      "section": "Size and cost of the exact front",
+      "line": 478,
+      "log_line": 26
+    },
+    {
+      "number": "3.7",
+      "value": 3.7,
+      "section": "Size and cost of the exact front",
+      "line": 479,
+      "log_line": 27
+    },
+    {
+      "number": "23",
+      "value": 23.0,
+      "section": "Size and cost of the exact front",
+      "line": 479,
+      "log_line": 27
+    },
+    {
+      "number": "43",
+      "value": 43.0,
+      "section": "Size and cost of the exact front",
+      "line": 479,
+      "log_line": 27
+    },
+    {
+      "number": "5.6",
+      "value": 5.6,
+      "section": "Size and cost of the exact front",
+      "line": 479,
+      "log_line": 27
+    },
+    {
+      "number": "12.8",
+      "value": 12.8,
+      "section": "Size and cost of the exact front",
+      "line": 479,
+      "log_line": 27
+    },
+    {
+      "number": "6.9",
+      "value": 6.9,
+      "section": "Size and cost of the exact front",
+      "line": 479,
+      "log_line": 27
+    },
+    {
+      "number": "18.8",
+      "value": 18.8,
+      "section": "Size and cost of the exact front",
+      "line": 479,
+      "log_line": 27
+    },
+    {
+      "number": "5.6",
+      "value": 5.6,
+      "section": "Size and cost of the exact front",
+      "line": 480,
+      "log_line": 27
+    },
+    {
+      "number": "41",
+      "value": 41.0,
+      "section": "Size and cost of the exact front",
+      "line": 480,
+      "log_line": 22
+    },
+    {
+      "number": "59",
+      "value": 59.0,
+      "section": "Size and cost of the exact front",
+      "line": 480,
+      "log_line": 28
+    },
+    {
+      "number": "286",
+      "value": 286.0,
+      "section": "Size and cost of the exact front",
+      "line": 480,
+      "log_line": 19
+    },
+    {
+      "number": "19 %",
+      "value": 19.0,
+      "section": "Size and cost of the exact front",
+      "line": 480,
+      "log_line": 27
+    },
+    {
+      "number": "14.3",
+      "value": 14.3,
+      "section": "Size and cost of the exact front",
+      "line": 480,
+      "log_line": 28
+    },
+    {
+      "number": "104",
+      "value": 104.0,
+      "section": "Size and cost of the exact front",
+      "line": 480,
+      "log_line": 28
+    },
+    {
+      "number": "13.2",
+      "value": 13.2,
+      "section": "Size and cost of the exact front",
+      "line": 480,
+      "log_line": 28
+    },
+    {
+      "number": "18.8",
+      "value": 18.8,
+      "section": "Size and cost of the exact front",
+      "line": 480,
+      "log_line": 27
+    },
+    {
+      "number": "0.10",
+      "value": 0.1,
+      "section": "Size and cost of the exact front",
+      "line": 485,
+      "log_line": 19
+    },
+    {
+      "number": "19",
+      "value": 19.0,
+      "section": "Size and cost of the exact front",
+      "line": 485,
+      "log_line": 27
+    },
+    {
+      "number": "54",
+      "value": 54.0,
+      "section": "Size and cost of the exact front",
+      "line": 490,
+      "log_line": 5
+    },
+    {
+      "number": "0.013",
+      "value": 0.013,
+      "section": "Size and cost of the exact front",
+      "line": 497,
+      "log_line": 35
+    },
+    {
+      "number": "0.085",
+      "value": 0.085,
+      "section": "Size and cost of the exact front",
+      "line": 497,
+      "log_line": 35
+    },
+    {
+      "number": "0.88",
+      "value": 0.88,
+      "section": "Size and cost of the exact front",
+      "line": 497,
+      "log_line": 35
+    },
+    {
+      "number": "0.006",
+      "value": 0.006,
+      "section": "Size and cost of the exact front",
+      "line": 498,
+      "log_line": 36
+    },
+    {
+      "number": "0.016",
+      "value": 0.016,
+      "section": "Size and cost of the exact front",
+      "line": 498,
+      "log_line": 20
+    },
+    {
+      "number": "0.10",
+      "value": 0.1,
+      "section": "Size and cost of the exact front",
+      "line": 498,
+      "log_line": 19
+    },
+    {
+      "number": "0.006",
+      "value": 0.006,
+      "section": "Size and cost of the exact front",
+      "line": 499,
+      "log_line": 36
+    },
+    {
+      "number": "0.020",
+      "value": 0.02,
+      "section": "Size and cost of the exact front",
+      "line": 499,
+      "log_line": 37
+    },
+    {
+      "number": "0.16",
+      "value": 0.16,
+      "section": "Size and cost of the exact front",
+      "line": 499,
+      "log_line": 37
+    },
+    {
+      "number": "0.007",
+      "value": 0.007,
+      "section": "Size and cost of the exact front",
+      "line": 500,
+      "log_line": 38
+    },
+    {
+      "number": "0.037",
+      "value": 0.037,
+      "section": "Size and cost of the exact front",
+      "line": 500,
+      "log_line": 38
+    },
+    {
+      "number": "0.36",
+      "value": 0.36,
+      "section": "Size and cost of the exact front",
+      "line": 500,
+      "log_line": 18
+    },
+    {
+      "number": "6.9",
+      "value": 6.9,
+      "section": "Size and cost of the exact front",
+      "line": 502,
+      "log_line": 27
+    },
+    {
+      "number": "7.9",
+      "value": 7.9,
+      "section": "Size and cost of the exact front",
+      "line": 502,
+      "log_line": 39
+    },
+    {
+      "number": "17.8",
+      "value": 17.8,
+      "section": "Size and cost of the exact front",
+      "line": 502,
+      "log_line": 39
+    },
+    {
+      "number": "18.7",
+      "value": 18.7,
+      "section": "Size and cost of the exact front",
+      "line": 503,
+      "log_line": 40
+    },
+    {
+      "number": "18.7",
+      "value": 18.7,
+      "section": "Size and cost of the exact front",
+      "line": 503,
+      "log_line": 40
+    },
+    {
+      "number": "19.6",
+      "value": 19.6,
+      "section": "Size and cost of the exact front",
+      "line": 503,
+      "log_line": 40
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Size and cost of the exact front",
+      "line": 508,
+      "log_line": 3
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Size and cost of the exact front",
+      "line": 508,
+      "log_line": 5
+    },
+    {
+      "number": "254",
+      "value": 254.0,
+      "section": "Size and cost of the exact front",
+      "line": 508,
+      "log_line": 18
+    },
+    {
+      "number": "997",
+      "value": 997.0,
+      "section": "Size and cost of the exact front",
+      "line": 508,
+      "log_line": 59
+    },
+    {
+      "number": "1.95",
+      "value": 1.95,
+      "section": "Size and cost of the exact front",
+      "line": 509,
+      "log_line": 59
+    },
+    {
+      "number": "0.25",
+      "value": 0.25,
+      "section": "Size and cost of the exact front",
+      "line": 509,
+      "log_line": 11
+    },
+    {
+      "number": "16",
+      "value": 16.0,
+      "section": "Size and cost of the exact front",
+      "line": 509,
+      "log_line": 37
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Size and cost of the exact front",
+      "line": 509,
+      "log_line": 5
+    },
+    {
+      "number": "5.7",
+      "value": 5.7,
+      "section": "Size and cost of the exact front",
+      "line": 509,
+      "log_line": 59
+    },
+    {
+      "number": "72",
+      "value": 72.0,
+      "section": "Size and cost of the exact front",
+      "line": 514,
+      "log_line": 12
+    },
+    {
+      "number": "200",
+      "value": 200.0,
+      "section": "Size and cost of the exact front",
+      "line": 514,
+      "log_line": 4
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Size and cost of the exact front",
+      "line": 514,
+      "log_line": 5
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Size and cost of the exact front",
+      "line": 514,
+      "log_line": 3
+    },
+    {
+      "number": "0.998",
+      "value": 0.998,
+      "section": "Incomplete fronts",
+      "line": 519,
+      "log_line": 55
+    },
+    {
+      "number": "0.009",
+      "value": 0.009,
+      "section": "Incomplete fronts",
+      "line": 519,
+      "log_line": 55
+    },
+    {
+      "number": "71 %",
+      "value": 71.0,
+      "section": "Incomplete fronts",
+      "line": 519,
+      "log_line": 17
+    },
+    {
+      "number": "72 %",
+      "value": 72.0,
+      "section": "Incomplete fronts",
+      "line": 519,
+      "log_line": 12
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Incomplete fronts",
+      "line": 520,
+      "log_line": 3
+    },
+    {
+      "number": "30",
+      "value": 30.0,
+      "section": "Incomplete fronts",
+      "line": 523,
+      "log_line": 4
+    },
+    {
+      "number": "90",
+      "value": 90.0,
+      "section": "Incomplete fronts",
+      "line": 523,
+      "log_line": 7
+    },
+    {
+      "number": "0.01",
+      "value": 0.01,
+      "section": "Incomplete fronts",
+      "line": 523,
+      "log_line": 17
+    },
+    {
+      "number": "0.01",
+      "value": 0.01,
+      "section": "Incomplete fronts",
+      "line": 528,
+      "log_line": 17
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Incomplete fronts",
+      "line": 530,
+      "log_line": 5
+    },
+    {
+      "number": "92.8",
+      "value": 92.8,
+      "section": "Incomplete fronts",
+      "line": 530,
+      "log_line": 44
+    },
+    {
+      "number": "99.9",
+      "value": 99.9,
+      "section": "Incomplete fronts",
+      "line": 530,
+      "log_line": 44
+    },
+    {
+      "number": "0.0",
+      "value": 0.0,
+      "section": "Incomplete fronts",
+      "line": 530,
+      "log_line": 17
+    },
+    {
+      "number": "11",
+      "value": 11.0,
+      "section": "Incomplete fronts",
+      "line": 531,
+      "log_line": 11
+    },
+    {
+      "number": "50",
+      "value": 50.0,
+      "section": "Incomplete fronts",
+      "line": 531,
+      "log_line": 11
+    },
+    {
+      "number": "22",
+      "value": 22.0,
+      "section": "Incomplete fronts",
+      "line": 531,
+      "log_line": 22
+    },
+    {
+      "number": "73.0",
+      "value": 73.0,
+      "section": "Incomplete fronts",
+      "line": 531,
+      "log_line": 21
+    },
+    {
+      "number": "99.0",
+      "value": 99.0,
+      "section": "Incomplete fronts",
+      "line": 531,
+      "log_line": 45
+    },
+    {
+      "number": "0.00004",
+      "value": 4e-05,
+      "section": "Incomplete fronts",
+      "line": 531,
+      "log_line": 45
+    },
+    {
+      "number": "0.2",
+      "value": 0.2,
+      "section": "Incomplete fronts",
+      "line": 531,
+      "log_line": 11
+    },
+    {
+      "number": "51",
+      "value": 51.0,
+      "section": "Incomplete fronts",
+      "line": 532,
+      "log_line": 46
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Incomplete fronts",
+      "line": 532,
+      "log_line": 3
+    },
+    {
+      "number": "47.8",
+      "value": 47.8,
+      "section": "Incomplete fronts",
+      "line": 532,
+      "log_line": 46
+    },
+    {
+      "number": "91.3",
+      "value": 91.3,
+      "section": "Incomplete fronts",
+      "line": 532,
+      "log_line": 46
+    },
+    {
+      "number": "0.0016",
+      "value": 0.0016,
+      "section": "Incomplete fronts",
+      "line": 532,
+      "log_line": 46
+    },
+    {
+      "number": "9.6",
+      "value": 9.6,
+      "section": "Incomplete fronts",
+      "line": 532,
+      "log_line": 46
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Incomplete fronts",
+      "line": 533,
+      "log_line": 3
+    },
+    {
+      "number": "27.2",
+      "value": 27.2,
+      "section": "Incomplete fronts",
+      "line": 533,
+      "log_line": 47
+    },
+    {
+      "number": "94.3",
+      "value": 94.3,
+      "section": "Incomplete fronts",
+      "line": 533,
+      "log_line": 47
+    },
+    {
+      "number": "0.00006",
+      "value": 6e-05,
+      "section": "Incomplete fronts",
+      "line": 533,
+      "log_line": 47
+    },
+    {
+      "number": "0.0",
+      "value": 0.0,
+      "section": "Incomplete fronts",
+      "line": 533,
+      "log_line": 17
+    },
+    {
+      "number": "54",
+      "value": 54.0,
+      "section": "Incomplete fronts",
+      "line": 534,
+      "log_line": 5
+    },
+    {
+      "number": "70.8",
+      "value": 70.8,
+      "section": "Incomplete fronts",
+      "line": 534,
+      "log_line": 48
+    },
+    {
+      "number": "97.6",
+      "value": 97.6,
+      "section": "Incomplete fronts",
+      "line": 534,
+      "log_line": 48
+    },
+    {
+      "number": "0.00026",
+      "value": 0.00026,
+      "section": "Incomplete fronts",
+      "line": 534,
+      "log_line": 48
+    },
+    {
+      "number": "1.5",
+      "value": 1.5,
+      "section": "Incomplete fronts",
+      "line": 534,
+      "log_line": 5
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Incomplete fronts",
+      "line": 536,
+      "log_line": 5
+    },
+    {
+      "number": "96.6",
+      "value": 96.6,
+      "section": "Incomplete fronts",
+      "line": 536,
+      "log_line": 49
+    },
+    {
+      "number": "99.7",
+      "value": 99.7,
+      "section": "Incomplete fronts",
+      "line": 536,
+      "log_line": 49
+    },
+    {
+      "number": "0.0",
+      "value": 0.0,
+      "section": "Incomplete fronts",
+      "line": 536,
+      "log_line": 17
+    },
+    {
+      "number": "11",
+      "value": 11.0,
+      "section": "Incomplete fronts",
+      "line": 537,
+      "log_line": 11
+    },
+    {
+      "number": "50",
+      "value": 50.0,
+      "section": "Incomplete fronts",
+      "line": 537,
+      "log_line": 11
+    },
+    {
+      "number": "22",
+      "value": 22.0,
+      "section": "Incomplete fronts",
+      "line": 537,
+      "log_line": 22
+    },
+    {
+      "number": "73.3",
+      "value": 73.3,
+      "section": "Incomplete fronts",
+      "line": 537,
+      "log_line": 50
+    },
+    {
+      "number": "97.8",
+      "value": 97.8,
+      "section": "Incomplete fronts",
+      "line": 537,
+      "log_line": 50
+    },
+    {
+      "number": "0.0002",
+      "value": 0.0002,
+      "section": "Incomplete fronts",
+      "line": 537,
+      "log_line": 50
+    },
+    {
+      "number": "3.2",
+      "value": 3.2,
+      "section": "Incomplete fronts",
+      "line": 537,
+      "log_line": 26
+    },
+    {
+      "number": "51",
+      "value": 51.0,
+      "section": "Incomplete fronts",
+      "line": 538,
+      "log_line": 46
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Incomplete fronts",
+      "line": 538,
+      "log_line": 3
+    },
+    {
+      "number": "46.5",
+      "value": 46.5,
+      "section": "Incomplete fronts",
+      "line": 538,
+      "log_line": 51
+    },
+    {
+      "number": "90.8",
+      "value": 90.8,
+      "section": "Incomplete fronts",
+      "line": 538,
+      "log_line": 51
+    },
+    {
+      "number": "0.0022",
+      "value": 0.0022,
+      "section": "Incomplete fronts",
+      "line": 538,
+      "log_line": 51
+    },
+    {
+      "number": "10.8",
+      "value": 10.8,
+      "section": "Incomplete fronts",
+      "line": 538,
+      "log_line": 51
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Incomplete fronts",
+      "line": 539,
+      "log_line": 3
+    },
+    {
+      "number": "24.1",
+      "value": 24.1,
+      "section": "Incomplete fronts",
+      "line": 539,
+      "log_line": 52
+    },
+    {
+      "number": "94.0",
+      "value": 94.0,
+      "section": "Incomplete fronts",
+      "line": 539,
+      "log_line": 52
+    },
+    {
+      "number": "0.0002",
+      "value": 0.0002,
+      "section": "Incomplete fronts",
+      "line": 539,
+      "log_line": 50
+    },
+    {
+      "number": "1.7",
+      "value": 1.7,
+      "section": "Incomplete fronts",
+      "line": 539,
+      "log_line": 52
+    },
+    {
+      "number": "54",
+      "value": 54.0,
+      "section": "Incomplete fronts",
+      "line": 540,
+      "log_line": 5
+    },
+    {
+      "number": "71.6",
+      "value": 71.6,
+      "section": "Incomplete fronts",
+      "line": 540,
+      "log_line": 53
+    },
+    {
+      "number": "97.0",
+      "value": 97.0,
+      "section": "Incomplete fronts",
+      "line": 540,
+      "log_line": 53
+    },
+    {
+      "number": "0.00043",
+      "value": 0.00043,
+      "section": "Incomplete fronts",
+      "line": 540,
+      "log_line": 53
+    },
+    {
+      "number": "3.1",
+      "value": 3.1,
+      "section": "Incomplete fronts",
+      "line": 540,
+      "log_line": 9
+    },
+    {
+      "number": "97.6 %",
+      "value": 97.6,
+      "section": "Incomplete fronts",
+      "line": 545,
+      "log_line": 48
+    },
+    {
+      "number": "97.0 %",
+      "value": 97.0,
+      "section": "Incomplete fronts",
+      "line": 545,
+      "log_line": 53
+    },
+    {
+      "number": "0.0005",
+      "value": 0.0005,
+      "section": "Incomplete fronts",
+      "line": 545,
+      "log_line": 72
+    },
+    {
+      "number": "90 %",
+      "value": 90.0,
+      "section": "Incomplete fronts",
+      "line": 546,
+      "log_line": 7
+    },
+    {
+      "number": "91 %",
+      "value": 91.0,
+      "section": "Incomplete fronts",
+      "line": 546,
+      "log_line": 46
+    },
+    {
+      "number": "0.30",
+      "value": 0.3,
+      "section": "Incomplete fronts",
+      "line": 547,
+      "log_line": 21
+    },
+    {
+      "number": "0.31",
+      "value": 0.31,
+      "section": "Incomplete fronts",
+      "line": 547,
+      "log_line": 56
+    },
+    {
+      "number": "0.00026",
+      "value": 0.00026,
+      "section": "Incomplete fronts",
+      "line": 547,
+      "log_line": 48
+    },
+    {
+      "number": "0.00025",
+      "value": 0.00025,
+      "section": "Incomplete fronts",
+      "line": 547,
+      "log_line": 62
+    },
+    {
+      "number": "0.00043",
+      "value": 0.00043,
+      "section": "Incomplete fronts",
+      "line": 548,
+      "log_line": 53
+    },
+    {
+      "number": "0.00036",
+      "value": 0.00036,
+      "section": "Incomplete fronts",
+      "line": 548,
+      "log_line": 62
+    },
+    {
+      "number": "4 %",
+      "value": 4.0,
+      "section": "Incomplete fronts",
+      "line": 550,
+      "log_line": 5
+    },
+    {
+      "number": "16 %",
+      "value": 16.0,
+      "section": "Incomplete fronts",
+      "line": 550,
+      "log_line": 37
+    },
+    {
+      "number": "0.065",
+      "value": 0.065,
+      "section": "Incomplete fronts",
+      "line": 550,
+      "log_line": 55
+    },
+    {
+      "number": "0.078",
+      "value": 0.078,
+      "section": "Incomplete fronts",
+      "line": 550,
+      "log_line": 55
+    },
+    {
+      "number": "23",
+      "value": 23.0,
+      "section": "Incomplete fronts",
+      "line": 551,
+      "log_line": 27
+    },
+    {
+      "number": "24",
+      "value": 24.0,
+      "section": "Incomplete fronts",
+      "line": 551,
+      "log_line": 30
+    },
+    {
+      "number": "50",
+      "value": 50.0,
+      "section": "Incomplete fronts",
+      "line": 551,
+      "log_line": 11
+    },
+    {
+      "number": "0.01",
+      "value": 0.01,
+      "section": "Incomplete fronts",
+      "line": 551,
+      "log_line": 17
+    },
+    {
+      "number": "95",
+      "value": 95.0,
+      "section": "Incomplete fronts",
+      "line": 555,
+      "log_line": 18
+    },
+    {
+      "number": "15",
+      "value": 15.0,
+      "section": "Outdated fronts",
+      "line": 568,
+      "log_line": 37
+    },
+    {
+      "number": "225",
+      "value": 225.0,
+      "section": "Outdated fronts",
+      "line": 568,
+      "log_line": 5
+    },
+    {
+      "number": "61 %",
+      "value": 61.0,
+      "section": "Outdated fronts",
+      "line": 568,
+      "log_line": 70
+    },
+    {
+      "number": "72 %",
+      "value": 72.0,
+      "section": "Outdated fronts",
+      "line": 568,
+      "log_line": 12
+    },
+    {
+      "number": "0.014",
+      "value": 0.014,
+      "section": "Outdated fronts",
+      "line": 569,
+      "log_line": 21
+    },
+    {
+      "number": "0.005",
+      "value": 0.005,
+      "section": "Outdated fronts",
+      "line": 569,
+      "log_line": 65
+    },
+    {
+      "number": "45",
+      "value": 45.0,
+      "section": "Outdated fronts",
+      "line": 569,
+      "log_line": 5
+    },
+    {
+      "number": "82 %",
+      "value": 82.0,
+      "section": "Outdated fronts",
+      "line": 569,
+      "log_line": 17
+    },
+    {
+      "number": "0.008",
+      "value": 0.008,
+      "section": "Outdated fronts",
+      "line": 569,
+      "log_line": 55
+    },
+    {
+      "number": "55",
+      "value": 55.0,
+      "section": "Outdated fronts",
+      "line": 569,
+      "log_line": 60
+    },
+    {
+      "number": "0.005",
+      "value": 0.005,
+      "section": "Outdated fronts",
+      "line": 570,
+      "log_line": 65
+    },
+    {
+      "number": "15",
+      "value": 15.0,
+      "section": "Outdated fronts",
+      "line": 574,
+      "log_line": 37
+    },
+    {
+      "number": "225",
+      "value": 225.0,
+      "section": "Outdated fronts",
+      "line": 574,
+      "log_line": 5
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Outdated fronts",
+      "line": 574,
+      "log_line": 5
+    },
+    {
+      "number": "90",
+      "value": 90.0,
+      "section": "Outdated fronts",
+      "line": 574,
+      "log_line": 7
+    },
+    {
+      "number": "15",
+      "value": 15.0,
+      "section": "Outdated fronts",
+      "line": 579,
+      "log_line": 37
+    },
+    {
+      "number": "225",
+      "value": 225.0,
+      "section": "Outdated fronts",
+      "line": 579,
+      "log_line": 5
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Outdated fronts",
+      "line": 579,
+      "log_line": 5
+    },
+    {
+      "number": "36",
+      "value": 36.0,
+      "section": "Outdated fronts",
+      "line": 579,
+      "log_line": 18
+    },
+    {
+      "number": "60.7",
+      "value": 60.7,
+      "section": "Outdated fronts",
+      "line": 589,
+      "log_line": 70
+    },
+    {
+      "number": "0.0142",
+      "value": 0.0142,
+      "section": "Outdated fronts",
+      "line": 589,
+      "log_line": 70
+    },
+    {
+      "number": "78.8",
+      "value": 78.8,
+      "section": "Outdated fronts",
+      "line": 589,
+      "log_line": 70
+    },
+    {
+      "number": "0.0131",
+      "value": 0.0131,
+      "section": "Outdated fronts",
+      "line": 589,
+      "log_line": 70
+    },
+    {
+      "number": "88.2",
+      "value": 88.2,
+      "section": "Outdated fronts",
+      "line": 589,
+      "log_line": 70
+    },
+    {
+      "number": "0.0003",
+      "value": 0.0003,
+      "section": "Outdated fronts",
+      "line": 589,
+      "log_line": 48
+    },
+    {
+      "number": "84.0",
+      "value": 84.0,
+      "section": "Outdated fronts",
+      "line": 590,
+      "log_line": 71
+    },
+    {
+      "number": "0.0029",
+      "value": 0.0029,
+      "section": "Outdated fronts",
+      "line": 590,
+      "log_line": 71
+    },
+    {
+      "number": "96.7",
+      "value": 96.7,
+      "section": "Outdated fronts",
+      "line": 590,
+      "log_line": 71
+    },
+    {
+      "number": "0.0025",
+      "value": 0.0025,
+      "section": "Outdated fronts",
+      "line": 590,
+      "log_line": 71
+    },
+    {
+      "number": "99.5",
+      "value": 99.5,
+      "section": "Outdated fronts",
+      "line": 590,
+      "log_line": 71
+    },
+    {
+      "number": "2.5",
+      "value": 2.5,
+      "section": "Outdated fronts",
+      "line": 591,
+      "log_line": 5
+    },
+    {
+      "number": "92.5",
+      "value": 92.5,
+      "section": "Outdated fronts",
+      "line": 591,
+      "log_line": 72
+    },
+    {
+      "number": "0.0005",
+      "value": 0.0005,
+      "section": "Outdated fronts",
+      "line": 591,
+      "log_line": 72
+    },
+    {
+      "number": "97.9",
+      "value": 97.9,
+      "section": "Outdated fronts",
+      "line": 591,
+      "log_line": 72
+    },
+    {
+      "number": "0.0003",
+      "value": 0.0003,
+      "section": "Outdated fronts",
+      "line": 591,
+      "log_line": 48
+    },
+    {
+      "number": "99.6",
+      "value": 99.6,
+      "section": "Outdated fronts",
+      "line": 591,
+      "log_line": 72
+    },
+    {
+      "number": "2.5",
+      "value": 2.5,
+      "section": "Outdated fronts",
+      "line": 592,
+      "log_line": 5
+    },
+    {
+      "number": "88.1",
+      "value": 88.1,
+      "section": "Outdated fronts",
+      "line": 592,
+      "log_line": 73
+    },
+    {
+      "number": "0.0031",
+      "value": 0.0031,
+      "section": "Outdated fronts",
+      "line": 592,
+      "log_line": 73
+    },
+    {
+      "number": "90.9",
+      "value": 90.9,
+      "section": "Outdated fronts",
+      "line": 592,
+      "log_line": 73
+    },
+    {
+      "number": "0.0033",
+      "value": 0.0033,
+      "section": "Outdated fronts",
+      "line": 592,
+      "log_line": 73
+    },
+    {
+      "number": "99.4",
+      "value": 99.4,
+      "section": "Outdated fronts",
+      "line": 592,
+      "log_line": 73
+    },
+    {
+      "number": "77.1",
+      "value": 77.1,
+      "section": "Outdated fronts",
+      "line": 593,
+      "log_line": 74
+    },
+    {
+      "number": "0.0033",
+      "value": 0.0033,
+      "section": "Outdated fronts",
+      "line": 593,
+      "log_line": 73
+    },
+    {
+      "number": "91.1",
+      "value": 91.1,
+      "section": "Outdated fronts",
+      "line": 593,
+      "log_line": 74
+    },
+    {
+      "number": "0.0033",
+      "value": 0.0033,
+      "section": "Outdated fronts",
+      "line": 593,
+      "log_line": 73
+    },
+    {
+      "number": "99.4",
+      "value": 99.4,
+      "section": "Outdated fronts",
+      "line": 593,
+      "log_line": 73
+    },
+    {
+      "number": "0.0001",
+      "value": 0.0001,
+      "section": "Outdated fronts",
+      "line": 593,
+      "log_line": 42
+    },
+    {
+      "number": "71.7",
+      "value": 71.7,
+      "section": "Outdated fronts",
+      "line": 594,
+      "log_line": 75
+    },
+    {
+      "number": "0.0045",
+      "value": 0.0045,
+      "section": "Outdated fronts",
+      "line": 594,
+      "log_line": 75
+    },
+    {
+      "number": "89.8",
+      "value": 89.8,
+      "section": "Outdated fronts",
+      "line": 594,
+      "log_line": 75
+    },
+    {
+      "number": "0.0033",
+      "value": 0.0033,
+      "section": "Outdated fronts",
+      "line": 594,
+      "log_line": 73
+    },
+    {
+      "number": "99.2",
+      "value": 99.2,
+      "section": "Outdated fronts",
+      "line": 594,
+      "log_line": 75
+    },
+    {
+      "number": "0.0001",
+      "value": 0.0001,
+      "section": "Outdated fronts",
+      "line": 594,
+      "log_line": 42
+    },
+    {
+      "number": "15",
+      "value": 15.0,
+      "section": "Outdated fronts",
+      "line": 595,
+      "log_line": 37
+    },
+    {
+      "number": "86.9",
+      "value": 86.9,
+      "section": "Outdated fronts",
+      "line": 595,
+      "log_line": 76
+    },
+    {
+      "number": "0.0086",
+      "value": 0.0086,
+      "section": "Outdated fronts",
+      "line": 595,
+      "log_line": 76
+    },
+    {
+      "number": "96.4",
+      "value": 96.4,
+      "section": "Outdated fronts",
+      "line": 595,
+      "log_line": 76
+    },
+    {
+      "number": "0.0020",
+      "value": 0.002,
+      "section": "Outdated fronts",
+      "line": 595,
+      "log_line": 76
+    },
+    {
+      "number": "99.8",
+      "value": 99.8,
+      "section": "Outdated fronts",
+      "line": 595,
+      "log_line": 55
+    },
+    {
+      "number": "45",
+      "value": 45.0,
+      "section": "Outdated fronts",
+      "line": 596,
+      "log_line": 5
+    },
+    {
+      "number": "82.4",
+      "value": 82.4,
+      "section": "Outdated fronts",
+      "line": 596,
+      "log_line": 77
+    },
+    {
+      "number": "0.0080",
+      "value": 0.008,
+      "section": "Outdated fronts",
+      "line": 596,
+      "log_line": 77
+    },
+    {
+      "number": "86.5",
+      "value": 86.5,
+      "section": "Outdated fronts",
+      "line": 596,
+      "log_line": 77
+    },
+    {
+      "number": "0.0102",
+      "value": 0.0102,
+      "section": "Outdated fronts",
+      "line": 596,
+      "log_line": 77
+    },
+    {
+      "number": "99.7",
+      "value": 99.7,
+      "section": "Outdated fronts",
+      "line": 596,
+      "log_line": 49
+    },
+    {
+      "number": "90",
+      "value": 90.0,
+      "section": "Outdated fronts",
+      "line": 597,
+      "log_line": 7
+    },
+    {
+      "number": "74.0",
+      "value": 74.0,
+      "section": "Outdated fronts",
+      "line": 597,
+      "log_line": 78
+    },
+    {
+      "number": "0.0178",
+      "value": 0.0178,
+      "section": "Outdated fronts",
+      "line": 597,
+      "log_line": 78
+    },
+    {
+      "number": "77.0",
+      "value": 77.0,
+      "section": "Outdated fronts",
+      "line": 597,
+      "log_line": 78
+    },
+    {
+      "number": "0.0161",
+      "value": 0.0161,
+      "section": "Outdated fronts",
+      "line": 597,
+      "log_line": 78
+    },
+    {
+      "number": "99.7",
+      "value": 99.7,
+      "section": "Outdated fronts",
+      "line": 597,
+      "log_line": 49
+    },
+    {
+      "number": "25",
+      "value": 25.0,
+      "section": "Outdated fronts",
+      "line": 599,
+      "log_line": 5
+    },
+    {
+      "number": "36.3",
+      "value": 36.3,
+      "section": "Outdated fronts",
+      "line": 599,
+      "log_line": 79
+    },
+    {
+      "number": "0.0783",
+      "value": 0.0783,
+      "section": "Outdated fronts",
+      "line": 599,
+      "log_line": 79
+    },
+    {
+      "number": "67.9",
+      "value": 67.9,
+      "section": "Outdated fronts",
+      "line": 599,
+      "log_line": 79
+    },
+    {
+      "number": "0.0064",
+      "value": 0.0064,
+      "section": "Outdated fronts",
+      "line": 599,
+      "log_line": 79
+    },
+    {
+      "number": "80.5",
+      "value": 80.5,
+      "section": "Outdated fronts",
+      "line": 599,
+      "log_line": 79
+    },
+    {
+      "number": "0.0023",
+      "value": 0.0023,
+      "section": "Outdated fronts",
+      "line": 599,
+      "log_line": 79
+    },
+    {
+      "number": "25",
+      "value": 25.0,
+      "section": "Outdated fronts",
+      "line": 600,
+      "log_line": 5
+    },
+    {
+      "number": "36.3",
+      "value": 36.3,
+      "section": "Outdated fronts",
+      "line": 600,
+      "log_line": 79
+    },
+    {
+      "number": "0.0396",
+      "value": 0.0396,
+      "section": "Outdated fronts",
+      "line": 600,
+      "log_line": 80
+    },
+    {
+      "number": "58.5",
+      "value": 58.5,
+      "section": "Outdated fronts",
+      "line": 600,
+      "log_line": 80
+    },
+    {
+      "number": "0.0253",
+      "value": 0.0253,
+      "section": "Outdated fronts",
+      "line": 600,
+      "log_line": 80
+    },
+    {
+      "number": "78.5",
+      "value": 78.5,
+      "section": "Outdated fronts",
+      "line": 600,
+      "log_line": 80
+    },
+    {
+      "number": "0.0008",
+      "value": 0.0008,
+      "section": "Outdated fronts",
+      "line": 600,
+      "log_line": 80
+    },
+    {
+      "number": "97.6",
+      "value": 97.6,
+      "section": "Outdated fronts",
+      "line": 602,
+      "log_line": 48
+    },
+    {
+      "number": "0.0003",
+      "value": 0.0003,
+      "section": "Outdated fronts",
+      "line": 602,
+      "log_line": 48
+    },
+    {
+      "number": "97.0",
+      "value": 97.0,
+      "section": "Outdated fronts",
+      "line": 603,
+      "log_line": 53
+    },
+    {
+      "number": "0.0004",
+      "value": 0.0004,
+      "section": "Outdated fronts",
+      "line": 603,
+      "log_line": 53
+    },
+    {
+      "number": "45",
+      "value": 45.0,
+      "section": "Outdated fronts",
+      "line": 608,
+      "log_line": 5
+    },
+    {
+      "number": "0.0006",
+      "value": 0.0006,
+      "section": "Outdated fronts",
+      "line": 609,
+      "log_line": 66
+    },
+    {
+      "number": "0.0001",
+      "value": 0.0001,
+      "section": "Outdated fronts",
+      "line": 609,
+      "log_line": 42
+    },
+    {
+      "number": "25",
+      "value": 25.0,
+      "section": "Outdated fronts",
+      "line": 612,
+      "log_line": 5
+    },
+    {
+      "number": "36 %",
+      "value": 36.0,
+      "section": "Outdated fronts",
+      "line": 612,
+      "log_line": 18
+    },
+    {
+      "number": "0.002",
+      "value": 0.002,
+      "section": "Outdated fronts",
+      "line": 612,
+      "log_line": 46
+    },
+    {
+      "number": "99 %",
+      "value": 99.0,
+      "section": "Outdated fronts",
+      "line": 613,
+      "log_line": 45
+    },
+    {
+      "number": "0.0001",
+      "value": 0.0001,
+      "section": "Outdated fronts",
+      "line": 613,
+      "log_line": 42
+    },
+    {
+      "number": "90",
+      "value": 90.0,
+      "section": "Selection rule and multipliers",
+      "line": 619,
+      "log_line": 7
+    },
+    {
+      "number": "54",
+      "value": 54.0,
+      "section": "Selection rule and multipliers",
+      "line": 619,
+      "log_line": 5
+    },
+    {
+      "number": "10,368",
+      "value": 10368.0,
+      "section": "Selection rule and multipliers",
+      "line": 620,
+      "log_line": 82
+    },
+    {
+      "number": "54",
+      "value": 54.0,
+      "section": "Selection rule and multipliers",
+      "line": 624,
+      "log_line": 5
+    },
+    {
+      "number": "2,566",
+      "value": 2566.0,
+      "section": "Selection rule and multipliers",
+      "line": 624,
+      "log_line": 30
+    },
+    {
+      "number": "10,368",
+      "value": 10368.0,
+      "section": "Selection rule and multipliers",
+      "line": 630,
+      "log_line": 82
+    },
+    {
+      "number": "167",
+      "value": 167.0,
+      "section": "Selection rule and multipliers",
+      "line": 632,
+      "log_line": 84
+    },
+    {
+      "number": "0.0",
+      "value": 0.0,
+      "section": "Selection rule and multipliers",
+      "line": 632,
+      "log_line": 17
+    },
+    {
+      "number": "118",
+      "value": 118.0,
+      "section": "Selection rule and multipliers",
+      "line": 633,
+      "log_line": 85
+    },
+    {
+      "number": "4.3",
+      "value": 4.3,
+      "section": "Selection rule and multipliers",
+      "line": 633,
+      "log_line": 85
+    },
+    {
+      "number": "108",
+      "value": 108.0,
+      "section": "Selection rule and multipliers",
+      "line": 634,
+      "log_line": 86
+    },
+    {
+      "number": "19.7",
+      "value": 19.7,
+      "section": "Selection rule and multipliers",
+      "line": 634,
+      "log_line": 86
+    },
+    {
+      "number": "398",
+      "value": 398.0,
+      "section": "Selection rule and multipliers",
+      "line": 635,
+      "log_line": 87
+    },
+    {
+      "number": "30.9",
+      "value": 30.9,
+      "section": "Selection rule and multipliers",
+      "line": 635,
+      "log_line": 87
+    },
+    {
+      "number": "187",
+      "value": 187.0,
+      "section": "Selection rule and multipliers",
+      "line": 636,
+      "log_line": 27
+    },
+    {
+      "number": "2.0",
+      "value": 2.0,
+      "section": "Selection rule and multipliers",
+      "line": 636,
+      "log_line": 6
+    },
+    {
+      "number": "14",
+      "value": 14.0,
+      "section": "Selection rule and multipliers",
+      "line": 641,
+      "log_line": 28
+    },
+    {
+      "number": "54",
+      "value": 54.0,
+      "section": "Selection rule and multipliers",
+      "line": 641,
+      "log_line": 5
+    },
+    {
+      "number": "12",
+      "value": 12.0,
+      "section": "Selection rule and multipliers",
+      "line": 641,
+      "log_line": 20
+    },
+    {
+      "number": "21",
+      "value": 21.0,
+      "section": "Selection rule and multipliers",
+      "line": 641,
+      "log_line": 94
+    },
+    {
+      "number": "0.8 %",
+      "value": 0.8,
+      "section": "Selection rule and multipliers",
+      "line": 642,
+      "log_line": 55
+    },
+    {
+      "number": "2.2 %",
+      "value": 2.2,
+      "section": "Selection rule and multipliers",
+      "line": 642,
+      "log_line": 92
+    },
+    {
+      "number": "0.02 %",
+      "value": 0.02,
+      "section": "Selection rule and multipliers",
+      "line": 642,
+      "log_line": 17
+    },
+    {
+      "number": "11 %",
+      "value": 11.0,
+      "section": "Selection rule and multipliers",
+      "line": 642,
+      "log_line": 11
+    },
+    {
+      "number": "59 %",
+      "value": 59.0,
+      "section": "Selection rule and multipliers",
+      "line": 642,
+      "log_line": 28
+    },
+    {
+      "number": "54",
+      "value": 54.0,
+      "section": "Selection rule and multipliers",
+      "line": 646,
+      "log_line": 5
+    },
+    {
+      "number": "0.8",
+      "value": 0.8,
+      "section": "Selection rule and multipliers",
+      "line": 653,
+      "log_line": 92
+    },
+    {
+      "number": "5.2",
+      "value": 5.2,
+      "section": "Selection rule and multipliers",
+      "line": 653,
+      "log_line": 92
+    },
+    {
+      "number": "1.4",
+      "value": 1.4,
+      "section": "Selection rule and multipliers",
+      "line": 653,
+      "log_line": 12
+    },
+    {
+      "number": "5.3",
+      "value": 5.3,
+      "section": "Selection rule and multipliers",
+      "line": 653,
+      "log_line": 92
+    },
+    {
+      "number": "2.2",
+      "value": 2.2,
+      "section": "Selection rule and multipliers",
+      "line": 653,
+      "log_line": 92
+    },
+    {
+      "number": "5.5",
+      "value": 5.5,
+      "section": "Selection rule and multipliers",
+      "line": 653,
+      "log_line": 92
+    },
+    {
+      "number": "0.0",
+      "value": 0.0,
+      "section": "Selection rule and multipliers",
+      "line": 654,
+      "log_line": 17
+    },
+    {
+      "number": "1.2",
+      "value": 1.2,
+      "section": "Selection rule and multipliers",
+      "line": 654,
+      "log_line": 93
+    },
+    {
+      "number": "0.3",
+      "value": 0.3,
+      "section": "Selection rule and multipliers",
+      "line": 654,
+      "log_line": 11
+    },
+    {
+      "number": "1.4",
+      "value": 1.4,
+      "section": "Selection rule and multipliers",
+      "line": 654,
+      "log_line": 12
+    },
+    {
+      "number": "8.8",
+      "value": 8.8,
+      "section": "Selection rule and multipliers",
+      "line": 654,
+      "log_line": 93
+    },
+    {
+      "number": "12.4",
+      "value": 12.4,
+      "section": "Selection rule and multipliers",
+      "line": 654,
+      "log_line": 93
+    },
+    {
+      "number": "0.0",
+      "value": 0.0,
+      "section": "Selection rule and multipliers",
+      "line": 655,
+      "log_line": 17
+    },
+    {
+      "number": "0.0",
+      "value": 0.0,
+      "section": "Selection rule and multipliers",
+      "line": 655,
+      "log_line": 17
+    },
+    {
+      "number": "0.1",
+      "value": 0.1,
+      "section": "Selection rule and multipliers",
+      "line": 655,
+      "log_line": 19
+    },
+    {
+      "number": "0.2",
+      "value": 0.2,
+      "section": "Selection rule and multipliers",
+      "line": 655,
+      "log_line": 11
+    },
+    {
+      "number": "11.2",
+      "value": 11.2,
+      "section": "Selection rule and multipliers",
+      "line": 655,
+      "log_line": 94
+    },
+    {
+      "number": "18.6",
+      "value": 18.6,
+      "section": "Selection rule and multipliers",
+      "line": 655,
+      "log_line": 94
+    },
+    {
+      "number": "0.0",
+      "value": 0.0,
+      "section": "Selection rule and multipliers",
+      "line": 656,
+      "log_line": 17
+    },
+    {
+      "number": "0.1",
+      "value": 0.1,
+      "section": "Selection rule and multipliers",
+      "line": 656,
+      "log_line": 19
+    },
+    {
+      "number": "0.1",
+      "value": 0.1,
+      "section": "Selection rule and multipliers",
+      "line": 656,
+      "log_line": 19
+    },
+    {
+      "number": "0.2",
+      "value": 0.2,
+      "section": "Selection rule and multipliers",
+      "line": 656,
+      "log_line": 11
+    },
+    {
+      "number": "11.5",
+      "value": 11.5,
+      "section": "Selection rule and multipliers",
+      "line": 656,
+      "log_line": 95
+    },
+    {
+      "number": "18.8",
+      "value": 18.8,
+      "section": "Selection rule and multipliers",
+      "line": 656,
+      "log_line": 27
+    },
+    {
+      "number": "87 %",
+      "value": 87.0,
+      "section": "Selection rule and multipliers",
+      "line": 661,
+      "log_line": 76
+    },
+    {
+      "number": "65 %",
+      "value": 65.0,
+      "section": "Selection rule and multipliers",
+      "line": 661,
+      "log_line": 99
+    },
+    {
+      "number": "87 %",
+      "value": 87.0,
+      "section": "Selection rule and multipliers",
+      "line": 661,
+      "log_line": 76
+    },
+    {
+      "number": "1.07",
+      "value": 1.07,
+      "section": "Selection rule and multipliers",
+      "line": 662,
+      "log_line": 100
+    },
+    {
+      "number": "2.6 %",
+      "value": 2.6,
+      "section": "Selection rule and multipliers",
+      "line": 662,
+      "log_line": 100
+    },
+    {
+      "number": "25 %",
+      "value": 25.0,
+      "section": "Selection rule and multipliers",
+      "line": 662,
+      "log_line": 5
+    },
+    {
+      "number": "54",
+      "value": 54.0,
+      "section": "Selection rule and multipliers",
+      "line": 664,
+      "log_line": 5
+    },
+    {
+      "number": "88 %",
+      "value": 88.0,
+      "section": "Selection rule and multipliers",
+      "line": 664,
+      "log_line": 35
+    },
+    {
+      "number": "99.9 %",
+      "value": 99.9,
+      "section": "Selection rule and multipliers",
+      "line": 664,
+      "log_line": 44
+    },
+    {
+      "number": "0.5",
+      "value": 0.5,
+      "section": "Plausibility of the inputs",
+      "line": 669,
+      "log_line": 11
+    },
+    {
+      "number": "1.5",
+      "value": 1.5,
+      "section": "Plausibility of the inputs",
+      "line": 669,
+      "log_line": 5
+    },
+    {
+      "number": "72",
+      "value": 72.0,
+      "section": "Plausibility of the inputs",
+      "line": 669,
+      "log_line": 12
+    },
+    {
+      "number": "200",
+      "value": 200.0,
+      "section": "Plausibility of the inputs",
+      "line": 669,
+      "log_line": 4
+    },
+    {
+      "number": "78.7 %",
+      "value": 78.7,
+      "section": "Plausibility of the inputs",
+      "line": 669,
+      "log_line": 56
+    },
+    {
+      "number": "58 %",
+      "value": 58.0,
+      "section": "Plausibility of the inputs",
+      "line": 669,
+      "log_line": 60
+    },
+    {
+      "number": "61 %",
+      "value": 61.0,
+      "section": "Plausibility of the inputs",
+      "line": 670,
+      "log_line": 70
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Plausibility of the inputs",
+      "line": 672,
+      "log_line": 3
+    },
+    {
+      "number": "186",
+      "value": 186.0,
+      "section": "Plausibility of the inputs",
+      "line": 672,
+      "log_line": 27
+    },
+    {
+      "number": "558",
+      "value": 558.0,
+      "section": "Plausibility of the inputs",
+      "line": 672,
+      "log_line": 102
+    },
+    {
+      "number": "56",
+      "value": 56.0,
+      "section": "Plausibility of the inputs",
+      "line": 672,
+      "log_line": 102
+    },
+    {
+      "number": "2.9 %",
+      "value": 2.9,
+      "section": "Plausibility of the inputs",
+      "line": 672,
+      "log_line": 59
+    },
+    {
+      "number": "2.4 %",
+      "value": 2.4,
+      "section": "Plausibility of the inputs",
+      "line": 673,
+      "log_line": 102
+    },
+    {
+      "number": "1.41",
+      "value": 1.41,
+      "section": "Plausibility of the inputs",
+      "line": 673,
+      "log_line": 92
+    },
+    {
+      "number": "95 %",
+      "value": 95.0,
+      "section": "Plausibility of the inputs",
+      "line": 673,
+      "log_line": 18
+    },
+    {
+      "number": "1.31",
+      "value": 1.31,
+      "section": "Plausibility of the inputs",
+      "line": 673,
+      "log_line": 70
+    },
+    {
+      "number": "1.51",
+      "value": 1.51,
+      "section": "Plausibility of the inputs",
+      "line": 673,
+      "log_line": 102
+    },
+    {
+      "number": "1.5",
+      "value": 1.5,
+      "section": "Plausibility of the inputs",
+      "line": 673,
+      "log_line": 5
+    },
+    {
+      "number": "0.13",
+      "value": 0.13,
+      "section": "Plausibility of the inputs",
+      "line": 673,
+      "log_line": 102
+    },
+    {
+      "number": "0.05",
+      "value": 0.05,
+      "section": "Plausibility of the inputs",
+      "line": 673,
+      "log_line": 102
+    },
+    {
+      "number": "36 %",
+      "value": 36.0,
+      "section": "Plausibility of the inputs",
+      "line": 673,
+      "log_line": 18
+    },
+    {
+      "number": "1 %",
+      "value": 1.0,
+      "section": "Plausibility of the inputs",
+      "line": 676,
+      "log_line": 3
+    },
+    {
+      "number": "180,119",
+      "value": 180119.0,
+      "section": "Plausibility of the inputs",
+      "line": 676,
+      "log_line": 103
+    },
+    {
+      "number": "176",
+      "value": 176.0,
+      "section": "Plausibility of the inputs",
+      "line": 676,
+      "log_line": 103
+    },
+    {
+      "number": "5,766",
+      "value": 5766.0,
+      "section": "Plausibility of the inputs",
+      "line": 677,
+      "log_line": 103
+    },
+    {
+      "number": "16",
+      "value": 16.0,
+      "section": "Plausibility of the inputs",
+      "line": 679,
+      "log_line": 37
+    },
+    {
+      "number": "16",
+      "value": 16.0,
+      "section": "Plausibility of the inputs",
+      "line": 679,
+      "log_line": 37
+    },
+    {
+      "number": "95",
+      "value": 95.0,
+      "section": "Plausibility of the inputs",
+      "line": 679,
+      "log_line": 18
+    },
+    {
+      "number": "0.56",
+      "value": 0.56,
+      "section": "Plausibility of the inputs",
+      "line": 679,
+      "log_line": 104
+    },
+    {
+      "number": "18",
+      "value": 18.0,
+      "section": "Limits",
+      "line": 699,
+      "log_line": 5
+    },
+    {
+      "number": "200",
+      "value": 200.0,
+      "section": "Limits",
+      "line": 699,
+      "log_line": 4
+    },
+    {
+      "number": "0.15",
+      "value": 0.15,
+      "section": "Conclusion",
+      "line": 703,
+      "log_line": 37
+    },
+    {
+      "number": "100",
+      "value": 100.0,
+      "section": "Conclusion",
+      "line": 703,
+      "log_line": 3
+    },
+    {
+      "number": "0.0005",
+      "value": 0.0005,
+      "section": "Conclusion",
+      "line": 704,
+      "log_line": 72
+    },
+    {
+      "number": "55",
+      "value": 55.0,
+      "section": "Conclusion",
+      "line": 705,
+      "log_line": 60
+    },
+    {
+      "number": "45",
+      "value": 45.0,
+      "section": "Conclusion",
+      "line": 705,
+      "log_line": 5
+    },
+    {
+      "number": "5.6",
+      "value": 5.6,
+      "section": "Declaration on the use of AI tools",
+      "line": 715,
+      "log_line": 27
+    }
+  ],
+  "unmatched": [
+    {
+      "number": "603110",
+      "value": 603110.0,
+      "section": "(front matter)",
+      "line": 34
+    },
+    {
+      "number": "44",
+      "value": 44.0,
+      "section": "(front matter)",
+      "line": 34
+    },
+    {
+      "number": "27469700",
+      "value": 27469700.0,
+      "section": "(front matter)",
+      "line": 34
+    },
+    {
+      "number": "0.11",
+      "value": 0.11,
+      "section": "Abstract",
+      "line": 48
+    },
+    {
+      "number": "29 %",
+      "value": 29.0,
+      "section": "Abstract",
+      "line": 49
+    },
+    {
+      "number": "120",
+      "value": 120.0,
+      "section": "Lattice",
+      "line": 167
+    },
+    {
+      "number": "900",
+      "value": 900.0,
+      "section": "Lattice",
+      "line": 172
+    },
+    {
+      "number": "150",
+      "value": 150.0,
+      "section": "Arc costs",
+      "line": 205
+    },
+    {
+      "number": "0.80",
+      "value": 0.8,
+      "section": "Arc costs",
+      "line": 205
+    },
+    {
+      "number": "12.983",
+      "value": 12.983,
+      "section": "Instances",
+      "line": 412
+    },
+    {
+      "number": "80.259",
+      "value": 80.259,
+      "section": "Instances",
+      "line": 412
+    },
+    {
+      "number": "13.042",
+      "value": 13.042,
+      "section": "Instances",
+      "line": 413
+    },
+    {
+      "number": "80.234",
+      "value": 80.234,
+      "section": "Instances",
+      "line": 413
+    },
+    {
+      "number": "13.012",
+      "value": 13.012,
+      "section": "Instances",
+      "line": 414
+    },
+    {
+      "number": "80.205",
+      "value": 80.205,
+      "section": "Instances",
+      "line": 414
+    },
+    {
+      "number": "13.085",
+      "value": 13.085,
+      "section": "Instances",
+      "line": 415
+    },
+    {
+      "number": "80.210",
+      "value": 80.21,
+      "section": "Instances",
+      "line": 415
+    },
+    {
+      "number": "12.972",
+      "value": 12.972,
+      "section": "Instances",
+      "line": 416
+    },
+    {
+      "number": "80.218",
+      "value": 80.218,
+      "section": "Instances",
+      "line": 416
+    },
+    {
+      "number": "12.901",
+      "value": 12.901,
+      "section": "Instances",
+      "line": 417
+    },
+    {
+      "number": "80.228",
+      "value": 80.228,
+      "section": "Instances",
+      "line": 417
+    },
+    {
+      "number": "500",
+      "value": 500.0,
+      "section": "Methods compared",
+      "line": 427
+    },
+    {
+      "number": "8.80",
+      "value": 8.8,
+      "section": "An example",
+      "line": 454
+    },
+    {
+      "number": "13.5",
+      "value": 13.5,
+      "section": "An example",
+      "line": 454
+    },
+    {
+      "number": "6.4 %",
+      "value": 6.4,
+      "section": "An example",
+      "line": 454
+    },
+    {
+      "number": "17 %",
+      "value": 17.0,
+      "section": "An example",
+      "line": 454
+    },
+    {
+      "number": "35 %",
+      "value": 35.0,
+      "section": "Size and cost of the exact front",
+      "line": 479
+    },
+    {
+      "number": "900",
+      "value": 900.0,
+      "section": "Conclusion",
+      "line": 703
+    }
+  ],
+  "summary": {
+    "checked": 490,
+    "matched": 462,
+    "unmatched": 28,
+    "min_int": 10,
+    "abs_tol": 0.0,
+    "rel_tol": 0.0
+  }
+}
