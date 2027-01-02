@@ -15,6 +15,12 @@ Sem_8/**/*.log
 Sem_8/**/*.out
 Sem_8/**/*.toc
 
+# Secrets
+.env
+
+# RAIRO audit (local only)
+Sem_8/Journal_Submission/rairo/pipeline/claim_audit/
+
 # OS junk
 .DS_Store
 

@@ -19,8 +19,8 @@ Written from scratch in January 2027.
    and then correct the declaration in the paper. The policy also bars AI-generated figures: redraw the concept diagram yourselves or ask the
    editorial office whether a diagram from AI-written PlantUML code is allowed. If in doubt, ask the editorial office first. The publisher can reject or retract a paper over this.
 2. Settle the red notes in the PDF: funding, AI declaration, conflict of interest, licence and DOI.
-3. Check the repository and its whole history for secrets before giving reviewers the link. `.env` is tracked in git and holds the OpenTopography
-   key: create a new key, disable the old one, and stop tracking the file. Removing the file alone does not remove it from the history.
+3. Check the repository and its whole history for secrets before giving reviewers the link. `.env` with the OpenTopography key is
+   no longer tracked, but old commits still contain it: create a new key and disable the old one.
 4. Add a licence to the repository, archive a release (for example on Zenodo) and put the DOI in the Data Availability Statement and in the
    repository reference. `Implementation/outputs/benchmarks_real_full_v3/cases/` is ignored by git but the scripts need it, so include it in the archive.
 5. All authors, including the guide: agree to be an author, and confirm the order, the spelling of names and the corresponding author. Each author links their ORCID in the submission system.
