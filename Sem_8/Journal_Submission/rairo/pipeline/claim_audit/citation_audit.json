@@ -1,0 +1,648 @@
+{
+ "audits": [
+  {
+   "claim_id": "C009",
+   "cite_key": "popso",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 5, after Eq. (7)"
+   },
+   "notes": "Phrase matches word for word."
+  },
+  {
+   "claim_id": "C012",
+   "cite_key": "hernandez14",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C013",
+   "cite_key": "murray",
+   "verdict": "cannot_verify",
+   "notes": "No abstract or text available."
+  },
+  {
+   "claim_id": "C013",
+   "cite_key": "otto",
+   "verdict": "partially_supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "Survey of optimisation for civil drone use in general, not only delivery with many customers."
+  },
+  {
+   "claim_id": "C014",
+   "cite_key": "cengiz",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C015",
+   "cite_key": "popso",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 5, Eq. (4); p. 9, Eqs. (15)-(19); p. 2"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C016",
+   "cite_key": "duong",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 1, abstract; p. 3"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C016",
+   "cite_key": "phung",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 4, Eq. (9)"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C017",
+   "cite_key": "coello",
+   "verdict": "partially_supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "Each is a general scheme. That most drone variants build on them is the authors' own observation and is not in the source."
+  },
+  {
+   "claim_id": "C017",
+   "cite_key": "deb",
+   "verdict": "partially_supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "Each is a general scheme. That most drone variants build on them is the authors' own observation and is not in the source."
+  },
+  {
+   "claim_id": "C017",
+   "cite_key": "raquel",
+   "verdict": "partially_supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "Each is a general scheme. That most drone variants build on them is the authors' own observation and is not in the source."
+  },
+  {
+   "claim_id": "C018",
+   "cite_key": "hohmann",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C019",
+   "cite_key": "coelho",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "Abstract text seen in search results only; the page itself was blocked."
+  },
+  {
+   "claim_id": "C020",
+   "cite_key": "hernandez14",
+   "verdict": "partially_supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "The abstract compares the solutions found with an estimated Pareto front. 'Returned the full front' is stronger than that. Full text not read."
+  },
+  {
+   "claim_id": "C021",
+   "cite_key": "primatesta",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "Abstract text seen in search results only; the page itself was blocked."
+  },
+  {
+   "claim_id": "C022",
+   "cite_key": "zhang",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "Abstract text seen in search results only; the page itself was blocked. A corrigendum exists (Transp. Res. D 115, 103609, 2023)."
+  },
+  {
+   "claim_id": "C023",
+   "cite_key": "dorling",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 1, abstract; p. 2"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C023",
+   "cite_key": "stolaroff",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "An author correction exists (Nat. Commun. 9, 1054, 2018)."
+  },
+  {
+   "claim_id": "C024",
+   "cite_key": "amukele",
+   "verdict": "partially_supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "Flown samples were compared with samples that were driven to the field and then stayed on the ground, not with ground transport as such."
+  },
+  {
+   "claim_id": "C024",
+   "cite_key": "oakey",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 1, abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C024",
+   "cite_key": "stierlin",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C024",
+   "cite_key": "theobald",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 1, abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C026",
+   "cite_key": "hansen",
+   "verdict": "cannot_verify",
+   "notes": "Page behind a login. Later papers describe it this way."
+  },
+  {
+   "claim_id": "C026",
+   "cite_key": "martins",
+   "verdict": "cannot_verify",
+   "notes": "No abstract or text available. Later papers describe it this way."
+  },
+  {
+   "claim_id": "C027",
+   "cite_key": "hansen",
+   "verdict": "cannot_verify",
+   "notes": "Page behind a login. Salzman et al. (p. 2) cite it for the exponential number of efficient paths."
+  },
+  {
+   "claim_id": "C027",
+   "cite_key": "serafini",
+   "verdict": "cannot_verify",
+   "notes": "Page behind a login. Salzman et al. (p. 2) cite it for NP-hardness."
+  },
+  {
+   "claim_id": "C028",
+   "cite_key": "papa",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C028",
+   "cite_key": "warburton",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C029",
+   "cite_key": "raith",
+   "verdict": "partially_supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 20, Table 4"
+   },
+   "notes": "Road networks there have 3 to 10 efficient cost vectors on average and 22 at most, but with two objectives only. The text does not say so."
+  },
+  {
+   "claim_id": "C030",
+   "cite_key": "stewart",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C031",
+   "cite_key": "mandow",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 2"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C032",
+   "cite_key": "hernandezbi",
+   "verdict": "cannot_verify",
+   "notes": "Not read. Salzman et al. (p. 4) describe it this way."
+  },
+  {
+   "claim_id": "C032",
+   "cite_key": "ltmoa",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 1, abstract; p. 7, Table 4"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C032",
+   "cite_key": "pulido",
+   "verdict": "cannot_verify",
+   "notes": "Not read. Salzman et al. (pp. 3-4) and Hernandez et al. 2023 (p. 3) describe it this way."
+  },
+  {
+   "claim_id": "C032",
+   "cite_key": "ren22",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 1, abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C032",
+   "cite_key": "ren25",
+   "verdict": "cannot_verify",
+   "notes": "Publisher blocks automated access; no abstract available."
+  },
+  {
+   "claim_id": "C033",
+   "cite_key": "mdlc21",
+   "verdict": "cannot_verify",
+   "notes": "Not read. The abstract of the T-MDA paper says it builds on it."
+  },
+  {
+   "claim_id": "C033",
+   "cite_key": "mdlc23",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 4, Alg. 1"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C034",
+   "cite_key": "salzman",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 1, abstract; pp. 3-4"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C035",
+   "cite_key": "das",
+   "verdict": "cannot_verify",
+   "notes": "Page behind a login."
+  },
+  {
+   "claim_id": "C035",
+   "cite_key": "ehrgottbook",
+   "verdict": "cannot_verify",
+   "notes": "Book, no text available."
+  },
+  {
+   "claim_id": "C035",
+   "cite_key": "geoffrion",
+   "verdict": "cannot_verify",
+   "notes": "No abstract or text available."
+  },
+  {
+   "claim_id": "C035",
+   "cite_key": "marler",
+   "verdict": "cannot_verify",
+   "notes": "Page behind a login."
+  },
+  {
+   "claim_id": "C036",
+   "cite_key": "steuer",
+   "verdict": "cannot_verify",
+   "notes": "Page behind a login. Later work credits the augmented or lexicographic form with this property; the plain weighted distance can also return weakly efficient solutions."
+  },
+  {
+   "claim_id": "C037",
+   "cite_key": "branke",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "Abstract text seen in search results only; the page itself was blocked."
+  },
+  {
+   "claim_id": "C037",
+   "cite_key": "topsis",
+   "verdict": "cannot_verify",
+   "notes": "Book, no text available."
+  },
+  {
+   "claim_id": "C038",
+   "cite_key": "ehrgott",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "Abstract text seen in search results only; the page itself was blocked."
+  },
+  {
+   "claim_id": "C039",
+   "cite_key": "botros",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 6, Def. 1 and Problem 1"
+   },
+   "notes": "Their regret is on unscaled costs and they minimise its maximum; the paper scales the costs and reports mean and maximum."
+  },
+  {
+   "claim_id": "C040",
+   "cite_key": "brockhoff",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C041",
+   "cite_key": "milgrom",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C046",
+   "cite_key": "osm",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C049",
+   "cite_key": "dijkstra",
+   "verdict": "cannot_verify",
+   "notes": "No abstract or text available; standard reference."
+  },
+  {
+   "claim_id": "C050",
+   "cite_key": "mandow",
+   "verdict": "partially_supported",
+   "locator": {
+    "type": "page",
+    "value": "pp. 4, 11"
+   },
+   "notes": "NAMOA* returns all nondominated paths. One route per cost vector follows from discarding equal labels, which is this paper's own rule."
+  },
+  {
+   "claim_id": "C051",
+   "cite_key": "marler",
+   "verdict": "cannot_verify",
+   "notes": "Page behind a login."
+  },
+  {
+   "claim_id": "C051",
+   "cite_key": "popso",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 5, Eqs. (5) and (7)"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C054",
+   "cite_key": "ehrgott",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "Abstract text seen in search results only; the page itself was blocked."
+  },
+  {
+   "claim_id": "C057",
+   "cite_key": "zitzler03",
+   "verdict": "cannot_verify",
+   "notes": "The abstract does not give the definition; full text not read."
+  },
+  {
+   "claim_id": "C066",
+   "cite_key": "ltmoa",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 4, Alg. 5"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C066",
+   "cite_key": "mandow",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "pp. 4-6"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C066",
+   "cite_key": "mdlc23",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 4, Alg. 1"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C066",
+   "cite_key": "ren22",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 2, Alg. 1"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C066",
+   "cite_key": "ren25",
+   "verdict": "cannot_verify",
+   "notes": "Publisher blocks automated access; no abstract available."
+  },
+  {
+   "claim_id": "C068",
+   "cite_key": "pymoo",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C068",
+   "cite_key": "raquel",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C070",
+   "cite_key": "popso",
+   "verdict": "partially_supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 5, Eq. (4); p. 9, Eqs. (18)-(19); p. 22"
+   },
+   "notes": "Five cost terms and public code confirmed. Free waypoints in continuous space are not stated outright; they are inferred from the position update and from the waypoints uploaded for the flight test (p. 15)."
+  },
+  {
+   "claim_id": "C072",
+   "cite_key": "zitzler99",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 4"
+   },
+   "notes": "The source gives the volume itself; the ratio is the authors' own step."
+  },
+  {
+   "claim_id": "C093",
+   "cite_key": "warburton",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C139",
+   "cite_key": "rodrigues",
+   "verdict": "partially_supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": "The source has 209 flights. The 186 used here are a subset, and the paper does not say how they were chosen."
+  },
+  {
+   "claim_id": "C148",
+   "cite_key": "duong",
+   "verdict": "supported",
+   "locator": {
+    "type": "page",
+    "value": "p. 1, abstract"
+   },
+   "notes": ""
+  },
+  {
+   "claim_id": "C155",
+   "cite_key": "repo",
+   "verdict": "partially_supported",
+   "locator": {
+    "type": "section",
+    "value": "README and .gitignore"
+   },
+   "notes": "Public, but the exact fronts and the map cache are git-ignored, so the result files are not all there and the scripts cannot be rerun from a clone."
+  },
+  {
+   "claim_id": "C156",
+   "cite_key": "repo",
+   "verdict": "partially_supported",
+   "locator": {
+    "type": "section",
+    "value": "README and .gitignore"
+   },
+   "notes": "Public, but the exact fronts and the map cache are git-ignored, so the result files are not all there and the scripts cannot be rerun from a clone."
+  },
+  {
+   "claim_id": "C157",
+   "cite_key": "rodrigues",
+   "verdict": "supported",
+   "locator": {
+    "type": "section",
+    "value": "Abstract"
+   },
+   "notes": ""
+  }
+ ]
+}
