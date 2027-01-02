@@ -9,6 +9,7 @@ Written from scratch in January 2027.
 | `figures/` | concept diagram and four plots, PDF for LaTeX and PNG for viewing |
 | `diagrams/` | PlantUML source of the concept diagram; `bash render.sh` inside the folder redraws it |
 | `scripts/`, `data/` | analysis and its results; every number in the paper comes from here or from the project reports named in `pipeline/inputs/experimental_log.md` |
+| `protected_terms.json` | terms, names, numbers and limits that must stay unchanged when the text is reworded; give it to any person or tool that rewrites the paper |
 | `pipeline/` | PaperOrchestra inputs, outline, review log |
 
 ## Before you submit

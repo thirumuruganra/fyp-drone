@@ -1,0 +1,118 @@
+{
+  "about": "Wording that must survive any rewrite of rairo_or_manuscript.tex and cover_letter.tex. Terms are written as in the LaTeX source.",
+  "how_to_use": [
+    "Rewrite the sentence around a protected item, never the item itself. Capital letters at the start of a sentence and plurals are fine.",
+    "Repeat a technical term instead of varying it. In this paper a second word reads as a second concept.",
+    "'not' lists tempting replacements that would change the meaning. They are wrong only in place of the term; some are correct elsewhere.",
+    "Do not touch anything in 'regions' or anything that matches 'patterns'.",
+    "'claims' are limits that keep a sentence true. The sentence may be reworded, but the limit has to stay in it."
+  ],
+
+  "regions": [
+    {"what": "Everything before \\begin{abstract}", "why": "Title, author names, affiliation, MSC codes and keywords. The title is repeated in the cover letter."},
+    {"what": "All mathematics: $...$, \\[...\\], equation, align*", "why": "Symbols are defined once and used in the proofs."},
+    {"what": "Statements and proofs of the four propositions", "why": "Each condition is needed for the proof. Change them only by hand and recheck the proof."},
+    {"what": "Table bodies and the algorithm", "why": "Values come from data/."},
+    {"what": "thebibliography", "why": "Titles and names are quoted from the sources, including spellings such as 'connexion' and 'Tchebycheff'."},
+    {"what": "The quotation from the cited planner: ``typically determined empirically based on mission priorities''", "why": "Verbatim quotation."},
+    {"what": "Declaration on the use of AI tools", "why": "Must state what was really done. The authors update it themselves; do not remove or soften it for style."}
+  ],
+
+  "patterns": [
+    {"regex": "\\\\(?:cite|ref|eqref|label|bibitem|includegraphics|input|url)(?:\\[[^\\]]*\\])?\\{[^}]*\\}", "what": "Citations, references, labels and file names"},
+    {"regex": "\\\\todo\\{", "what": "Open notes for the authors. Settle them, do not rephrase them away."},
+    {"regex": "\\d+(?:[.,]\\d+)*(?:--\\d+(?:\\.\\d+)?)?(?:\\\\,\\\\%|~(?:km/h|km|m|s|kg|g|Wh/km|Wh)\\b)?", "what": "Every number with its unit, rounding and range. Counts written as words (six areas, nine times) are fixed too."}
+  ],
+
+  "names": {
+    "algorithms": ["NAMOA*", "EMOA*", "LTMOA*", "T-MDA", "MOPSO-CD", "path MOPSO", "TOPSIS", "Dijkstra's algorithm", "multi-objective A*"],
+    "software_data_and_hardware": ["Python", "pymoo", "OpenStreetMap", "Copernicus", "ArduPilot", "PlantUML", "DJI Matrice~100", "Intel i7-14650HX", "Claude (model Opus~5.6, Anthropic)", "Zenodo"],
+    "places": ["Chennai", "Thiruvanmiyur", "T.~Nagar", "Guindy", "Anna Nagar", "Velachery", "Sholinganallur"],
+    "example_parcels": ["fragile", "emergency", "relief goods", "mixed"],
+    "stale_front_variants": ["\\emph{Old}", "\\emph{New costs}", "\\emph{New costs and ranges}"]
+  },
+
+  "terms": [
+    {"term": "efficient", "not": ["optimal", "effective", "fast", "non-dominated"], "why": "Defined term: no path dominates it."},
+    {"term": "supported", "not": ["backed", "validated", "feasible"], "why": "Defined term: minimises a weighted sum with positive weights."},
+    {"term": "unsupported", "not": ["unjustified", "infeasible"], "why": "Opposite of supported."},
+    {"term": "dominates", "not": ["beats", "outperforms", "prevails"], "why": "Defined term."},
+    {"term": "front", "not": ["frontier", "curve", "boundary"], "why": "One name for one object, defined in the cost model. 'Pareto front' in the title and keywords."},
+    {"term": "exact", "not": ["accurate", "precise", "optimal"], "why": "Means complete front with true costs, as opposed to heuristic."},
+    {"term": "path", "not": ["trajectory", "track"], "why": "The object in the graph, used in definitions and proofs."},
+    {"term": "route", "not": ["trajectory", "itinerary"], "why": "What the drone flies. Do not swap with 'path' inside mathematics."},
+    {"term": "arc", "not": ["edge", "link", "segment"], "why": "The graph is directed; opposite arcs differ in cost."},
+    {"term": "node", "not": ["vertex", "waypoint"], "why": "Graph term."},
+    {"term": "lattice", "not": ["mesh", "road network"], "why": "Graph term. 'Grid' occurs once, in its definition."},
+    {"term": "spacing", "not": ["distance", "gap"], "why": "Lattice parameter h."},
+    {"term": "label", "not": ["tag", "marker"], "why": "Partial path in the search. A tag is something else."},
+    {"term": "label-setting", "not": ["labelling", "label-correcting"], "why": "Name of an algorithm class; label-correcting is a different one."},
+    {"term": "expanded", "not": ["extended", "enlarged"], "why": "Search term."},
+    {"term": "consistent estimate", "not": ["coherent estimate", "admissible estimate"], "why": "Consistent is a mathematical property and stronger than admissible."},
+    {"term": "lexicographic order", "not": ["alphabetical order", "sorted order"], "why": "Defines the expansion order and the tie rule."},
+    {"term": "strongly connected component", "not": ["connected component", "cluster"], "why": "Weaker without 'strongly'."},
+    {"term": "scalar", "not": ["simple", "single"], "why": "Search with one combined cost."},
+
+    {"term": "tag", "not": ["label", "attribute", "parameter"], "why": "One of the four payload inputs F, W, U, P."},
+    {"term": "fragility", "not": ["sensitivity", "delicacy"], "why": "Tag F."},
+    {"term": "weight class", "not": ["weight", "payload weight", "mass"], "why": "Tag W. 'Weight' alone means lambda."},
+    {"term": "urgency", "not": ["priority", "speed"], "why": "Tag U. Priority is a different tag."},
+    {"term": "priority", "not": ["urgency", "importance"], "why": "Tag P."},
+    {"term": "weights", "not": ["coefficients", "multipliers", "factors"], "why": "The lambda_k of stage 2."},
+    {"term": "multipliers", "not": ["weights", "coefficients"], "why": "The fixed (3,2,2) that turn tags into raw weights."},
+    {"term": "coefficients", "not": ["weights", "multipliers"], "why": "The omega_j of the risk score; also model and library constants."},
+    {"term": "setting", "not": ["case", "scenario", "configuration"], "why": "One combination of tags; there are 90."},
+    {"term": "main cases", "not": ["settings", "experiments", "samples"], "why": "Area, start-goal pair and wind; there are 54."},
+
+    {"term": "stage~1", "not": ["tier~1", "phase~1", "step~1"], "why": "Fixed name in the text, figure and algorithm."},
+    {"term": "stage~2", "not": ["tier~2", "phase~2", "step~2"], "why": "Fixed name in the text, figure and algorithm."},
+    {"term": "risk exposure", "not": ["risk probability", "danger", "hazard"], "why": "Third objective. It is a score times length and not a probability."},
+    {"term": "restricted zone", "not": ["no-fly zone", "prohibited zone"], "why": "As classified in the map data; no legal claim is made."},
+    {"term": "crosswind", "not": ["side wind", "headwind"], "why": "Component in the energy and risk formulas."},
+    {"term": "headwind", "not": ["wind", "crosswind"], "why": "Component in the energy formula."},
+    {"term": "battery limit", "not": ["battery life", "flight time"], "why": "Constraint on energy."},
+    {"term": "feasible", "not": ["possible", "practical", "efficient"], "why": "Passes the battery check."},
+
+    {"term": "loss", "not": ["regret", "cost", "error", "penalty"], "why": "Defined in the section on imperfect fronts. 'Regret' is used only for the cited work, which defines it differently."},
+    {"term": "ranges", "not": ["scales", "bounds", "intervals", "limits"], "why": "The Delta_k of the front. The main finding on old fronts rests on this word."},
+    {"term": "scaled costs", "not": ["standardised costs", "weighted costs"], "why": "Costs after equation (norm)."},
+    {"term": "additive error", "not": ["absolute error", "average error"], "why": "Defined epsilon indicator."},
+    {"term": "hypervolume", "not": ["volume", "area under the front"], "why": "Name of an indicator."},
+    {"term": "payoff table", "not": ["results table", "cost table"], "why": "Term of multi-objective optimisation."},
+    {"term": "weighted Chebyshev", "not": ["Tchebycheff", "maximum rule", "minimax"], "why": "Spelling used in the text; the bibliography keeps the source spelling."},
+    {"term": "strictly increasing", "not": ["increasing", "growing"], "why": "The proof needs 'strictly'."},
+    {"term": "non-increasing", "not": ["decreasing", "constant"], "why": "Allows equality."},
+    {"term": "monotone", "not": ["monotonous", "steady", "consistent"], "why": "Mathematical term."},
+    {"term": "violation", "not": ["error", "failure"], "why": "Counted quantity, defined in the caption of the rules table."},
+    {"term": "rank correlation", "not": ["correlation", "relationship"], "why": "Names the statistic."},
+    {"term": "mean absolute percentage error", "not": ["average error", "mean error"], "why": "Names the statistic."},
+    {"term": "held-out", "not": ["remaining", "excluded"], "why": "Flights kept out of the fit and used for testing."},
+    {"term": "cross-track error", "not": ["position error", "deviation"], "why": "Names the statistic."},
+    {"term": "median", "not": ["mean", "average", "typical"], "why": "Statistic."},
+    {"term": "mean", "not": ["median", "typical"], "why": "Statistic."}
+  ],
+
+  "claims": [
+    {"keep": "EMOA* needs at most 0.11~s", "why": "True for EMOA* only. Do not write 'exact search needs'."},
+    {"keep": "milliseconds in the median case", "why": "The largest cases take about 0.1 s."},
+    {"keep": "raising fragility, weight class or urgency never worsens the matching objective", "why": "Priority has no objective. 'Never worsens' is not 'improves'."},
+    {"keep": "as long as a feasible route remains", "why": "Condition of Proposition 2."},
+    {"keep": "up to ties", "why": "The scalar search may return another route of equal score."},
+    {"keep": "wrong cost ranges", "why": "Not 'outdated' ranges: recomputed ranges can also be wrong."},
+    {"keep": "almost as", "why": "Stored routes with new costs and ranges still lose a little."},
+    {"keep": "exactly one route per efficient cost vector", "why": "Not all efficient routes: equal cost vectors are kept once."},
+    {"keep": "We do not claim a new search algorithm", "why": "Limit of the contribution."},
+    {"keep": "one recent planner", "why": "The evidence is one paper, not common practice."},
+    {"keep": "we have not found them stated", "why": "Not 'for the first time' or 'novel'."},
+    {"keep": "not independent", "why": "The 54 cases share pairs and areas overlap, hence no significance tests."},
+    {"keep": "no significance tests", "why": "Never describe a result as 'significant'."},
+    {"keep": "have not been\ncalibrated against accident data", "why": "The risk coefficients are judgement."},
+    {"keep": "is not a probability", "why": "The risk score only ranks routes."},
+    {"keep": "make no claim that one route damages it less than another", "why": "Fragile is an operator's judgement."},
+    {"keep": "placeholders", "why": "Battery constants are not measured."},
+    {"keep": "software simulation", "why": "No real flight took place."},
+    {"keep": "It does not replace flight tests, which we have not carried out", "why": "Same reason."},
+    {"keep": "should not be read as a statement about the methods in general", "why": "Run times compare this Python code only."},
+    {"keep": "The results do not show that swarm methods are poor planners", "why": "Limits the comparison."}
+  ]
+}
