@@ -1,0 +1,3019 @@
+{
+ "version": 1,
+ "source": "Sem_8/Journal_Submission/rairo/rairo_or_manuscript.tex",
+ "reviewed": true,
+ "claims": [
+  {
+   "id": "C004",
+   "section": "Abstract",
+   "line": 46,
+   "text": "We prove that raising a tag never worsens its own objective, even under a battery limit, and we bound the loss from an imperfect front.",
+   "types": [
+    "show_claim"
+   ],
+   "numbers": [],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C005",
+   "section": "Abstract",
+   "line": 48,
+   "text": "Tests use 54 cases in six areas of Chennai, India.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "54",
+     "value": 54.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C006",
+   "section": "Abstract",
+   "line": 48,
+   "text": "Exact label-setting search needs at most 0.11~s per case on a 200~m lattice and 2~s on a 100~m lattice.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "0.11",
+     "value": 0.11,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    },
+    {
+     "raw": "200",
+     "value": 200.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "2",
+     "value": 2.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    },
+    {
+     "raw": "100",
+     "value": 100.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C007",
+   "section": "Abstract",
+   "line": 49,
+   "text": "Two swarm methods miss about 29\\,\\% of the efficient routes, yet lead to the same choice in 97\\,\\% of the settings.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "29 %",
+     "value": 29.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "97 %",
+     "value": 97.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C008",
+   "section": "Abstract",
+   "line": 50,
+   "text": "A front built before the wind changes by 10~km/h does so in only 61--72\\,\\%.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "10",
+     "value": 10.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    },
+    {
+     "raw": "61",
+     "value": 61.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "72 %",
+     "value": 72.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C009",
+   "section": "Introduction",
+   "line": 66,
+   "text": "A common practice is to pick the route by a weighted sum whose weights are set from experience; one recent planner describes them as ``typically determined empirically based on mission priorities''~\\cite{popso}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "popso"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C011",
+   "section": "Introduction",
+   "line": 92,
+   "text": "\\item Evidence from six real urban areas that the exact front takes milliseconds on a 200~m lattice, and that the choice is robust to missing routes but sensitive to outdated cost ranges.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "200",
+     "value": 200.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C012",
+   "section": "Introduction",
+   "line": 96,
+   "text": "The algorithms of stage~1 are published ones, and a label-setting search has been applied to drones before~\\cite{hernandez14}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "hernandez14"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C013",
+   "section": "Multi-objective route planning for drones",
+   "line": 108,
+   "text": "Delivery by drone is mostly studied as a routing problem over many customers, often together with a truck~\\cite{murray,otto}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "murray",
+    "otto"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C014",
+   "section": "Multi-objective route planning for drones",
+   "line": 109,
+   "text": "A recent survey in this journal covers that literature~\\cite{cengiz}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "cengiz"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C015",
+   "section": "Multi-objective route planning for drones",
+   "line": 112,
+   "text": "Chokkalingam and Ganesan~\\cite{popso} optimise five objectives with adaptive swarm parameters and an entropy-based archive.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "popso"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C158",
+   "section": "Multi-objective route planning for drones",
+   "line": 112,
+   "text": "For this path problem, swarm and evolutionary methods dominate.",
+   "types": [
+    "show_claim"
+   ],
+   "numbers": [],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C016",
+   "section": "Multi-objective route planning for drones",
+   "line": 113,
+   "text": "Duong et al.~\\cite{duong} encode paths by navigation variables to respect kinematic limits, and Phung and Ha~\\cite{phung} use spherical vectors in a single weighted objective.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "duong",
+    "phung"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C017",
+   "section": "Multi-objective route planning for drones",
+   "line": 115,
+   "text": "Most multi-objective variants build on the general schemes of Coello et al.~\\cite{coello}, Raquel and Naval~\\cite{raquel} and Deb et al.~\\cite{deb}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "coello",
+    "raquel",
+    "deb"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C018",
+   "section": "Multi-objective route planning for drones",
+   "line": 116,
+   "text": "Hohmann et al.~\\cite{hohmann} combine an evolutionary search with exact shortest paths on an urban map, which is close in spirit to the two comparison methods used below.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "hohmann"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C019",
+   "section": "Multi-objective route planning for drones",
+   "line": 117,
+   "text": "Coelho et al.~\\cite{coelho} treat a multi-objective routing problem for a drone fleet.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "coelho"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C020",
+   "section": "Multi-objective route planning for drones",
+   "line": 120,
+   "text": "Hernandez-Hernandez et al.~\\cite{hernandez14} applied a multi-objective A* search to drone routing and returned the full front.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "hernandez14"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C021",
+   "section": "Multi-objective route planning for drones",
+   "line": 121,
+   "text": "Primatesta et al.~\\cite{primatesta} search a city risk map for a path with a low combination of risk and flight time.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "primatesta"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C159",
+   "section": "Multi-objective route planning for drones",
+   "line": 122,
+   "text": "None of these works derives the final choice from the payload, and none measures how",
+   "types": [
+    "show_claim"
+   ],
+   "numbers": [],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C022",
+   "section": "Multi-objective route planning for drones",
+   "line": 125,
+   "text": "Energy models for delivery drones are compared by Zhang et al.~\\cite{zhang}, who report large differences between them.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "zhang"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C023",
+   "section": "Multi-objective route planning for drones",
+   "line": 126,
+   "text": "Dorling et al.~\\cite{dorling} show that consumption grows with payload and battery weight, and Stolaroff et al.~\\cite{stolaroff} study the energy use of package drones.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "dorling",
+    "stolaroff"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C024",
+   "section": "Multi-objective route planning for drones",
+   "line": 127,
+   "text": "Oakey et al.~\\cite{oakey} and Theobald et al.~\\cite{theobald} measured vibration during drone transport of medicines, while studies of blood samples found integrity comparable to ground transport~\\cite{amukele,stierlin}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "oakey",
+    "theobald",
+    "amukele",
+    "stierlin"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C026",
+   "section": "Exact multi-objective shortest paths",
+   "line": 133,
+   "text": "The bi-objective case was studied by Hansen~\\cite{hansen}, and Martins~\\cite{martins} gave a label-setting algorithm for any number of objectives.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "hansen",
+    "martins"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C027",
+   "section": "Exact multi-objective shortest paths",
+   "line": 134,
+   "text": "The number of efficient paths can grow exponentially with the graph~\\cite{hansen}, and the decision problem is hard already for two objectives~\\cite{serafini}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "hansen",
+    "serafini"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C028",
+   "section": "Exact multi-objective shortest paths",
+   "line": 135,
+   "text": "This motivated approximation schemes with a guaranteed error~\\cite{warburton,papa}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "warburton",
+    "papa"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C029",
+   "section": "Exact multi-objective shortest paths",
+   "line": 136,
+   "text": "In practice, fronts on road networks are often manageable~\\cite{raith}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "raith"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C030",
+   "section": "Exact multi-objective shortest paths",
+   "line": 138,
+   "text": "Heuristic search goes back to the multi-objective A* of Stewart and White~\\cite{stewart}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "stewart"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C031",
+   "section": "Exact multi-objective shortest paths",
+   "line": 138,
+   "text": "NAMOA* of Mandow and P\\'erez de la Cruz~\\cite{mandow} expands labels rather than nodes.",
+   "types": [
+    "comparison",
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "mandow"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C032",
+   "section": "Exact multi-objective shortest paths",
+   "line": 139,
+   "text": "Pulido et al.~\\cite{pulido} drop one dimension of the check by ordering the expansions, Hern\\'andez et al.~\\cite{hernandezbi} do so for two objectives with constant-time checks, and EMOA*~\\cite{ren22,ren25} and LTMOA*~\\cite{ltmoa} handle three or more objectives.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "pulido",
+    "hernandezbi",
+    "ren22",
+    "ren25",
+    "ltmoa"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C033",
+   "section": "Exact multi-objective shortest paths",
+   "line": 142,
+   "text": "The targeted multi-objective Dijkstra algorithm T-MDA~\\cite{mdlc23}, based on~\\cite{mdlc21}, keeps at most one queue entry per node.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "mdlc23",
+    "mdlc21"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C034",
+   "section": "Exact multi-objective shortest paths",
+   "line": 143,
+   "text": "Salzman et al.~\\cite{salzman} survey this family.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "salzman"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C035",
+   "section": "Choosing one efficient solution",
+   "line": 147,
+   "text": "With positive weights it returns a properly efficient solution~\\cite{geoffrion}, but it reaches only supported ones~\\cite{das,ehrgottbook}, and the meaning of the weights depends on how the objectives are scaled~\\cite{marler}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "geoffrion",
+    "das",
+    "ehrgottbook",
+    "marler"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C036",
+   "section": "Choosing one efficient solution",
+   "line": 149,
+   "text": "The weighted Chebyshev distance can reach every efficient solution~\\cite{steuer}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "steuer"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C037",
+   "section": "Choosing one efficient solution",
+   "line": 150,
+   "text": "TOPSIS~\\cite{topsis} ranks alternatives by their distances to the best and the worst point, and knee methods look for strong bends in the front~\\cite{branke}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "topsis",
+    "branke"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C038",
+   "section": "Choosing one efficient solution",
+   "line": 151,
+   "text": "Scaling needs the largest cost over the front, which is not in general found from the single-objective optima~\\cite{ehrgott}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "ehrgott"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C039",
+   "section": "Choosing one efficient solution",
+   "line": 154,
+   "text": "In robot planning, Botros et al.~\\cite{botros} choose sample weights so that the regret of having only the sampled solutions is small.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "botros"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C040",
+   "section": "Choosing one efficient solution",
+   "line": 156,
+   "text": "The R2 indicator~\\cite{brockhoff} averages a utility over a set of weights.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "brockhoff"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C041",
+   "section": "Choosing one efficient solution",
+   "line": 157,
+   "text": "Finally, how an optimal choice moves with a parameter is the subject of monotone comparative statics~\\cite{milgrom}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "milgrom"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C042",
+   "section": "Choosing one efficient solution",
+   "line": 158,
+   "text": "Our monotonicity results are elementary cases on a finite set, but they answer a practical question about the tags, and we have not found them stated for payload rules.",
+   "types": [
+    "show_claim"
+   ],
+   "numbers": [],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C046",
+   "section": "Lattice",
+   "line": 169,
+   "text": "Building footprints, land use, water and restricted zones come from OpenStreetMap~\\cite{osm}, ground heights from the Copernicus 30~m elevation model.",
+   "types": [
+    "numeric_result",
+    "cited_fact"
+   ],
+   "numbers": [
+    {
+     "raw": "30",
+     "value": 30.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [
+    "osm"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C047",
+   "section": "Lattice",
+   "line": 172,
+   "text": "The result is a directed graph $G=(V,A)$ with $n=|V|$ below 900.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "900",
+     "value": 900.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C049",
+   "section": "Stage 1: all efficient routes",
+   "line": 235,
+   "text": "Labels are taken in lexicographic order of $g+H(v)$, where $H_k(v)$ is the cheapest remaining cost from $v$ to $t$ in objective $k$, obtained by one backward run of Dijkstra's algorithm~\\cite{dijkstra} per objective.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "dijkstra"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C050",
+   "section": "Stage 1: all efficient routes",
+   "line": 239,
+   "text": "With this consistent estimate the search ends with exactly one route per efficient cost vector~\\cite{mandow}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "mandow"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C160",
+   "section": "Stage 1: all efficient routes",
+   "line": 240,
+   "text": "NAMOA*, EMOA*, LTMOA* and T-MDA differ in how they store labels and check dominance, not in the front they",
+   "types": [
+    "comparison"
+   ],
+   "numbers": [],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C051",
+   "section": "Stage 2: from tags to a route",
+   "line": 266,
+   "text": "A weighted sum of scaled costs is a standard rule~\\cite{marler}, and Chokkalingam and Ganesan~\\cite{popso} use one of this form, with weights set empirically, to pick a route from their archive.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "marler",
+    "popso"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C054",
+   "section": "Link with a scalar shortest path",
+   "line": 313,
+   "text": "Taking them from the three single-objective optima, the \\emph{payoff table}, can give a wrong range when there are three or more objectives~\\cite{ehrgott}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "ehrgott"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C057",
+   "section": "Loss from an imperfect front",
+   "line": 369,
+   "text": "The additive error of $Q$ is the smallest $\\varepsilon\\ge0$ such that each $x\\in\\eff$ has a $q\\in Q$ with $\\nf_k(q)\\le\\nf_k(x)+\\varepsilon$ for all $k$~\\cite{zitzler03}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "zitzler03"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C060",
+   "section": "Instances",
+   "line": 393,
+   "text": "This gives 54 \\emph{main cases}.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "54",
+     "value": 54.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C061",
+   "section": "Instances",
+   "line": 393,
+   "text": "They rest on 18 start and goal pairs, so cases that differ only in the wind are not independent.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "18",
+     "value": 18.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C063",
+   "section": "Instances",
+   "line": 396,
+   "text": "The second repeats the 18 pairs on a 100~m lattice with 3,112 to 3,571 nodes and 23,464 to 27,686 arcs, under wind from $225^\\circ$.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "18",
+     "value": 18.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "100",
+     "value": 100.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "3,112",
+     "value": 3112.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "3,571",
+     "value": 3571.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "23,464",
+     "value": 23464.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "27,686",
+     "value": 27686.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "225",
+     "value": 225.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C065",
+   "section": "Instances",
+   "line": 400,
+   "text": "[t] \\caption{Study areas (6~km box, 200~m lattice) and their exact fronts over nine main cases each. ``Risk'' is the mean arc score, ``routes'' the sum of front sizes, ``supp.'' the number of supported routes among them, and ``time'' the longest EMOA* run.} \\label{tab:areas} \\small \\setlength{\\tabcolsep}{3pt}",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "6",
+     "value": 6.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    },
+    {
+     "raw": "200",
+     "value": 200.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "3",
+     "value": 3.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C066",
+   "section": "Methods compared",
+   "line": 423,
+   "text": "For stage~1 we implemented NAMOA*~\\cite{mandow}, EMOA*~\\cite{ren22,ren25}, LTMOA*~\\cite{ltmoa} and T-MDA~\\cite{mdlc23} in Python, all with the estimate $H$ of Section~\\ref{sec:method}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "mandow",
+    "ren22",
+    "ren25",
+    "ltmoa",
+    "mdlc23"
+   ],
+   "refs": [
+    "sec:method"
+   ]
+  },
+  {
+   "id": "C068",
+   "section": "Methods compared",
+   "line": 428,
+   "text": "\\item \\emph{MOPSO-CD} is the implementation in the pymoo library~\\cite{pymoo} of the method of Raquel and Naval~\\cite{raquel}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "pymoo",
+    "raquel"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C161",
+   "section": "Methods compared",
+   "line": 431,
+   "text": "Both were tuned on separate instances.",
+   "types": [
+    "show_claim"
+   ],
+   "numbers": [],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C070",
+   "section": "Methods compared",
+   "line": 433,
+   "text": "We do not include the swarm method of~\\cite{popso}, whose code is public.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "popso"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C072",
+   "section": "Measures",
+   "line": 439,
+   "text": "We also report the share of exact routes found, the ratio of hypervolumes~\\cite{zitzler99} and the additive error.",
+   "types": [
+    "show_claim",
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "zitzler99"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C075",
+   "section": "Measures",
+   "line": 447,
+   "text": "The chosen values also matched the scalar shortest paths of Proposition~\\ref{pr:scalar} in all 4,860 checks (54 cases, 90 settings), with a largest gap of $1.4\\times10^{-11}$.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "4,860",
+     "value": 4860.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "54",
+     "value": 54.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "90",
+     "value": 90.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "1.4",
+     "value": 1.4,
+     "percent": false,
+     "decimals": 1,
+     "trivial": false
+    },
+    {
+     "raw": "11",
+     "value": 11.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": [
+    "pr:scalar"
+   ]
+  },
+  {
+   "id": "C076",
+   "section": "An example",
+   "line": 453,
+   "text": "Figure~\\ref{fig:example} shows the longest pair of area F with wind from $225^\\circ$.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "225",
+     "value": 225.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": [
+    "fig:example"
+   ]
+  },
+  {
+   "id": "C077",
+   "section": "An example",
+   "line": 453,
+   "text": "The front has 198 routes.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "198",
+     "value": 198.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C078",
+   "section": "An example",
+   "line": 454,
+   "text": "The emergency parcel gets practically the shortest route, 8.80~km with exposure 13.5.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "8.80",
+     "value": 8.8,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    },
+    {
+     "raw": "13.5",
+     "value": 13.5,
+     "percent": false,
+     "decimals": 1,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C079",
+   "section": "An example",
+   "line": 454,
+   "text": "The fragile parcel gets a route that is 6.4\\,\\% longer and has 17\\,\\% less exposure.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "6.4 %",
+     "value": 6.4,
+     "percent": true,
+     "decimals": 1,
+     "trivial": false
+    },
+    {
+     "raw": "17 %",
+     "value": 17.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C081",
+   "section": "Size and cost of the exact front",
+   "line": 464,
+   "text": "Of the 2,566 routes in total, 603 (23\\,\\%) are supported.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "2,566",
+     "value": 2566.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "603",
+     "value": 603.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "23 %",
+     "value": 23.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C082",
+   "section": "Size and cost of the exact front",
+   "line": 465,
+   "text": "The trade-off in length and energy is modest: the largest value on the front exceeds the smallest by 9\\,\\% in the median case for both.",
+   "types": [
+    "numeric_result",
+    "comparison"
+   ],
+   "numbers": [
+    {
+     "raw": "9 %",
+     "value": 9.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C083",
+   "section": "Size and cost of the exact front",
+   "line": 465,
+   "text": "For risk the median is 26\\,\\%, and the largest value over all cases is 209\\,\\%.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "26 %",
+     "value": 26.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "209 %",
+     "value": 209.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C084",
+   "section": "Size and cost of the exact front",
+   "line": 466,
+   "text": "Most of what can be gained by choosing among efficient routes is therefore gained in risk.",
+   "types": [
+    "comparison"
+   ],
+   "numbers": [],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C085",
+   "section": "Size and cost of the exact front",
+   "line": 468,
+   "text": "[t] \\caption{Exact fronts and run times by distance band (18 main cases each).",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "18",
+     "value": 18.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C086",
+   "section": "Size and cost of the exact front",
+   "line": 485,
+   "text": "EMOA* and LTMOA* have the lowest median times, and EMOA* has the lowest maximum, 0.10~s.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "0.10",
+     "value": 0.1,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C087",
+   "section": "Size and cost of the exact front",
+   "line": 485,
+   "text": "One swarm run takes between about 7 and 19~s in the median.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "7",
+     "value": 7.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    },
+    {
+     "raw": "19",
+     "value": 19.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C088",
+   "section": "Size and cost of the exact front",
+   "line": 489,
+   "text": "[t] \\caption{Run time in seconds over the 54 main cases.} \\label{tab:times} \\small",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "54",
+     "value": 54.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C089",
+   "section": "Size and cost of the exact front",
+   "line": 508,
+   "text": "Figure~\\ref{fig:runtime} adds the scaling cases and the 100~m lattice.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "100",
+     "value": 100.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": [
+    "fig:runtime"
+   ]
+  },
+  {
+   "id": "C090",
+   "section": "Size and cost of the exact front",
+   "line": 508,
+   "text": "Halving the spacing makes the front larger in all 18 cases, for example from 254 to 997 routes for the long pair of area C.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "18",
+     "value": 18.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "254",
+     "value": 254.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "997",
+     "value": 997.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C091",
+   "section": "Size and cost of the exact front",
+   "line": 509,
+   "text": "EMOA* then needs at most 1.95~s, and less than 0.25~s in 16 of the 18 cases.",
+   "types": [
+    "numeric_result",
+    "comparison"
+   ],
+   "numbers": [
+    {
+     "raw": "1.95",
+     "value": 1.95,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    },
+    {
+     "raw": "0.25",
+     "value": 0.25,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    },
+    {
+     "raw": "16",
+     "value": 16.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "18",
+     "value": 18.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C092",
+   "section": "Size and cost of the exact front",
+   "line": 509,
+   "text": "LTMOA* returned fronts of the same size in up to 5.7~s.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "5.7",
+     "value": 5.7,
+     "percent": false,
+     "decimals": 1,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C093",
+   "section": "Size and cost of the exact front",
+   "line": 509,
+   "text": "The worst-case growth is exponential, and a much finer lattice or more objectives would eventually call for a bounded approximation such as~\\cite{warburton}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "warburton"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C095",
+   "section": "Incomplete fronts",
+   "line": 519,
+   "text": "The mean hypervolume ratio is 0.998 for both, and the mean additive error is 0.009.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "0.998",
+     "value": 0.998,
+     "percent": false,
+     "decimals": 3,
+     "trivial": false
+    },
+    {
+     "raw": "0.009",
+     "value": 0.009,
+     "percent": false,
+     "decimals": 3,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C096",
+   "section": "Incomplete fronts",
+   "line": 519,
+   "text": "In terms of routes they do less well: a run finds 71\\,\\% (path MOPSO) or 72\\,\\% (MOPSO-CD) of the efficient routes on average, and about a quarter on fronts with more than 100 routes (Table~\\ref{tab:loss}, Figure~\\ref{fig:coverage}).",
+   "types": [
+    "numeric_result",
+    "comparison"
+   ],
+   "numbers": [
+    {
+     "raw": "71 %",
+     "value": 71.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "72 %",
+     "value": 72.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "100",
+     "value": 100.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": [
+    "tab:loss",
+    "fig:coverage"
+   ]
+  },
+  {
+   "id": "C097",
+   "section": "Incomplete fronts",
+   "line": 522,
+   "text": "[t] \\caption{Effect of missing routes on the choice: 30 runs per case, 90 tag settings per run. ``Same'' is the share of settings with the exact choice.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "30",
+     "value": 30.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "90",
+     "value": 90.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C098",
+   "section": "Incomplete fronts",
+   "line": 523,
+   "text": "The last column is the share of runs in which at least one setting loses more than 0.01.} \\label{tab:loss} \\small",
+   "types": [
+    "numeric_result",
+    "comparison"
+   ],
+   "numbers": [
+    {
+     "raw": "0.01",
+     "value": 0.01,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C099",
+   "section": "Incomplete fronts",
+   "line": 545,
+   "text": "In 97.6\\,\\% and 97.0\\,\\% of all settings the chosen route is the exact one, and the mean loss is below 0.0005.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "97.6 %",
+     "value": 97.6,
+     "percent": true,
+     "decimals": 1,
+     "trivial": false
+    },
+    {
+     "raw": "97.0 %",
+     "value": 97.0,
+     "percent": true,
+     "decimals": 1,
+     "trivial": false
+    },
+    {
+     "raw": "0.0005",
+     "value": 0.0005,
+     "percent": false,
+     "decimals": 4,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C100",
+   "section": "Incomplete fronts",
+   "line": 545,
+   "text": "The linear rule only ever picks supported routes, and the swarms, which repair paths with weighted shortest paths, find 90\\,\\% (path MOPSO) and 91\\,\\% (MOPSO-CD) of those.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "90 %",
+     "value": 90.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "91 %",
+     "value": 91.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C101",
+   "section": "Incomplete fronts",
+   "line": 546,
+   "text": "Count and quality of a front are thus poor predictors of the decision: the rank correlation between the share of routes found and the mean loss is only $-0.30$ and $-0.31$.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "0.30",
+     "value": 0.3,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    },
+    {
+     "raw": "0.31",
+     "value": 0.31,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C102",
+   "section": "Incomplete fronts",
+   "line": 547,
+   "text": "What loss there is comes from missing routes: with the exact ranges it would fall only from 0.00026 to 0.00025 and from 0.00043 to 0.00036.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "0.00026",
+     "value": 0.00026,
+     "percent": false,
+     "decimals": 5,
+     "trivial": false
+    },
+    {
+     "raw": "0.00025",
+     "value": 0.00025,
+     "percent": false,
+     "decimals": 5,
+     "trivial": false
+    },
+    {
+     "raw": "0.00043",
+     "value": 0.00043,
+     "percent": false,
+     "decimals": 5,
+     "trivial": false
+    },
+    {
+     "raw": "0.00036",
+     "value": 0.00036,
+     "percent": false,
+     "decimals": 5,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C103",
+   "section": "Incomplete fronts",
+   "line": 550,
+   "text": "The worst run agrees with the exact choice in 4\\,\\% (path MOPSO) and 16\\,\\% (MOPSO-CD) of the settings, and the largest single loss is 0.065 and 0.078.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "4 %",
+     "value": 4.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "16 %",
+     "value": 16.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "0.065",
+     "value": 0.065,
+     "percent": false,
+     "decimals": 3,
+     "trivial": false
+    },
+    {
+     "raw": "0.078",
+     "value": 0.078,
+     "percent": false,
+     "decimals": 3,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C104",
+   "section": "Incomplete fronts",
+   "line": 550,
+   "text": "One case, the long pair of area E in calm air, accounts for 23 of the 24 path MOPSO runs and half of the 50 MOPSO-CD runs with a loss above 0.01.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "23",
+     "value": 23.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "24",
+     "value": 24.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "50",
+     "value": 50.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "0.01",
+     "value": 0.01,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C105",
+   "section": "Incomplete fronts",
+   "line": 551,
+   "text": "An exact front removes this doubt at lower cost.",
+   "types": [
+    "comparison"
+   ],
+   "numbers": [],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C108",
+   "section": "Outdated fronts",
+   "line": 568,
+   "text": "With the old front, a change of 10~km/h leaves the right choice in 61\\,\\% (weaker wind) and 72\\,\\% (stronger wind) of the settings, with mean losses of 0.014 and 0.005.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "10",
+     "value": 10.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    },
+    {
+     "raw": "61 %",
+     "value": 61.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "72 %",
+     "value": 72.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "0.014",
+     "value": 0.014,
+     "percent": false,
+     "decimals": 3,
+     "trivial": false
+    },
+    {
+     "raw": "0.005",
+     "value": 0.005,
+     "percent": false,
+     "decimals": 3,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C109",
+   "section": "Outdated fronts",
+   "line": 569,
+   "text": "A turn of $45^\\circ$ leaves 82\\,\\% and costs 0.008.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "45",
+     "value": 45.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "82 %",
+     "value": 82.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "0.008",
+     "value": 0.008,
+     "percent": false,
+     "decimals": 3,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C110",
+   "section": "Outdated fronts",
+   "line": 569,
+   "text": "These means are 10 to 55 times those of a fresh heuristic front.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "10",
+     "value": 10.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    },
+    {
+     "raw": "55",
+     "value": 55.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C111",
+   "section": "Outdated fronts",
+   "line": 569,
+   "text": "They are driven by a minority of cases, as the median loss stays below 0.005 at every step.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "0.005",
+     "value": 0.005,
+     "percent": false,
+     "decimals": 3,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C112",
+   "section": "Outdated fronts",
+   "line": 572,
+   "text": "[t] \\includegraphics[width=.84\\textwidth]{wind} \\caption{Using routes stored for 15~km/h from $225^\\circ$ after the wind has changed.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "15",
+     "value": 15.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "225",
+     "value": 225.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C116",
+   "section": "Outdated fronts",
+   "line": 608,
+   "text": "Recomputing the costs of the stored routes raises the share of right choices, but it lowers the loss only in part and at some steps, such as $45^\\circ$, not at all.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "45",
+     "value": 45.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C117",
+   "section": "Outdated fronts",
+   "line": 608,
+   "text": "Once the ranges are renewed as well, the mean loss falls to at most 0.0006 at every step, the level of a fresh heuristic front.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "0.0006",
+     "value": 0.0006,
+     "percent": false,
+     "decimals": 4,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C118",
+   "section": "Outdated fronts",
+   "line": 609,
+   "text": "The best stored route for each setting would give the same figure to within 0.0001.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "0.0001",
+     "value": 0.0001,
+     "percent": false,
+     "decimals": 4,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C119",
+   "section": "Outdated fronts",
+   "line": 612,
+   "text": "Between calm air and 25~km/h, the old front gives the right choice in 36\\,\\% of the settings, and even with new ranges a mean loss of 0.002 remains, now because routes are missing.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "25",
+     "value": 25.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "36 %",
+     "value": 36.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "0.002",
+     "value": 0.002,
+     "percent": false,
+     "decimals": 3,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C120",
+   "section": "Outdated fronts",
+   "line": 612,
+   "text": "Between the two opposite directions of the main cases almost nothing changes (99\\,\\% and 0.0001 with the old front).",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "99 %",
+     "value": 99.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "0.0001",
+     "value": 0.0001,
+     "percent": false,
+     "decimals": 4,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C121",
+   "section": "Selection rule and multipliers",
+   "line": 619,
+   "text": "We count the distinct routes that the 90 settings reach over the 54 fronts, and test every single-tag increase, 10,368 in total.",
+   "types": [
+    "numeric_result",
+    "show_claim"
+   ],
+   "numbers": [
+    {
+     "raw": "90",
+     "value": 90.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "54",
+     "value": 54.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "10,368",
+     "value": 10368.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C162",
+   "section": "Selection rule and multipliers",
+   "line": 620,
+   "text": "The Chebyshev rule reaches the most routes, including unsupported ones, but often moves between routes of nearly equal",
+   "types": [
+    "show_claim"
+   ],
+   "numbers": [],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C122",
+   "section": "Selection rule and multipliers",
+   "line": 621,
+   "text": "The linear rule reaches fewer, and is the easiest to explain to an operator and to check by a scalar search.",
+   "types": [
+    "comparison"
+   ],
+   "numbers": [],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C123",
+   "section": "Selection rule and multipliers",
+   "line": 623,
+   "text": "[t] \\caption{Selection rules over 54 fronts with 2,566 routes.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "54",
+     "value": 54.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "2,566",
+     "value": 2566.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C124",
+   "section": "Selection rule and multipliers",
+   "line": 641,
+   "text": "For the four examples, all four routes coincide in 14 of the 54 cases, mostly on small fronts.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "14",
+     "value": 14.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "54",
+     "value": 54.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C125",
+   "section": "Selection rule and multipliers",
+   "line": 641,
+   "text": "There are two distinct routes in 12 cases, three in 21 and four in 7.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "12",
+     "value": 12.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "21",
+     "value": 21.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "7",
+     "value": 7.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C126",
+   "section": "Selection rule and multipliers",
+   "line": 642,
+   "text": "The fragile parcel accepts 0.8\\,\\% more length than the minimum in the median case and stays within 2.2\\,\\% of the lowest risk.",
+   "types": [
+    "numeric_result",
+    "comparison"
+   ],
+   "numbers": [
+    {
+     "raw": "0.8 %",
+     "value": 0.8,
+     "percent": true,
+     "decimals": 1,
+     "trivial": false
+    },
+    {
+     "raw": "2.2 %",
+     "value": 2.2,
+     "percent": true,
+     "decimals": 1,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C127",
+   "section": "Selection rule and multipliers",
+   "line": 642,
+   "text": "The emergency parcel gets a route within 0.02\\,\\% of the shortest in every case and accepts 11\\,\\% more risk.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "0.02 %",
+     "value": 0.02,
+     "percent": true,
+     "decimals": 2,
+     "trivial": false
+    },
+    {
+     "raw": "11 %",
+     "value": 11.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C128",
+   "section": "Selection rule and multipliers",
+   "line": 642,
+   "text": "Emergency and relief goods get the same route in 59\\,\\% of the cases, since length and energy are closely linked in this model.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "59 %",
+     "value": 59.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C129",
+   "section": "Selection rule and multipliers",
+   "line": 645,
+   "text": "[t] \\caption{Excess of the chosen route over the smallest value on the front, in per cent: median (mean) over 54 cases.} \\label{tab:presets} \\small",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "54",
+     "value": 54.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C130",
+   "section": "Selection rule and multipliers",
+   "line": 661,
+   "text": "With equal multipliers the choice stays the same in 87\\,\\% of the settings.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "87 %",
+     "value": 87.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C131",
+   "section": "Selection rule and multipliers",
+   "line": 661,
+   "text": "Halving or raising one multiplier by half keeps between 65\\,\\% and 87\\,\\%, and fragility is the most sensitive.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "65 %",
+     "value": 65.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "87 %",
+     "value": 87.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C132",
+   "section": "Selection rule and multipliers",
+   "line": 662,
+   "text": "Priority is weak by design: with exponent 1.07 it changes the route in 2.6\\,\\% of the settings.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "1.07",
+     "value": 1.07,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    },
+    {
+     "raw": "2.6 %",
+     "value": 2.6,
+     "percent": true,
+     "decimals": 1,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C133",
+   "section": "Selection rule and multipliers",
+   "line": 662,
+   "text": "An exponent of 2 would raise this to 25\\,\\%.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "2",
+     "value": 2.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    },
+    {
+     "raw": "25 %",
+     "value": 25.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C134",
+   "section": "Selection rule and multipliers",
+   "line": 664,
+   "text": "Finally, the payoff table gives a wrong range in 4 of the 54 cases, the worst being 88\\,\\% of the true value.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "4",
+     "value": 4.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    },
+    {
+     "raw": "54",
+     "value": 54.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "88 %",
+     "value": 88.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C135",
+   "section": "Selection rule and multipliers",
+   "line": 664,
+   "text": "The resulting choice is still right in 99.9\\,\\% of the settings.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "99.9 %",
+     "value": 99.9,
+     "percent": true,
+     "decimals": 1,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C136",
+   "section": "Plausibility of the inputs",
+   "line": 669,
+   "text": "\\emph{Risk coefficients.} We multiplied each coefficient by 0.5 and by 1.5, one at a time, and recomputed the fronts of all 72 cases on the 200~m lattice.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "0.5",
+     "value": 0.5,
+     "percent": false,
+     "decimals": 1,
+     "trivial": false
+    },
+    {
+     "raw": "1.5",
+     "value": 1.5,
+     "percent": false,
+     "decimals": 1,
+     "trivial": false
+    },
+    {
+     "raw": "72",
+     "value": 72.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "200",
+     "value": 200.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C137",
+   "section": "Plausibility of the inputs",
+   "line": 669,
+   "text": "The choice for the four example parcels stayed the same in 78.7\\,\\% of the comparisons, counting only the eight coefficients whose terms are not zero in the experiments.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "78.7 %",
+     "value": 78.7,
+     "percent": true,
+     "decimals": 1,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C138",
+   "section": "Plausibility of the inputs",
+   "line": 669,
+   "text": "Halving the coefficient for population (58\\,\\%) or for restricted zones (61\\,\\%) changes most.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "58 %",
+     "value": 58.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "61 %",
+     "value": 61.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C139",
+   "section": "Plausibility of the inputs",
+   "line": 672,
+   "text": "\\emph{Energy.} We compared~\\eqref{eq:energy} and~\\eqref{eq:batt} with public flight data of a DJI Matrice~100~\\cite{rodrigues}: 186 flights with 558 level legs, 56 flights held out.",
+   "types": [
+    "numeric_result",
+    "cited_fact"
+   ],
+   "numbers": [
+    {
+     "raw": "100",
+     "value": 100.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "186",
+     "value": 186.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "558",
+     "value": 558.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "56",
+     "value": 56.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [
+    "rodrigues"
+   ],
+   "refs": [
+    "eq:energy",
+    "eq:batt"
+   ]
+  },
+  {
+   "id": "C140",
+   "section": "Plausibility of the inputs",
+   "line": 672,
+   "text": "After scaling to this drone, the mean absolute percentage error is 2.9\\,\\% with our constants and 2.4\\,\\% with fitted ones.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "2.9 %",
+     "value": 2.9,
+     "percent": true,
+     "decimals": 1,
+     "trivial": false
+    },
+    {
+     "raw": "2.4 %",
+     "value": 2.4,
+     "percent": true,
+     "decimals": 1,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C141",
+   "section": "Plausibility of the inputs",
+   "line": 673,
+   "text": "The fitted mass exponent is 1.41 (95\\,\\% interval 1.31 to 1.51) against our 1.5.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "1.41",
+     "value": 1.41,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    },
+    {
+     "raw": "95 %",
+     "value": 95.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "1.31",
+     "value": 1.31,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    },
+    {
+     "raw": "1.51",
+     "value": 1.51,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    },
+    {
+     "raw": "1.5",
+     "value": 1.5,
+     "percent": false,
+     "decimals": 1,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C142",
+   "section": "Plausibility of the inputs",
+   "line": 673,
+   "text": "The fitted wind coefficients, 0.13 and 0.05, are about a third of ours, so the model overstates the energy effect of wind.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "0.13",
+     "value": 0.13,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    },
+    {
+     "raw": "0.05",
+     "value": 0.05,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C143",
+   "section": "Plausibility of the inputs",
+   "line": 673,
+   "text": "Cruise is only 36\\,\\% of the energy of these short flights, and take-off and landing, which our routes share, are not modelled.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "36 %",
+     "value": 36.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C144",
+   "section": "Plausibility of the inputs",
+   "line": 676,
+   "text": "\\emph{Building heights.} Only about 1\\,\\% of the 180,119 distinct buildings carry a height or a number of floors in OpenStreetMap.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "1 %",
+     "value": 1.0,
+     "percent": true,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "180,119",
+     "value": 180119.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C145",
+   "section": "Plausibility of the inputs",
+   "line": 676,
+   "text": "Against a second source, satellite-based height estimates, the cruise height was below the tallest roof in 176 of 5,766 cells.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "176",
+     "value": 176.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "5,766",
+     "value": 5766.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C146",
+   "section": "Plausibility of the inputs",
+   "line": 679,
+   "text": "\\emph{Flight.} In software simulation with the ArduPilot autopilot, in a separate 4~km area, 16 of 16 planned routes were flown to landing.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "4",
+     "value": 4.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    },
+    {
+     "raw": "16",
+     "value": 16.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "16",
+     "value": 16.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C147",
+   "section": "Plausibility of the inputs",
+   "line": 679,
+   "text": "The 95th percentile of the cross-track error was at most 0.56~m, without entering a restricted zone or touching a roof in the model.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "95",
+     "value": 95.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "0.56",
+     "value": 0.56,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C148",
+   "section": "What the comparison says about heuristics",
+   "line": 692,
+   "text": "Where swarms have their place, in continuous space with kinematic limits as in~\\cite{duong}, no exact front is available.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "duong"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C149",
+   "section": "Limits",
+   "line": 699,
+   "text": "The study covers one city and 18 pairs of points.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "18",
+     "value": 18.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C150",
+   "section": "Limits",
+   "line": 699,
+   "text": "A 200~m lattice restricts headings to eight directions and overstates length for other directions.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "200",
+     "value": 200.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C151",
+   "section": "Conclusion",
+   "line": 703,
+   "text": "On lattices of up to 900 nodes, exact search returns the full front in less than 0.15~s, and on a 100~m lattice in at most 2~s.",
+   "types": [
+    "numeric_result",
+    "comparison"
+   ],
+   "numbers": [
+    {
+     "raw": "900",
+     "value": 900.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "0.15",
+     "value": 0.15,
+     "percent": false,
+     "decimals": 2,
+     "trivial": false
+    },
+    {
+     "raw": "100",
+     "value": 100.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "2",
+     "value": 2.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C152",
+   "section": "Conclusion",
+   "line": 704,
+   "text": "Measured by the route finally flown, missing routes are rarely harmful, with a mean loss below 0.0005.",
+   "types": [
+    "numeric_result"
+   ],
+   "numbers": [
+    {
+     "raw": "0.0005",
+     "value": 0.0005,
+     "percent": false,
+     "decimals": 4,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C153",
+   "section": "Conclusion",
+   "line": 704,
+   "text": "A front made for another wind is harmful more often, with mean losses 10 to 55 times higher for changes of 10~km/h or $45^\\circ$.",
+   "types": [
+    "numeric_result",
+    "comparison"
+   ],
+   "numbers": [
+    {
+     "raw": "10",
+     "value": 10.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    },
+    {
+     "raw": "55",
+     "value": 55.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    },
+    {
+     "raw": "10",
+     "value": 10.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": true
+    },
+    {
+     "raw": "45",
+     "value": 45.0,
+     "percent": false,
+     "decimals": 0,
+     "trivial": false
+    }
+   ],
+   "cite_keys": [],
+   "refs": []
+  },
+  {
+   "id": "C155",
+   "section": "Data Availability Statement",
+   "line": 722,
+   "text": "The planner, the scripts for all tables and figures, and the result files are available in a public repository~\\cite{repo}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "repo"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C156",
+   "section": "Data Availability Statement",
+   "line": 722,
+   "text": "\\todo{Authors: add a licence, archive the release (for example on Zenodo) and give its DOI here and in~\\cite{repo}.} Map data are from OpenStreetMap contributors and elevation data from the Copernicus programme, each under its own licence.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "repo"
+   ],
+   "refs": []
+  },
+  {
+   "id": "C157",
+   "section": "Data Availability Statement",
+   "line": 723,
+   "text": "The flight data used in Section~\\ref{sec:plaus} are described in~\\cite{rodrigues}.",
+   "types": [
+    "cited_fact"
+   ],
+   "numbers": [],
+   "cite_keys": [
+    "rodrigues"
+   ],
+   "refs": [
+    "sec:plaus"
+   ]
+  }
+ ]
+}

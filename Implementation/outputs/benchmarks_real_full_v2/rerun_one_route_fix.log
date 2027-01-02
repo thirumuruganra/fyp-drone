@@ -1,0 +1,253 @@
+[Env] Loaded OPENTOPO_API_KEY, OVERPASS_EXTRA_ENDPOINTS from .env
+
+[Real] ══ Thiruvanmiyur (coastal mixed residential)
+[OSM] Cached layers cache\osm_12.9830_80.2594_4500.gpkg: buildings=31012, restricted=28, water=122, landuse=1002
+[Module 1] Building 200 m lattice over a 6.0 km box at (12.9830, 80.2594) — Thiruvanmiyur
+[Terrain] Elevation from opentopography: 900 points, -3.2–21.8 m
+[Module 1] Blocked 4 node(s): required height above ground exceeds 120 m
+[Module 1] Removed 5 node(s) inside restricted zones
+[Module 1] Removed 32 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 891 nodes, 6686 edges
+[Real] thiruvanmiyur_6000m_calm_short: cached
+[Real] thiruvanmiyur_6000m_sw_monsoon_short: cached
+[Real] thiruvanmiyur_6000m_ne_monsoon_short: cached
+[Real] thiruvanmiyur_6000m_calm_medium: cached
+[Real] thiruvanmiyur_6000m_sw_monsoon_medium: cached
+[Real] thiruvanmiyur_6000m_ne_monsoon_medium: cached
+[Real] thiruvanmiyur_6000m_calm_long: cached
+[Real] thiruvanmiyur_6000m_sw_monsoon_long: cached
+[Real] thiruvanmiyur_6000m_ne_monsoon_long: cached
+[Module 1] Building 200 m lattice over a 2.0 km box at (12.9830, 80.2594) — Thiruvanmiyur
+[Terrain] Elevation from opentopography: 100 points, 0.0–14.9 m
+[Module 1] Removed 2 node(s) inside restricted zones
+[Module 1] Removed 8 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 98 nodes, 650 edges
+[Real] thiruvanmiyur_2000m_sw_monsoon_far: cached
+[Module 1] Building 200 m lattice over a 4.0 km box at (12.9830, 80.2594) — Thiruvanmiyur
+[Terrain] Elevation from opentopography: 400 points, -3.2–16.1 m
+[Module 1] Removed 3 node(s) inside restricted zones
+[Module 1] Removed 12 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 397 nodes, 2904 edges
+[Real] thiruvanmiyur_4000m_sw_monsoon_far: cached
+[Real] thiruvanmiyur_6000m_sw_monsoon_far: cached
+
+[Real] ══ T. Nagar (dense commercial core)
+[OSM] Cached layers cache\osm_13.0418_80.2341_4500.gpkg: buildings=73077, restricted=61, water=135, landuse=2213
+[Module 1] Building 200 m lattice over a 6.0 km box at (13.0418, 80.2341) — T. Nagar
+[Terrain] Elevation from opentopography: 900 points, 0.5–23.3 m
+[Module 1] Removed 11 node(s) inside restricted zones
+[Module 1] Removed 70 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 889 nodes, 6632 edges
+[Real] t_nagar_6000m_calm_short: cached
+[Real] t_nagar_6000m_sw_monsoon_short: cached
+[Real] t_nagar_6000m_ne_monsoon_short: cached
+[Real] t_nagar_6000m_calm_medium: cached
+[Real] t_nagar_6000m_sw_monsoon_medium: cached
+[Real] t_nagar_6000m_ne_monsoon_medium: cached
+[Real] t_nagar_6000m_calm_long: cached
+[Real] t_nagar_6000m_sw_monsoon_long: cached
+[Real] t_nagar_6000m_ne_monsoon_long: cached
+[Module 1] Building 200 m lattice over a 2.0 km box at (13.0418, 80.2341) — T. Nagar
+[Terrain] Elevation from opentopography: 100 points, 9.8–23.3 m
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 100 nodes, 684 edges
+
+[Real] t_nagar_2000m_sw_monsoon_far | 100 nodes | 0 -> 99 (2546 m)
+[Module 2] NAMOA* | source=0, target=99 | graph=100 nodes, 684 edges
+[Module 2] Expanded 371 labels (510 generated) in 0.01 s
+[Module 2] Pareto front size: 1 routes (complete)
+[Module 1] Building 200 m lattice over a 4.0 km box at (13.0418, 80.2341) — T. Nagar
+[Terrain] Elevation from opentopography: 400 points, 1.0–23.3 m
+[Module 1] Removed 3 node(s) inside restricted zones
+[Module 1] Removed 58 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 397 nodes, 2864 edges
+[Real] t_nagar_4000m_sw_monsoon_far: cached
+[Real] t_nagar_6000m_sw_monsoon_far: cached
+
+[Real] ══ Guindy (park, campus, airport edge (restricted zones))
+[OSM] Cached layers cache\osm_13.0120_80.2050_4500.gpkg: buildings=75622, restricted=295, water=163, landuse=1185
+[Module 1] Building 200 m lattice over a 6.0 km box at (13.0120, 80.2050) — Guindy
+[Terrain] Elevation from opentopography: 900 points, 1.0–58.9 m
+[Module 1] Removed 114 node(s) inside restricted zones
+[Module 1] Removed 84 edge(s) crossing restricted zones
+[Module 1] Keeping largest SCC: 781 of 786 nodes
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 781 nodes, 5568 edges
+[Real] guindy_6000m_calm_short: cached
+[Real] guindy_6000m_sw_monsoon_short: cached
+[Real] guindy_6000m_ne_monsoon_short: cached
+[Real] guindy_6000m_calm_medium: cached
+[Real] guindy_6000m_sw_monsoon_medium: cached
+[Real] guindy_6000m_ne_monsoon_medium: cached
+[Real] guindy_6000m_calm_long: cached
+[Real] guindy_6000m_sw_monsoon_long: cached
+[Real] guindy_6000m_ne_monsoon_long: cached
+[Module 1] Building 200 m lattice over a 2.0 km box at (13.0120, 80.2050) — Guindy
+[Terrain] Elevation from opentopography: 100 points, 4.3–29.4 m
+[Module 1] Removed 10 node(s) inside restricted zones
+[Module 1] Removed 6 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 90 nodes, 594 edges
+[Real] guindy_2000m_sw_monsoon_far: cached
+[Module 1] Building 200 m lattice over a 4.0 km box at (13.0120, 80.2050) — Guindy
+[Terrain] Elevation from opentopography: 400 points, 1.5–58.9 m
+[Module 1] Removed 56 node(s) inside restricted zones
+[Module 1] Removed 56 edge(s) crossing restricted zones
+[Module 1] Keeping largest SCC: 343 of 344 nodes
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 343 nodes, 2300 edges
+[Real] guindy_4000m_sw_monsoon_far: cached
+[Real] guindy_6000m_sw_monsoon_far: cached
+
+[Real] ══ Anna Nagar (planned grid residential)
+[OSM] Cached layers cache\osm_13.0850_80.2101_4500.gpkg: buildings=81541, restricted=36, water=169, landuse=1196
+[Module 1] Building 200 m lattice over a 6.0 km box at (13.0850, 80.2101) — Anna Nagar
+[Terrain] Elevation from opentopography: 900 points, 4.3–23.0 m
+[Module 1] Removed 10 node(s) inside restricted zones
+[Module 1] Removed 44 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 890 nodes, 6646 edges
+[Real] anna_nagar_6000m_calm_short: cached
+[Real] anna_nagar_6000m_sw_monsoon_short: cached
+[Real] anna_nagar_6000m_ne_monsoon_short: cached
+[Real] anna_nagar_6000m_calm_medium: cached
+[Real] anna_nagar_6000m_sw_monsoon_medium: cached
+[Real] anna_nagar_6000m_ne_monsoon_medium: cached
+[Real] anna_nagar_6000m_calm_long: cached
+[Real] anna_nagar_6000m_sw_monsoon_long: cached
+[Real] anna_nagar_6000m_ne_monsoon_long: cached
+[Module 1] Building 200 m lattice over a 2.0 km box at (13.0850, 80.2101) — Anna Nagar
+[Terrain] Elevation from opentopography: 100 points, 6.3–20.2 m
+[Module 1] Removed 2 node(s) inside restricted zones
+[Module 1] Removed 2 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 98 nodes, 652 edges
+[Real] anna_nagar_2000m_sw_monsoon_far: cached
+[Module 1] Building 200 m lattice over a 4.0 km box at (13.0850, 80.2101) — Anna Nagar
+[Terrain] Elevation from opentopography: 400 points, 4.3–22.0 m
+[Module 1] Removed 8 node(s) inside restricted zones
+[Module 1] Removed 22 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 392 nodes, 2830 edges
+[Real] anna_nagar_4000m_sw_monsoon_far: cached
+[Real] anna_nagar_6000m_sw_monsoon_far: cached
+
+[Real] ══ Velachery (lake and wetland edge (water))
+[OSM] Cached layers cache\osm_12.9720_80.2180_4500.gpkg: buildings=59581, restricted=100, water=209, landuse=1279
+[Module 1] Building 200 m lattice over a 6.0 km box at (12.9720, 80.2180) — Velachery
+[Terrain] Elevation from opentopography: 900 points, 0.4–23.1 m
+[Module 1] Blocked 2 node(s): required height above ground exceeds 120 m
+[Module 1] Removed 91 node(s) inside restricted zones
+[Module 1] Removed 38 edge(s) crossing restricted zones
+[Module 1] Keeping largest SCC: 804 of 807 nodes
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 804 nodes, 5900 edges
+[Real] velachery_6000m_calm_short: cached
+[Real] velachery_6000m_sw_monsoon_short: cached
+[Real] velachery_6000m_ne_monsoon_short: cached
+[Real] velachery_6000m_calm_medium: cached
+[Real] velachery_6000m_sw_monsoon_medium: cached
+[Real] velachery_6000m_ne_monsoon_medium: cached
+[Real] velachery_6000m_calm_long: cached
+[Real] velachery_6000m_sw_monsoon_long: cached
+[Real] velachery_6000m_ne_monsoon_long: cached
+[Module 1] Building 200 m lattice over a 2.0 km box at (12.9720, 80.2180) — Velachery
+[Terrain] Elevation from opentopography: 100 points, 1.0–12.4 m
+[Module 1] Removed 6 node(s) inside restricted zones
+[Module 1] Removed 4 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 94 nodes, 634 edges
+[Real] velachery_2000m_sw_monsoon_far: cached
+[Module 1] Building 200 m lattice over a 4.0 km box at (12.9720, 80.2180) — Velachery
+[Terrain] Elevation from opentopography: 400 points, 1.0–18.5 m
+[Module 1] Removed 45 node(s) inside restricted zones
+[Module 1] Removed 14 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 355 nodes, 2500 edges
+[Real] velachery_4000m_sw_monsoon_far: cached
+[Real] velachery_6000m_sw_monsoon_far: cached
+
+[Real] ══ Sholinganallur (OMR IT parks, tall and sparse)
+[OSM] Cached layers cache\osm_12.9010_80.2279_4500.gpkg: buildings=20871, restricted=6, water=106, landuse=320
+[Module 1] Building 200 m lattice over a 6.0 km box at (12.9010, 80.2279) — Sholinganallur
+[Terrain] Elevation from opentopography: 900 points, -0.5–17.3 m
+[Module 1] Removed 114 node(s) inside restricted zones
+[Module 1] Removed 94 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 786 nodes, 5586 edges
+[Real] sholinganallur_6000m_calm_short: cached
+[Real] sholinganallur_6000m_sw_monsoon_short: cached
+[Real] sholinganallur_6000m_ne_monsoon_short: cached
+[Real] sholinganallur_6000m_calm_medium: cached
+[Real] sholinganallur_6000m_sw_monsoon_medium: cached
+[Real] sholinganallur_6000m_ne_monsoon_medium: cached
+[Real] sholinganallur_6000m_calm_long: cached
+[Real] sholinganallur_6000m_sw_monsoon_long: cached
+[Real] sholinganallur_6000m_ne_monsoon_long: cached
+[Module 1] Building 200 m lattice over a 2.0 km box at (12.9010, 80.2279) — Sholinganallur
+[Terrain] Elevation from opentopography: 100 points, 1.1–14.8 m
+[Module 1] Removed 4 node(s) inside restricted zones
+[Module 1] Removed 12 edge(s) crossing restricted zones
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 96 nodes, 632 edges
+[Real] sholinganallur_2000m_sw_monsoon_far: cached
+[Module 1] Building 200 m lattice over a 4.0 km box at (12.9010, 80.2279) — Sholinganallur
+[Terrain] Elevation from opentopography: 400 points, -0.5–14.8 m
+[Module 1] Removed 74 node(s) inside restricted zones
+[Module 1] Removed 48 edge(s) crossing restricted zones
+[Module 1] Keeping largest SCC: 312 of 326 nodes
+[Module 1] Wind conditions: 0.0 km/h from 0° (gust 0.0) @ 60 m  [override]
+[Module 1] Lattice ready: 312 nodes, 2234 edges
+[Real] sholinganallur_4000m_sw_monsoon_far: cached
+[Real] sholinganallur_6000m_sw_monsoon_far: cached
+[OSM] Cached road overlay: 7307 features
+[OSM] Cached road overlay: 14940 features
+[OSM] Cached road overlay: 12961 features
+[OSM] Cached road overlay: 14645 features
+[OSM] Cached road overlay: 12780 features
+[OSM] Cached road overlay: 7956 features
+[OSM] Cached layers cache\osm_12.9830_80.2594_4500.gpkg: buildings=31012, restricted=28, water=122, landuse=1002
+[OSM] Cached road overlay: 7307 features
+[OSM] Cached layers cache\osm_13.0418_80.2341_4500.gpkg: buildings=73077, restricted=61, water=135, landuse=2213
+[OSM] Cached road overlay: 14940 features
+[OSM] Cached layers cache\osm_13.0120_80.2050_4500.gpkg: buildings=75622, restricted=295, water=163, landuse=1185
+[OSM] Cached road overlay: 12961 features
+[OSM] Cached layers cache\osm_13.0850_80.2101_4500.gpkg: buildings=81541, restricted=36, water=169, landuse=1196
+[OSM] Cached road overlay: 14645 features
+[OSM] Cached layers cache\osm_12.9720_80.2180_4500.gpkg: buildings=59581, restricted=100, water=209, landuse=1279
+[OSM] Cached road overlay: 12780 features
+[OSM] Cached layers cache\osm_12.9010_80.2279_4500.gpkg: buildings=20871, restricted=6, water=106, landuse=320
+[OSM] Cached road overlay: 7956 features
+
+[Real] Done in 117 s -> outputs\benchmarks_real_full_v2
+  cases                                    54
+  cases_with_runs                          72
+  namoa_truncated_cases                    0
+  exact_planners_agree_cases               54
+  namoa_hv_ge_every_mopso_run              54
+  namoa_hv_ratio_mean                      1.0
+  tuned_mopso_pooled_hv_ratio_mean         0.9993704478981756
+  pymoo_mopso_pooled_hv_ratio_mean         0.9998970183612254
+  tuned_mopso_run_hv_ratio_mean            0.9980155436694823
+  tuned_mopso_run_igd_plus_mean            0.001132427469126018
+  tuned_mopso_run_reference_share_mean     0.7080128612737728
+  pymoo_mopso_run_hv_ratio_mean            0.9983355194533319
+  pymoo_mopso_run_igd_plus_mean            0.0014141761307437791
+  pymoo_mopso_run_reference_share_mean     0.7160705200650926
+  namoa_runtime_s_median                   0.15217905001190957
+  emoa_runtime_s_median                    0.008692849994986318
+  ltmoa_runtime_s_median                   0.006757750001270324
+  tmda_runtime_s_median                    0.007173150006565265
+  tuned_mopso_run_runtime_s_median         27.906233150002663
+  pymoo_mopso_run_runtime_s_median         57.63799944998755
+  namoa_front_size_median                  28.0
+  tier2_non_extreme_share                  0.7291666666666666
+  tier2_distinct_routes_mean               2.3333333333333335
+  tier2_latency_ms_median                  0.026599998818710446
+  monotonicity_violations                  0
+  robustness_still_nondominated_mean       0.4864276701373724

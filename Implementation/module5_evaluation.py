@@ -503,7 +503,7 @@ def crowding_distance_index(pareto_front: list[tuple[list[float], list]]) -> int
 
 
 def fixed_weight_index(pareto_front: list[tuple[list[float], list]]) -> int:
-    """Fixed Chokkalingam-style picker = equal weights over normalized utility."""
+    """Fixed-weight picker = equal weights over normalized utility."""
     norm = _normalized_costs_for_front(pareto_front)
     scores = (1.0 - norm).mean(axis=1)
     return int(np.argmax(scores))

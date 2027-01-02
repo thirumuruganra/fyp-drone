@@ -150,7 +150,7 @@ The papers are shown in Table~\ref{tab:related-work}.
 \hline
 2 & Ren et al. (2019)~\cite{r3} & CDNSGA-II over an octree city model with a safety index map; A* seeding & Spread-out, collision-free paths for distance and safety & Selection by crowding distance only; no mission context; no wind\\
 \hline
-3 & Deng et al. (2026)~\cite{r11} & MS-INSGA2 with safe interpolated seeding, adaptive operators and local search & Beats eleven algorithms on 3-D tasks; better benchmark indicators & No payload or delivery context; wind left to future work; front rebuilt per task\\
+3 & Deng et al. (2026)~\cite{r11} & MS-INSGA2 with safe interpolated seeding, adaptive operators and local search & Beats eleven algorithms on 3-D tasks; better benchmark indicators & No payload or delivery context; wind left to future work; front reuse not discussed\\
 \hline
 4 & Deb et al. (2002)~\cite{r8} & NSGA-II: fast non-dominated sorting, elitism, crowding distance & Better spread and convergence than PAES and SPEA on test problems & Crowding distance is purely geometric\\
 \hline
@@ -191,8 +191,8 @@ We state the gaps as follows.
   \item[\textbf{Gap 1.}] No payload-aware route selection. Existing UAV
   multi-objective planners apply a fixed geometric criterion that ignores the payload,
   a hand-tuned weighted sum, or no selection mechanism at all.
-  \item[\textbf{Gap 2.}] No reuse of a front between mission types. Every planner
-  we read reruns the whole search when the mission changes. Nothing
+  \item[\textbf{Gap 2.}] No reuse of a front between mission types. None of the
+  planners we read describes storing a front and using it again for another mission. Nothing
   separates building the front, which depends on the region and the weather, from
   choosing a route, which depends on the payload.
   \item[\textbf{Gap 3.}] No algebraic bridge from payload to trade-off. We found

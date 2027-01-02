@@ -88,7 +88,7 @@ single-objective one, and the operator adjusts the three weights to express the
 mission's priority before each flight. The approach works for a fixed mission type, but
 it fails immediately when the payload changes: emergency medicine requires a completely
 different weight profile from fragile biological samples or disaster-relief bulk
-supplies \cite{r1}. Manually re-tuning and re-running the planner between missions is
+supplies. Manually re-tuning and re-running the planner between missions is
 operationally impractical in time-critical field conditions.
 
 \section{Background}
@@ -303,8 +303,8 @@ This work addresses three specific gaps.
   they apply a fixed geometric criterion independent of payload type, or no selection
   mechanism at all. Tier~2 maps four payload tags directly to Pareto point selection
   through a formula.
-  \item Existing planners do not re-use one front across mission types; they re-run the
-  full multi-objective search whenever the mission context changes. The two-tier
+  \item None of the reviewed planners describes storing one front and re-using it across
+  mission types. The two-tier
   separation decouples front construction from mission arrivals: Tier~1 refreshes the
   front on a periodic cadence, independent of payload, and Tier~2 selects a route for
   any new payload tag against the current front with no re-run.

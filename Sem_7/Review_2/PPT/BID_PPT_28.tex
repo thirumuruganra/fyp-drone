@@ -698,21 +698,21 @@
 % 24. Comparison with existing work
 \begin{frame}{Comparison with Existing Work}
   \scriptsize
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash\bfseries}X}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash\bfseries}X}
     \toprule
-    \textbf{Property} & \textbf{Chokkalingam \& Ganesan} & \textbf{Tsoutsouras et al.} & \textbf{Ren et al.} & This Work \\
+    \textbf{Property} & \textbf{Tsoutsouras et al.} & \textbf{Ren et al.} & This Work \\
     \midrule
-    Front construction & POPSO (stochastic) & None & CDNSGA-II (stochastic) & NAMOA* --- exact, deterministic \\
-    Final selection & Weighted sum, re-tuned per mission & Not applicable & Crowding distance & Utility from payload tags, argmax over full front \\
-    Payload in selection & No & Mass in energy model only & No & Fragility, weight, urgency, priority \\
-    Wind direction in cost & Not reported & Not reported & Not reported & Headwind + crosswind per edge, gust, weather gate \\
-    Front reuse & Re-run per mission & Not applicable & Re-run per mission & Stored front, drift-based refresh \\
+    Front construction & None & CDNSGA-II (stochastic) & NAMOA* --- exact, deterministic \\
+    Final selection & Not applicable & Crowding distance & Utility from payload tags, argmax over full front \\
+    Payload in selection & Mass in energy model only & No & Fragility, weight, urgency, priority \\
+    Wind direction in cost & Not reported & Not reported & Headwind + crosswind per edge, gust, weather gate \\
+    Front reuse & Not applicable & Not discussed & Stored front, drift-based refresh \\
     \bottomrule
   \end{tabularx}
   \vspace{4mm}
 
   \footnotesize
-  The comparison is qualitative for the cited works (code/data not public); their selection rules (crowding distance, fixed weights) are applied to our fronts for the quantitative comparison, reported above with the payload-alignment metric.
+  The comparison is qualitative: these planners were not run on our maps. Fixed selection rules (crowding distance, equal weights) are applied to our fronts for the quantitative comparison, reported above with the payload-alignment metric.
 \end{frame}
 
 % ======================================================================
@@ -777,10 +777,6 @@
       J. Deng et al.,
       ``Multi-objective UAV trajectory planning algorithm based on the hybrid MS-INSGA2 strategy,''
       \emph{J. King Saud Univ. -- CIS}, 38(6), 2026.
-    \bibitem{chokkalingam2026}
-      K. Chokkalingam and R. Ganesan,
-      ``Dynamic parameter adaptation in Pareto-optimal particle swarm optimization for efficient UAV path planning,''
-      \emph{RAIRO -- OR}, 60(1), 2026.
     \bibitem{tsoutsouras2020}
       V. Tsoutsouras, J. Story, P. Stanley-Marbell,
       ``Payload-mass-aware trajectory planning on multi-user autonomous UAVs,''

@@ -97,7 +97,7 @@ single-objective one, and the operator adjusts the three weights to express the
 mission's priority before each flight. The approach works for a fixed mission type, but
 it fails immediately when the payload changes: emergency medicine requires a completely
 different weight profile from fragile biological samples or disaster-relief bulk
-supplies \cite{r1}. Manually re-tuning and re-running the planner between missions is
+supplies. Manually re-tuning and re-running the planner between missions is
 operationally impractical in time-critical field conditions.
 
 \section{Background}
@@ -278,8 +278,8 @@ This work addresses three specific gaps.
   they apply a fixed geometric criterion independent of payload type, or no selection
   mechanism at all. Tier~2 maps four payload tags directly to Pareto point selection
   through a formula.
-  \item Existing planners do not re-use one front across mission types; they re-run the
-  full multi-objective search whenever the mission context changes. The two-tier
+  \item None of the reviewed planners describes storing one front and re-using it across
+  mission types. The two-tier
   separation decouples front construction from mission arrivals: Tier~1 refreshes the
   front on a periodic cadence, independent of payload, and Tier~2 selects a route for
   any new payload tag against the current front with no re-run.
@@ -525,7 +525,7 @@ MOPSO baseline \cite{r6} at the settings promised in Review~I: 100 particles,
 each with a shortest-path repair, or about 21.6 million per pass. On the Tier~2 side,
 each case runs all 225 tag combinations and four competing selection rules (shortest
 route, knee point, NSGA-II crowding distance as in Ren et al.\ \cite{r3}, and fixed
-equal weights in the style of Chokkalingam and Ganesan \cite{r1}), which is 8,100
+equal weights), which is 8,100
 selections per rule per pass.
 
 A first pass has already been run on the synthetic scenarios with reduced MOPSO settings,
@@ -1250,7 +1250,7 @@ where $K$ is the front size. Because $A$ uses ranks, it does not depend on the m
 utility that Tier~2 itself maximises. The same score is computed for four competing
 selection rules on the same front: the shortest route, the knee point (the point farthest
 from the line joining the distance and risk extremes), the largest NSGA-II crowding
-distance \cite{r8,r3}, and a fixed equal-weight utility in the style of \cite{r1}.
+distance \cite{r8,r3}, and a fixed equal-weight utility.
 
 \subsubsection{Tag sweep and monotonicity}
 
@@ -1962,35 +1962,35 @@ Chapter~\ref{cha:queries}.
 
 \section{Comparison With Existing Work}
 
-Table~\ref{tab:compare} compares the system with the three works reviewed in
+Table~\ref{tab:compare} compares the system with two of the works reviewed in
 Section~\ref{sec:relatedwork}.
 
 \footnotesize
-\begin{xltabular}{\textwidth}{L{2.5cm} Y Y Y Y}
+\begin{xltabular}{\textwidth}{L{2.5cm} Y Y Y}
 \caption{Comparison with the reviewed works}\label{tab:compare}\\
 \toprule
-\textbf{Property} & \textbf{Chokkalingam \& Ganesan \cite{r1}} & \textbf{Tsoutsouras et al.\ \cite{r10}} & \textbf{Ren et al.\ \cite{r3}} & \textbf{This work}\\
+\textbf{Property} & \textbf{Tsoutsouras et al.\ \cite{r10}} & \textbf{Ren et al.\ \cite{r3}} & \textbf{This work}\\
 \midrule
 \endfirsthead
-\multicolumn{5}{l}{\small\itshape Table \thetable\ (continued)}\\
+\multicolumn{4}{l}{\small\itshape Table \thetable\ (continued)}\\
 \toprule
-\textbf{Property} & \textbf{Chokkalingam \& Ganesan \cite{r1}} & \textbf{Tsoutsouras et al.\ \cite{r10}} & \textbf{Ren et al.\ \cite{r3}} & \textbf{This work}\\
+\textbf{Property} & \textbf{Tsoutsouras et al.\ \cite{r10}} & \textbf{Ren et al.\ \cite{r3}} & \textbf{This work}\\
 \midrule
 \endhead
 \bottomrule
 \endlastfoot
-Front construction & POPSO, stochastic & None & CDNSGA-II, stochastic & NAMOA*, exact and deterministic\\
-Objectives & Multiple, scalarised for the final pick & Energy and speed & Distance, safety & Distance, energy, risk\\
-Final route selection & Weighted sum, weights tuned per mission & Not applicable & Crowding distance & Utility from payload tags, argmax over the full front\\
-Payload in selection & No & Mass in the energy model only & No & Fragility, weight class, urgency, priority\\
-Wind direction in edge costs & Not reported & Not reported & Not reported & Headwind and crosswind per edge, gust, shear, weather gate\\
-Front reuse & Re-run per mission & Not applicable & Re-run per mission & Stored front with drift-based refresh\\
+Front construction & None & CDNSGA-II, stochastic & NAMOA*, exact and deterministic\\
+Objectives & Energy and speed & Distance, safety & Distance, energy, risk\\
+Final route selection & Not applicable & Crowding distance & Utility from payload tags, argmax over the full front\\
+Payload in selection & Mass in the energy model only & No & Fragility, weight class, urgency, priority\\
+Wind direction in edge costs & Not reported & Not reported & Headwind and crosswind per edge, gust, shear, weather gate\\
+Front reuse & Not applicable & Not discussed & Stored front with drift-based refresh\\
 \end{xltabular}
 \normalsize
 
-The comparison is qualitative for now. Their datasets and code are not public, so the
-quantitative comparison uses the selection rules they describe (crowding distance as in
-Ren et al., fixed weights as in Chokkalingam and Ganesan) applied to our fronts, through
+The comparison is qualitative for now: we have not run these planners on our maps. The
+quantitative comparison applies fixed selection rules (crowding distance as in
+Ren et al., and equal weights) to our fronts, through
 the payload-alignment score of Section~\ref{sec:m5}. That comparison runs at report scale
 in the next pass.
 
