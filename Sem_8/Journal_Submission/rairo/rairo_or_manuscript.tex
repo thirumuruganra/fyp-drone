@@ -44,11 +44,11 @@ Engineering, Rajiv Gandhi Salai (OMR), Kalavakkam -- 603110, Tamil Nadu, India. 
 A delivery drone that carries different parcels between the same two points should not always fly the same route. We study a
 two-stage planner. The first stage computes all efficient routes on a city lattice for length, energy under wind, and risk
 exposure. The second turns four payload tags (fragility, weight class, urgency, priority) into weights and picks one route. We
-prove that raising a tag never worsens its own objective, even under a battery limit, and we bound the loss
-from an imperfect front. Tests use 54 cases in six areas of Chennai, India. Exact label-setting search needs at most 0.11~s
+prove that raising fragility, weight class or urgency never worsens the matching objective, even under a battery limit, and we bound the loss
+from an imperfect front. Tests use 54 cases in six areas of Chennai, India. The exact search EMOA* needs at most 0.11~s
 per case on a 200~m lattice and 2~s on a 100~m lattice. Two swarm methods miss about 29\,\% of the efficient routes, yet lead to
 the same choice in 97\,\% of the settings. A front built before the wind changes by 10~km/h does so in only 61--72\,\%. Nearly
-all of this loss comes from outdated cost ranges, not from missing routes: with new costs and ranges, the stored routes are almost as
+all of this loss comes from wrong cost ranges: with new costs and ranges, the stored routes are almost as
 good as a new front. Exact search is fast enough to rebuild the front at every weather update.
 \end{abstract}
 
@@ -89,13 +89,13 @@ The contributions are as follows.
   estimates (Proposition~\ref{pr:loss}). It covers missing routes and outdated costs with one statement.
 \item An evaluation at the level of decisions. We measure the loss of the route finally flown, over all tag settings, for
   two swarm methods and for fronts built under another wind.
-\item Evidence from six real urban areas that the exact front takes milliseconds on a 200~m lattice, and that the choice is
-  robust to missing routes but sensitive to outdated cost ranges.
+\item Evidence from six areas of one city that the exact front takes milliseconds in the median case on a 200~m lattice, and that
+  the choice is robust to missing routes but sensitive to wrong cost ranges.
 \end{itemize}
 
 We do not claim a new search algorithm. The algorithms of stage~1 are published ones, and a label-setting search has been
 applied to drones before~\cite{hernandez14}. We also state one negative result plainly: for the linear rule used here, one
-scalar shortest path finds the same route as the full front once the cost ranges are known
+scalar shortest path finds the same route as the full front, up to ties, once the cost ranges are known
 (Proposition~\ref{pr:scalar}). Section~\ref{sec:discussion} discusses what the front is then still needed for.
 
 Section~\ref{sec:related} reviews related work. Section~\ref{sec:model} defines the lattice and the costs,
@@ -105,20 +105,20 @@ and~\ref{sec:results} present the experiments. Limits are discussed in Section~\
 \section{Related work}\label{sec:related}
 
 \subsection{Multi-objective route planning for drones}
-Delivery by drone is mostly studied as a routing problem over many customers, often together with a
+Delivery by drone is often studied as a routing problem over many customers, often together with a
 truck~\cite{murray,otto}. A recent survey in this journal covers that literature~\cite{cengiz}. There the flight between
 two stops is a single number. We look inside that number: which path to take between two given points.
 
-For this path problem, swarm and evolutionary methods dominate. Chokkalingam and Ganesan~\cite{popso} optimise five
+Swarm and evolutionary methods have been applied to this path problem. Chokkalingam and Ganesan~\cite{popso} optimise five
 objectives with adaptive swarm parameters and an entropy-based archive. Duong et al.~\cite{duong} encode paths by
 navigation variables to respect kinematic limits, and Phung and Ha~\cite{phung} use spherical vectors in a single weighted
-objective. Most multi-objective variants build on the general schemes of Coello et al.~\cite{coello}, Raquel and
+objective. Well-known general schemes for several objectives are those of Coello et al.~\cite{coello}, Raquel and
 Naval~\cite{raquel} and Deb et al.~\cite{deb}. Hohmann et al.~\cite{hohmann} combine an evolutionary search with exact
 shortest paths on an urban map, which is close in spirit to the two comparison methods used below. Coelho et
 al.~\cite{coelho} treat a multi-objective routing problem for a drone fleet.
 
-Graph search is used less often. Hernandez-Hernandez et al.~\cite{hernandez14} applied a multi-objective A* search to drone
-routing and returned the full front. Primatesta et al.~\cite{primatesta} search a city risk map for a path with a low
+Graph search has been used as well. Hernandez-Hernandez et al.~\cite{hernandez14} applied the multi-objective search NAMOA*
+to drone routing with restricted zones. Primatesta et al.~\cite{primatesta} search a city risk map for a path with a low
 combination of risk and flight time. None of these works derives the final choice from the payload, and none measures how
 an error in the front affects that choice.
 
@@ -126,14 +126,15 @@ Energy models for delivery drones are compared by Zhang et al.~\cite{zhang}, who
 Dorling et al.~\cite{dorling} show that consumption grows with payload and battery weight, and Stolaroff et
 al.~\cite{stolaroff} study the energy use of package drones. Evidence on fragile loads is mixed. Oakey et al.~\cite{oakey} and Theobald et
 al.~\cite{theobald} measured vibration during drone transport of medicines, while studies of blood samples found integrity
-comparable to ground transport~\cite{amukele,stierlin}. We therefore use ``fragile'' as an operator's judgement about a
+comparable to transport by car~\cite{stierlin} and to samples that stayed on the ground~\cite{amukele}. We therefore use ``fragile'' as an operator's judgement about a
 parcel and make no claim that one route damages it less than another.
 
 \subsection{Exact multi-objective shortest paths}
 The bi-objective case was studied by Hansen~\cite{hansen}, and Martins~\cite{martins} gave a label-setting algorithm for any
 number of objectives. The number of efficient paths can grow exponentially with the graph~\cite{hansen}, and the decision
 problem is hard already for two objectives~\cite{serafini}. This motivated approximation schemes with a guaranteed
-error~\cite{warburton,papa}. In practice, fronts on road networks are often manageable~\cite{raith}.
+error~\cite{warburton,papa}. In practice, fronts can be small. On road networks with two objectives, Raith and
+Ehrgott~\cite{raith} report 3 to 10 efficient points on average and at most 22.
 
 Heuristic search goes back to the multi-objective A* of Stewart and White~\cite{stewart}. NAMOA* of Mandow and P\'erez de la
 Cruz~\cite{mandow} expands labels rather than nodes. Later work made the dominance checks cheaper. Pulido et
@@ -146,13 +147,14 @@ run times on our lattices.
 \subsection{Choosing one efficient solution}
 The weighted sum is the oldest way to pick one solution. With positive weights it returns a properly efficient
 solution~\cite{geoffrion}, but it reaches only supported ones~\cite{das,ehrgottbook}, and the meaning of the weights depends
-on how the objectives are scaled~\cite{marler}. The weighted Chebyshev distance can reach every efficient
-solution~\cite{steuer}. TOPSIS~\cite{topsis} ranks alternatives by their distances to the best and the worst point, and
+on how the objectives are scaled~\cite{marler}. The weighted Chebyshev distance, in its augmented or lexicographic
+form, can reach every efficient solution~\cite{steuer}. TOPSIS~\cite{topsis} ranks alternatives by their distances to the best and the worst point, and
 knee methods look for strong bends in the front~\cite{branke}. Scaling needs the largest cost over the front, which is not
 in general found from the single-objective optima~\cite{ehrgott}.
 
 Two lines of work are close to our evaluation. In robot planning, Botros et al.~\cite{botros} choose sample weights so that
-the regret of having only the sampled solutions is small. Their regret is the quantity we call loss. We use it to judge
+the regret of having only the sampled solutions is small. Their regret follows the same idea as our loss, but
+it is computed on unscaled costs and its maximum is minimised. We scale the costs, report the mean and the maximum, and use the loss to judge
 fronts that are given by heuristics or by old weather. The R2 indicator~\cite{brockhoff} averages a utility over a set of
 weights. Our mean loss is an indicator of that type, with the set of weights given by the payload tags. Finally, how an
 optimal choice moves with a parameter is the subject of monotone comparative statics~\cite{milgrom}. Our monotonicity
@@ -233,12 +235,13 @@ Figure~\ref{fig:concept} gives an overview. Stage~1 depends on the map and the w
 
 \subsection{Stage 1: all efficient routes}
 Stage~1 computes $\eff$ with a label-setting search. A label is a partial path from $s$ with its cost $g$. Labels are taken
-in lexicographic order of $g+H(v)$, where $H_k(v)$ is the cheapest remaining cost from $v$ to $t$ in objective $k$, obtained
-by one backward run of Dijkstra's algorithm~\cite{dijkstra} per objective. A label is discarded if its $g$ is dominated by,
+in order of $g+H(v)$, where $H_k(v)$ is the cheapest remaining cost from $v$ to $t$ in objective $k$, obtained
+by one backward run of Dijkstra's algorithm~\cite{dijkstra} per objective. The order is lexicographic in EMOA*, LTMOA* and T-MDA. Our
+NAMOA* orders the labels by the Euclidean length of $g+H(v)$. A label is discarded if its $g$ is dominated by,
 or equal to, that of an expanded label at the same node, or if $g+H(v)$ is dominated by, or equal to, the cost of a complete
-route. With this consistent estimate the search ends with exactly one route per efficient cost
-vector~\cite{mandow}. NAMOA*, EMOA*, LTMOA* and T-MDA differ in how they store labels and check dominance, not in the front they
-return.
+route. With this consistent estimate no efficient cost vector is lost~\cite{mandow}. Since equal labels are discarded, the search ends
+with exactly one route per efficient cost vector. The four algorithms differ in the order of the labels, in how they store them and in how they check
+dominance, not in the front they return.
 
 \subsection{Stage 2: from tags to a route}
 The operator describes the parcel by four integers: fragility $F\in\{1,\dots,5\}$, weight class $W\in\{1,2,3\}$, urgency
@@ -265,7 +268,7 @@ x^*(\lambda)\in\arg\min_{x\in\eff}S_\lambda(x),\qquad S_\lambda(x)=\sum_{k=1}^{3
 \end{equation}
 A weighted sum of scaled costs is a standard rule~\cite{marler}, and Chokkalingam and Ganesan~\cite{popso} use one of this form, with
 weights set empirically, to pick a route from their archive. What we add is the derivation of the weights from the tags.
-Ties go to the route that comes first in lexicographic order of costs. All routes are scored, including the
+Ties in this rule go to the route that comes first in lexicographic order of costs. All routes are scored, including the
 ones between the extremes of the front.
 
 \subsection{Battery check}
@@ -309,7 +312,8 @@ $\paths$. For $k\notin J$ all efficient paths share the value $\min_{\paths}f_k$
 $f_k$, $k\notin J$, is added. Hence $x$ is supported.
 \end{proof}
 
-So if $\Delta$ is known, the front is not needed to find $x^*(\lambda)$. The minima $m_k$ come from three scalar searches,
+So if $\Delta$ is known, the front is not needed to find $x^*(\lambda)$: one scalar search gives the same route up to ties. An objective with $\Delta_k=0$
+needs a very small positive weight in that search, so that the path found is efficient. The minima $m_k$ come from three scalar searches,
 but the maxima $M_k$ are maxima over the front. Taking them from the three single-objective optima, the
 \emph{payoff table}, can give a wrong range when there are three or more objectives~\cite{ehrgott}.
 
@@ -324,7 +328,7 @@ S_\lambda(x)=\sum_k\lambda_k\varphi_k(f_k(x)),\qquad \varphi_k\text{ strictly in
 Fix a finite set $S$ of routes and functions $\varphi_k$. Let $x$ be a minimiser of~\eqref{eq:sep} for a tag
 setting, and $x'$ a minimiser after one of the tags $U$, $W$, $F$ has been raised and the other tags kept. Let $k$ be the
 objective of the raised tag. Then $f_k(x')\le f_k(x)$, however ties are broken. The statement remains true under the battery check, where $S$
-depends on $W$.
+depends on $W$, as long as a feasible route remains.
 \end{proposition}
 \begin{proof}
 Raising the tag multiplies $a_k$, hence $a_k^{\gamma}$, by a factor above one and leaves the other two raw weights unchanged. Minimisers do not
@@ -391,14 +395,14 @@ The bound holds for the worst weights. The experiments show how large the loss i
 We use six areas of Chennai, India, that differ in land use (Table~\ref{tab:areas}). In each we fix one start and goal pair in
 each of three bands of straight-line distance, 1.5--2.5~km, 3--4~km and above 5~km, with both ends on land. Each pair is solved for three
 winds: calm, 25~km/h from $225^\circ$ and 25~km/h from $45^\circ$, the two monsoon directions. This gives 54 \emph{main cases}. They
-rest on 18 start and goal pairs, so cases that differ only in the wind are not independent. We therefore report descriptive statistics and no significance tests.
+rest on 18 start and goal pairs, so cases that differ only in the wind are not independent. The boxes of neighbouring areas also overlap, by up to 21\,\% of a box. We therefore report descriptive statistics and no significance tests.
 
 Two further sets test scaling. The first has 18 cases with boxes of 2, 4 and 6~km and the two most distant nodes of each area. The second
 repeats the 18 pairs on a 100~m lattice with 3,112 to 3,571 nodes and 23,464 to 27,686 arcs, under wind from $225^\circ$. Ground heights
 for the 100~m lattice are interpolated from the 200~m points, while buildings and zones are evaluated at the finer resolution.
 
 \begin{table}[t]
-\caption{Study areas (6~km box, 200~m lattice) and their exact fronts over nine main cases each. ``Risk'' is the mean arc score, ``routes'' the sum of front sizes, ``supp.''
+\caption{Study areas (6~km box, 200~m lattice) and their exact fronts over nine main cases each. ``Risk'' is the mean arc score in calm air, ``routes'' the sum of front sizes, ``supp.''
 the number of supported routes among them, and ``time'' the longest EMOA* run.}
 \label{tab:areas}
 \small
@@ -428,7 +432,8 @@ estimate $H$ of Section~\ref{sec:method}. Two swarm methods serve as approximate
 \item \emph{MOPSO-CD} is the implementation in the pymoo library~\cite{pymoo} of the method of Raquel and Naval~\cite{raquel}. A particle holds one intermediate point and the
   weights for the two legs, which are then joined by weighted shortest paths.
 \end{itemize}
-Both were tuned on separate instances. Each is run 30 times per case with a swarm of 100 and 200 iterations. Both use exact weighted shortest paths inside, so they find
+Path MOPSO was tuned on separate instances, with other winds and point pairs in the same six areas. MOPSO-CD uses the default coefficients of the library, and only the number of
+intermediate points was chosen, from one to three, on the same separate instances. Each method is run 30 times per case with a swarm of 100 and 200 iterations. Both use exact weighted shortest paths inside, so they find
 supported routes easily and are strong opponents on this problem.
 We do not include the swarm method of~\cite{popso}, whose code is public. It places free waypoints in continuous space and uses five
 differently defined cost terms, so running it on our lattice would require changing the method.
@@ -496,7 +501,7 @@ Method & median & mean & max\\
 \midrule
 NAMOA* & 0.013 & 0.085 & 0.88\\
 EMOA* & 0.006 & 0.016 & 0.10\\
-LTMOA* & 0.006 & 0.020 & 0.16\\
+LTMOA* & 0.006 & 0.020 & 0.15\\
 T-MDA & 0.007 & 0.037 & 0.36\\
 \midrule
 Path MOPSO, one run & 6.9 & 7.9 & 17.8\\
@@ -528,7 +533,7 @@ By the usual indicators both swarm methods do well. The mean hypervolume ratio i
 Method & Front size & Cases & Found (\%) & Same (\%) & Mean loss & Loss $>0.01$ (\%)\\
 \midrule
 Path MOPSO & 1--10 & 18 & 92.8 & 99.9 & $<10^{-5}$ & 0.0\\
- & 11--50 & 22 & 73.0 & 99.0 & 0.00004 & 0.2\\
+ & 11--50 & 22 & 73.0 & 99.0 & 0.00003 & 0.2\\
  & 51--100 & 8 & 47.8 & 91.3 & 0.0016 & 9.6\\
  & $>100$ & 6 & 27.2 & 94.3 & 0.00006 & 0.0\\
  & all & 54 & 70.8 & 97.6 & 0.00026 & 1.5\\
@@ -543,9 +548,10 @@ MOPSO-CD & 1--10 & 18 & 96.6 & 99.7 & $<10^{-5}$ & 0.0\\
 \end{table}
 
 The choice suffers little from this. In 97.6\,\% and 97.0\,\% of all settings the chosen route is the exact one, and the mean loss is below 0.0005. Two reasons explain it. The linear rule only ever picks supported routes, and the swarms, which
-repair paths with weighted shortest paths, find 90\,\% (path MOPSO) and 91\,\% (MOPSO-CD) of those. And a missing route often has a neighbour with nearly the same cost. Count and quality of a front are thus poor predictors of the decision: the rank
-correlation between the share of routes found and the mean loss is only $-0.30$ and $-0.31$. What loss there is comes from missing routes: with the exact ranges it would fall only from 0.00026 to 0.00025 and from
-0.00043 to 0.00036.
+repair paths with weighted shortest paths, find 90\,\% (path MOPSO) and 91\,\% (MOPSO-CD) of those. And a missing route often has a close neighbour: in the median case, the nearest route found differs by about 0.9\,\% of the range at most in any objective, and in nine cases out of ten by
+less than 6\,\%. Count and quality of a front are thus imperfect predictors of the decision. For path MOPSO and MOPSO-CD, the rank correlation with the mean loss is $-0.51$ and $-0.34$ for the share of routes found, $-0.25$ and $-0.33$ for the
+hypervolume ratio, and $0.21$ and $0.31$ for the additive error. The share of \emph{supported} routes found is a better guide, with $-0.71$ and $-0.47$. What loss there is comes from missing routes: with the exact ranges it would fall only from 0.00026 to 0.00025 and from
+0.00043 to 0.00035.
 
 The average hides a tail. The worst run agrees with the exact choice in 4\,\% (path MOPSO) and 16\,\% (MOPSO-CD) of the settings, and the largest single loss is 0.065 and 0.078. One case, the long pair of area E in calm air,
 accounts for 23 of the 24 path MOPSO runs and half of the 50 MOPSO-CD runs with a loss above 0.01. Nothing in the output of such a run tells the user that it is a bad one. An exact front removes this doubt at lower cost.
@@ -566,7 +572,7 @@ We now keep the front exact but let the wind change after it has been built. The
 In all cases the loss is measured against the exact front for the new wind.
 
 Figure~\ref{fig:wind} and the upper part of Table~\ref{tab:wind} start from 15~km/h at $225^\circ$ and change speed or direction step by step. With the old front, a change of 10~km/h leaves the right choice in 61\,\% (weaker wind) and 72\,\% (stronger
-wind) of the settings, with mean losses of 0.014 and 0.005. A turn of $45^\circ$ leaves 82\,\% and costs 0.008. These means are 10 to 55 times those of a fresh heuristic front. They are driven by a minority of cases, as the median loss stays below
+wind) of the settings, with mean losses of 0.014 and 0.005. A turn of $45^\circ$ leaves 82\,\% and costs 0.008. These means are 10 to 55 times those of a fresh heuristic front. The worst step is a turn of $135^\circ$, with a mean loss of 0.040 (Figure~\ref{fig:wind}). The means are driven by a minority of cases, as the median loss stays below
 0.005 at every step.
 
 \begin{figure}[t]
@@ -605,20 +611,19 @@ None, MOPSO-CD & 97.0 & 0.0004 & & & &\\
 \end{tabular}
 \end{table}
 
-One might blame the routes that the old front does not contain. The data say otherwise. Recomputing the costs of the stored routes raises the share of right choices, but it lowers the loss only in part and at some steps, such as $45^\circ$, not at all. Once the ranges are
-renewed as well, the mean loss falls to at most 0.0006 at every step, the level of a fresh heuristic front. The best stored route for each setting would give the same figure to within 0.0001. The loss is thus an effect of scale. When the
+Routes that the old front does not contain play a part, but mostly an indirect one. Recomputing the costs of the stored routes raises the share of right choices, but it lowers the loss only in part and at some steps, such as $45^\circ$, not at all.
+The ranges are then still wrong, because the stored routes need not include the new extremes. Once the ranges are renewed as well, the mean loss falls to at most 0.0006 at every step, the level of a fresh heuristic front. The best stored route for each setting would give the same figure to within 0.0001. The loss is thus mainly an effect of scale. When the
 wind changes, the range of the risk objective changes, and so does the weight that one unit of risk carries. The old front then yields a route that is efficient or nearly so, but it is the wrong compromise for the parcel.
 
-Large changes are harder. Between calm air and 25~km/h, the old front gives the right choice in 36\,\% of the settings, and even with new ranges a mean loss of 0.002 remains, now because routes are missing. Between the two opposite directions of the
+Large changes are harder. Between calm air and 25~km/h, the old front gives the right choice in 36\,\% of the settings. Even with new ranges a mean loss of 0.002 remains from calm to windy, and 0.0008 from windy to calm, now because routes are missing. Between the two opposite directions of the
 main cases almost nothing changes (99\,\% and 0.0001 with the old front). This is a property of our model: opposite winds have the same crosswind on every arc, hence the same risk, and risk is where the front has its range.
 
 Two practical conclusions follow. If the front can be rebuilt at each weather update, as Section~\ref{sec:size} suggests for lattices of this size, this is the simplest remedy and removes both errors. If it cannot, the costs of the stored routes \emph{and} the ranges should be renewed.
 Updating the costs alone is not enough.
 
 \subsection{Selection rule and multipliers}\label{sec:rules}
-Table~\ref{tab:rules} compares the linear rule with four others: the sums with $\varphi_k=\nf_k^{\,p}$ for $p=2$ and $p=4$, the weighted Chebyshev rule and TOPSIS. We count the distinct routes that the 90 settings reach over the 54 fronts, and test every
-single-tag increase, 10,368 in total. As proved, the first four rules never move against a tag. TOPSIS does so nine times. The Chebyshev rule reaches the most routes, including unsupported ones, but often moves between routes of nearly equal
-cost. The linear rule reaches fewer, and is the easiest to explain to an operator and to check by a scalar search. We keep it as the default.
+Table~\ref{tab:rules} compares the linear rule with four others: the sums with $\varphi_k=\nf_k^{\,p}$ for $p=2$ and $p=4$, the weighted Chebyshev rule and TOPSIS. Ties in the Chebyshev rule go to the route with the smallest plain sum of scaled costs. We count the distinct routes that the 90 settings reach over the 54 fronts, and test every
+single-tag increase, 10,368 in total. As proved, the first four rules never move against a tag. TOPSIS does so nine times. The Chebyshev rule reaches the most routes, and in 31\,\% of the settings it picks an unsupported one. The linear rule reaches fewer, and is the easiest to explain to an operator and to check by a scalar search. We keep it as the default.
 
 \begin{table}[t]
 \caption{Selection rules over 54 fronts with 2,566 routes. A violation is an increase of one tag that worsens its own objective.}
@@ -666,17 +671,18 @@ Finally, the payoff table gives a wrong range in 4 of the 54 cases, the worst be
 \subsection{Plausibility of the inputs}\label{sec:plaus}
 The results depend on a model, and we checked its parts where data were available.
 
-\emph{Risk coefficients.} We multiplied each coefficient by 0.5 and by 1.5, one at a time, and recomputed the fronts of all 72 cases on the 200~m lattice. The choice for the four example parcels stayed the same in 78.7\,\% of the comparisons, counting only the eight coefficients whose terms are not zero in the experiments. Halving the coefficient for population (58\,\%) or for
+\emph{Risk coefficients.} We multiplied each coefficient by 0.5 and by 1.5, one at a time, and recomputed the fronts of all 72 cases on the 200~m lattice. The choice for the four example parcels stayed the same in 78.7\,\% of the comparisons, counting only the eight coefficients whose terms are not zero in the experiments. Without the cases in which the changed term has no effect, such as crosswind in calm air, it is 76.8\,\%. Halving the coefficient for population (58\,\%) or for
 restricted zones (61\,\%) changes most. These two deserve calibration first.
 
-\emph{Energy.} We compared~\eqref{eq:energy} and~\eqref{eq:batt} with public flight data of a DJI Matrice~100~\cite{rodrigues}: 186 flights with 558 level legs, 56 flights held out. After scaling to this drone, the mean absolute percentage error is 2.9\,\% with our constants and
-2.4\,\% with fitted ones. The fitted mass exponent is 1.41 (95\,\% interval 1.31 to 1.51) against our 1.5. The fitted wind coefficients, 0.13 and 0.05, are about a third of ours, so the model overstates the energy effect of wind. Cruise is only 36\,\% of the energy of these
+\emph{Energy.} We compared~\eqref{eq:energy} and~\eqref{eq:batt} with public flight data of a DJI Matrice~100~\cite{rodrigues}. Of its 209 flights we use the 186 on the routes R1 and R6 of that data set that carry at most 500~g and have at least one level leg, 558 legs in all.
+After scaling to this drone, the mean absolute percentage error on 56 held-out flights is 2.9\,\% with our constants and
+2.4\,\% with fitted ones. Over 100 random splits it averages 3.2\,\% and 2.9\,\%. The fitted mass exponent is 1.41 (95\,\% interval 1.31 to 1.51) against our 1.5. The fitted wind coefficients, 0.13 and 0.05, are about a third of ours, so the model overstates the energy effect of wind. Cruise is only 36\,\% of the energy of these
 short flights, and take-off and landing, which our routes share, are not modelled.
 
-\emph{Building heights.} Only about 1\,\% of the 180,119 distinct buildings carry a height or a number of floors in OpenStreetMap. The rest get a default by building type. Against a second source, satellite-based height estimates, the cruise height was below the tallest roof in 176 of
-5,766 cells. Such cells need a survey before any flight.
+\emph{Building heights.} Only about 1\,\% of the 145,266 distinct buildings carry a height or a number of floors in OpenStreetMap. The rest get a default by building type. Against a second source, satellite-based height estimates, the cruise height was below the tallest roof in 176 of
+5,766 cells, counted area by area. Such cells need a survey before any flight.
 
-\emph{Flight.} In software simulation with the ArduPilot autopilot, in a separate 4~km area, 16 of 16 planned routes were flown to landing. The 95th percentile of the cross-track error was at most 0.56~m, without entering a restricted zone or touching a roof in the
+\emph{Flight.} In software simulation with the ArduPilot autopilot, in a separate 6~km box with landing points about 1, 2 and 4~km from the start, all 16 distinct planned routes were flown to landing. They cover 34 combinations of parcel, wind and landing point. The 95th percentile of the cross-track error was at most 0.56~m, without entering a restricted zone or touching a roof in the
 model. This shows that the routes can be followed. It does not replace flight tests, which we have not carried out.
 
 \section{Discussion}\label{sec:discussion}
@@ -684,11 +690,11 @@ model. This shows that the routes can be followed. It does not replace flight te
 \subsection{What the front is needed for}
 By Proposition~\ref{pr:scalar}, the linear rule needs one scalar search and the three ranges. If the payoff table is accepted for the ranges, four shortest path runs give almost always the same route. An operator who only ever wants that route can
 stop there. We see four reasons to compute the front nonetheless. It gives the exact ranges, which the payoff table does not guarantee. It allows the battery check to fall back on another efficient route when the preferred one is too costly, which a single weighted search
-does not. It supports rules that are not sums over arcs, such as Chebyshev, without a new search. And it shows the operator what the alternatives cost. All this takes milliseconds on our lattices. For much larger graphs the balance may
+does not. It supports rules that are not sums over arcs, such as Chebyshev, without a new search. And it shows the operator what the alternatives cost. On the 200~m lattice all this takes milliseconds in the median case, and EMOA* needs at most 0.11~s in the main cases. For much larger graphs the balance may
 differ, and the scalar route is then a sound fallback.
 
 \subsection{What the comparison says about heuristics}
-The results do not show that swarm methods are poor planners. On our lattice they choose the right route most of the time. They show that on a graph of this size there is no need for them, and that front indicators give little information about the
+The results do not show that swarm methods are poor planners. On our lattice they choose the right route most of the time. They show that on a graph of this size there is no need for them, and that front indicators give only limited information about the
 decision. Where swarms have their place, in continuous space with kinematic limits as in~\cite{duong}, no exact front is available. Loss over a set of weights can still be measured there against the best front known, and we suggest reporting it along with hypervolume.
 
 \subsection{The role of scaling}
@@ -696,13 +702,13 @@ Scaling by the range of the front is common and has a price that is easy to over
 a unit of exposure, would make the choice independent of the front and its age. It would also require a statement that few operators are ready to make. As long as ranges are used, they should be treated as data with a date, like the wind itself.
 
 \subsection{Limits}
-The study covers one city and 18 pairs of points. Risk coefficients and tag multipliers are judgements. The losses from old fronts depend on how strongly the wind enters the risk score, and a model with weaker wind terms would show smaller ones. Wind is uniform over the area and steady during a flight. The swarm methods contain exact shortest path steps, and methods without them could lose more. A 200~m lattice restricts headings to eight directions
+The study covers one city and 18 pairs of points, in areas that partly overlap. Risk coefficients and tag multipliers are judgements. The losses from old fronts depend on how strongly the wind enters the risk score, and a model with weaker wind terms would show smaller ones. Wind is uniform over the area and steady during a flight. The swarm methods contain exact shortest path steps, and methods without them could lose more. A 200~m lattice restricts headings to eight directions
 and overstates length for other directions. The battery constants are placeholders, and no route has been flown by a real drone.
 
 \section{Conclusion}
-We have studied route choice for delivery drones as two linked steps, computing all efficient routes and picking one from the payload. On lattices of up to 900 nodes, exact search returns the full front in less than 0.15~s, and on a 100~m lattice in
+We have studied route choice for delivery drones as two linked steps, computing all efficient routes and picking one from the payload. In our 54 cases on a 200~m lattice, EMOA* returns the full front in at most 0.11~s, and on a 100~m lattice in
 at most 2~s. The rule from tags to route is simple and provably moves in the direction the operator asks for. Measured by the route finally flown, missing routes are rarely harmful, with a mean loss below 0.0005. A front made for another
-wind is harmful more often, with mean losses 10 to 55 times higher for changes of 10~km/h or $45^\circ$. The cause is the outdated scale of the costs and not the set of routes. On problems of this size the remedy is to rebuild the exact front at each weather update.
+wind is harmful more often, with mean losses 10 to 55 times higher for changes of 10~km/h or $45^\circ$. The cause is wrong cost ranges: once costs and ranges are renewed, the stored routes are almost as good as a new front. On problems of this size the remedy is to rebuild the exact front at each weather update.
 
 Three steps follow. The risk coefficients should be calibrated with expert comparisons or incident data, beginning with population and restricted zones. Winds that vary in space and time would make the arc costs time-dependent, for which the
 label-setting approach has to be extended. And the energy model and the routes should be tested in flight.
@@ -712,14 +718,14 @@ label-setting approach has to be extended. And the energy model and the routes s
 
 \section*{Declaration on the use of AI tools}
 \todo{Authors: check and adapt this statement to what was finally done; see the publisher's AI policy.}
-The first draft of this text, the analysis and plotting scripts, and the first version of the proofs were prepared with the assistant Claude (model Opus~5.6, Anthropic), from data and software produced in the authors' project. The source code
+The first draft of this text, a later revision of it, the analysis and plotting scripts, and the first version of the proofs were prepared with the assistant Claude (model Opus~5.6, Anthropic), from data and software produced in the authors' project. The source code
 of the diagram in Figure~\ref{fig:concept} was also written with it and drawn by PlantUML. The other figures are plots of computed data. No generative image model was used. The authors take full responsibility for the content.
 
 \section*{Conflict of interest}
 \todo{Authors: confirm.} The authors declare that they have no conflict of interest.
 
 \section*{Data Availability Statement}
-The planner, the scripts for all tables and figures, and the result files are available in a public repository~\cite{repo}. \todo{Authors: add a licence, archive the release (for example on Zenodo) and give its DOI here and in~\cite{repo}.}
+The planner, the scripts for all tables and figures, and the summary results are available in a public repository~\cite{repo}. The exact fronts of the single cases and the cached map data, which the scripts need as input, are not included there. \todo{Authors: add a licence, archive the release (for example on Zenodo) with these input files, give its DOI here and in~\cite{repo}, and then change the sentence before this note.}
 Map data are from OpenStreetMap contributors and elevation data from the Copernicus programme, each under its own licence. The flight data used in Section~\ref{sec:plaus} are described in~\cite{rodrigues}.
 
 \begin{thebibliography}{99}
