@@ -44,11 +44,22 @@ def q(x, digits=4):
             "max": round(float(x.max()), digits), "n": int(x.size)}
 
 
+def spearman(x, y):
+    """Rank correlation with average ranks for ties. Values are rounded first: a loss of 1e-16 is a zero, not a rank of its own."""
+    def ranks(v):
+        _, i, c = np.unique(np.round(v, 9) + 0.0, return_inverse=True, return_counts=True)
+        return (np.cumsum(c) - (c - 1) / 2)[i]
+    return float(np.corrcoef(ranks(x), ranks(y))[0, 1])
+
+
+assert abs(spearman([1, 1, 2, 3], [1e-17, 1, 1, 5]) - 5 / 6) < 1e-12 and spearman([1, 2, 3], [0, 1e-16, 1]) < 1
+
 times = {r["case"]: r for r in csv.DictReader(open(TIMES, newline=""))}
 case_rows, regret_rows = [], []
 agree, pairs_pick = defaultdict(list), defaultdict(list)
 preset_picks = []
 mismatch = bound_fail = 0
+near = defaultdict(list)                                                 # missed route -> nearest found one, share of the range
 
 for path in sorted(CASES.glob("*.json")):
     d = json.loads(path.read_text())
@@ -109,6 +120,8 @@ for path in sorted(CASES.glob("*.json")):
             NA = normalise(A, lo, span)
             eps = max(0.0, float((NA[:, None, :] - N[None]).max(2).min(0).max()))      # additive epsilon, normalised
             found = np.array([np.any(np.all(np.abs(A - c) <= 2e-5 + 1e-6, axis=1)) for c in C])
+            if main and not found.all():
+                near[m].append(np.abs(N[~found][:, None] - NA[None]).max(2).min(1))
             out = dict(case=lab["case"], main=main, method=m, run=run["run"], front=len(C), size=len(A),
                        share=run["reference_share"], share_check=float(found.mean()), share_sup=float(found[sup].mean()), hv=run["hv_ratio"], eps=eps)
             for r in ("p1", "p2"):
@@ -151,6 +164,8 @@ res = {"n_cases": len(case_rows), "n_main": len(M), "pick_mismatch_with_saved": 
 for m in ("tuned_mopso", "pymoo_mopso"):
     R = [r for r in regret_rows if r["main"] and r["method"] == m]
     res[m] = {"all": {k: q(col(R, k), 5) for k in R[0] if k not in ("case", "main", "method", "run")}}
+    res[m]["rank_corr_with_loss"] = {k: round(spearman(col(R, k), col(R, "reg_mean_p1")), 3) for k in ("share", "share_sup", "hv", "eps")}
+    res[m]["missed_to_nearest_found"] = q(np.concatenate(near[m])) | {"p90": round(float(np.quantile(np.concatenate(near[m]), .9)), 4)}
     for b, (a, z) in BANDS.items():
         B = [r for r in R if a <= r["front"] <= z]
         res[m][b] = {"cases": len({r["case"] for r in B}), **{k: q(col(B, k), 5) for k in
@@ -159,6 +174,7 @@ for m in ("tuned_mopso", "pymoo_mopso"):
 print(json.dumps({k: v for k, v in res.items() if k not in ("tuned_mopso", "pymoo_mopso")}, indent=0))
 for m in ("tuned_mopso", "pymoo_mopso"):
     print(m)
+    print({k: res[m].pop(k) for k in ("rank_corr_with_loss", "missed_to_nearest_found")})
     for b, v in res[m].items():
         print(b, v.get("cases", ""), {k: (v[k]["mean"], v[k]["max"], v[k]["min"]) for k in
               ("share", "hv", "eps", "reg_mean_p1", "reg_max_p1", "same_p1", "miss_mean_p1", "reg_mean_p2", "reg_max_p2", "same_p2", "miss_mean_p2")})
